@@ -1,0 +1,1 @@
+EVIDENCE none vortex lnZ = -25.261 +/- 0.172  max lnL = -8.130  (chi2_min = 16.26)  ncall = 226276

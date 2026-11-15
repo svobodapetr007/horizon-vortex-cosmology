@@ -1,0 +1,1 @@
+EVIDENCE desdovekie strict lnZ = -841.311 +/- 0.171  max lnL = -824.020  (chi2_min = 1648.04)  ncall = 228441

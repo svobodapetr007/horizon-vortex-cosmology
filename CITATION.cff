@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The 4D-to-3D Horizon Vortex Cosmology: A Phenomenological and Geometric Investigation of Emergent Time, Dynamical Dark Energy, and Chiral Horizon Topology"
+authors:
+  - family-names: Svoboda
+    given-names: Petr
+type: software
+doi: 10.5281/zenodo.24246984
+date-released: 2026-11-15
+license: MIT
+repository-code: "https://github.com/svobodapetr007/horizon-vortex-cosmology"
+keywords:
+  - cosmology
+  - dark energy
+  - dynamical dark energy
+  - DESI
+  - Planck
+  - Bayesian evidence
+  - black hole cosmology

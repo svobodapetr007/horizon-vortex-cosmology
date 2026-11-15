@@ -1,0 +1,86 @@
+theory:
+  camb:
+    extra_args:
+      lens_potential_accuracy: 1
+      num_massive_neutrinos: 1
+      nnu: 3.044
+      theta_H0_range:
+      - 20
+      - 100
+      dark_energy_model: ppf
+likelihood:
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE: null
+  planck_2018_highl_plik.TTTEEE_lite_native: null
+  planck_2018_lensing.native: null
+  bao.desi_dr2.desi_bao_all: null
+  sn.union3: null
+params:
+  logA:
+    prior:
+      min: 2.5
+      max: 3.5
+    ref: 3.045
+    proposal: 0.01
+    drop: true
+    latex: \log(10^{10}A_s)
+  As:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  ns:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref: 0.966
+    proposal: 0.004
+  H0:
+    prior:
+      min: 55
+      max: 85
+    ref: 68.0
+    proposal: 0.5
+  ombh2:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref: 0.02237
+    proposal: 0.0001
+  omch2:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref: 0.12
+    proposal: 0.001
+  tau:
+    prior:
+      min: 0.01
+      max: 0.12
+    ref: 0.054
+    proposal: 0.005
+  mnu: 0.06
+  omegam: null
+  rdrag: null
+  w:
+    prior:
+      min: -2.0
+      max: 0.0
+    ref:
+      dist: norm
+      loc: -0.67
+      scale: 0.05
+    proposal: 0.03
+  wa:
+    prior:
+      min: -3.0
+      max: 2.0
+    ref:
+      dist: norm
+      loc: -1.09
+      scale: 0.15
+    proposal: 0.1
+sampler:
+  minimize:
+    method: bobyqa
+    best_of: 4
+    seed: 3
+packages_path: cobaya_packages
+output: union3_w0wa_restart

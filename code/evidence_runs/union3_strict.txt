@@ -1,0 +1,1 @@
+EVIDENCE union3 strict lnZ = -38.739 +/- 0.173  max lnL = -21.152  (chi2_min = 42.30)  ncall = 232140

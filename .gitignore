@@ -1,0 +1,17 @@
+# Downloaded data (fetched by code/fetch_data.sh, not redistributed)
+code/pantheon_data/
+code/des_data/
+code/union3_data/
+code/cc_data/
+code/cobaya_packages/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+.DS_Store

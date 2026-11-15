@@ -1,0 +1,1083 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{noto}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+% allow line breaks after underscores in long file names
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\definecolor{accentblue}{RGB}{20, 60, 130}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    citecolor=accentblue,
+    urlcolor=accentblue,
+    pdftitle={The 4D-to-3D Horizon Vortex Cosmology},
+    pdfauthor={Petr Svoboda}
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\title{\textbf{The 4D-to-3D Horizon Vortex Cosmology}\\[0.4em]
+\large A Phenomenological and Geometric Investigation of Emergent Time,\\
+Dynamical Dark Energy, and Chiral Horizon Topology}
+\author{\textbf{Petr Svoboda}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+\noindent
+Recent measurements from the Dark Energy Spectroscopic Instrument (DESI DR2) suggest ($2.8\sigma\text{--}4.2\sigma$, compared to $2.5\sigma\text{--}3.9\sigma$ in DR1) that cosmic acceleration may not be driven by a static cosmological constant ($\Lambda$, $w = -1$), instead favoring a dynamical equation of state that weakens at low redshift ($w_0 > -1$) after a high-redshift phantom regime ($w_a < 0$). In this paper, I propose and test the \textbf{4D-to-3D Horizon Vortex Cosmology}, motivated by the hypothesis that our universe exists inside the event horizon of a rotating black hole in four spatial dimensions, where crossing the horizon traps the fourth radial spatial coordinate into unidirectional inward fall (emerging as 1D time, $T$) while the perpendicular 3-sphere ($S^3$) forms 3D space. Modeling the competition between outer-horizon gravitational pull and inner-horizon rotational braking motivates a one-parameter dynamical dark-energy parameterization, $w_{\text{vortex}}(z) = -1 + \tau_0 a_*^2 - 3a_*^2 z/(1+z)$ with $\tau_0 = 1 - \Omega_m$, which predicts a fixed ratio $w_a/(1+w_0) = -3/(1-\Omega_m) \approx -4.4$. Assuming standard early-universe recombination physics and testing this expansion law with Cobaya and CAMB against the Planck 2018 CMB likelihood (low-$\ell$ TT/EE, high-$\ell$ \texttt{plik-lite} TTTEEE, and lensing), DESI DR2 BAO, and Type Ia supernovae, the one-parameter model improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +9.71$ ($3.1\sigma$, Pantheon+), $+11.52$ ($3.4\sigma$, DES-Dovekie), $+10.38$ ($3.2\sigma$, Union3), and $+6.01$ ($2.5\sigma$, no supernovae). In nested-sampling Bayesian evidence runs (\texttt{dynesty}) using compressed Planck 2018 distance priors, DESI DR2 BAO, cosmic chronometers, and supernovae, the model is weakly favored over $\Lambda\text{CDM}$ ($\ln B = +1.84$ to $+2.38 \pm 0.24$) and moderately to strongly favored over two-parameter $w_0w_a\text{CDM}$ ($\ln B = +2.75$ to $+5.46 \pm 0.26$), largely because $w_0w_a\text{CDM}$ incurs a wide-prior Occam penalty whereas the fixed ratio slices through the high-likelihood region. Finally, I present a symbolic tensor audit (\texttt{SymPy}) showing that metric frame-dragging on a Berger sphere or 5D Myers-Perry interior produces excessive spatial squashing ($\sim \mathcal{O}(a_*^2) \gg 10^{-5}$), whereas the well-known construction of locking an internal $SU(2)$ gauge/torsion field to the Maurer-Cartan triad of a round $S^3$ ($A^a = \psi(t)\sigma^a$) preserves exact spatial isotropy and non-zero chirality ($\mathbf{E}\cdot\mathbf{B} \neq 0$), defining the open pathway toward a ghost-free field-theoretic action.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+\hrule
+\bigskip
+
+% ==============================================================================
+\section{Introduction and Executive Summary}
+\label{sec:intro}
+% ==============================================================================
+
+Modern observational cosmology faces several empirical questions regarding the nature of dark energy and structure formation. Baryon Acoustic Oscillation (BAO) measurements from the Dark Energy Spectroscopic Instrument (DESI DR1/DR2) \cite{DESI2024,DESI2025}, when combined with Cosmic Microwave Background (CMB) data and Type Ia supernovae (SNe Ia), suggest at the $2.8\sigma\text{--}4.2\sigma$ level in DR2 ($2.5\sigma\text{--}3.9\sigma$ in DR1) that dark energy may evolve over cosmic time ($w_0 > -1, w_a < 0$) rather than remaining a static cosmological constant ($\Lambda$, $w = -1$). A subsequent DESI DR2 update (DESI DR2 Results IV \cite{DESI2026}, combining Planck PR4, ACT DR6, SPT-3G, and DESI Ly$\alpha$ full-shape data) revises the DESI+CMB preference from $3.1\sigma$ to $2.7\sigma$ ($\Delta\chi^2_{\text{MAP}} = -9.8$), while finding $3.0\sigma$ ($\Delta\chi^2_{\text{MAP}} = -11.5$) with Pantheon+, $3.2\sigma$ ($\Delta\chi^2_{\text{MAP}} = -12.9$) with DES-Dovekie, and $3.5\sigma$ ($\Delta\chi^2_{\text{MAP}} = -15.4$) with Union3.1. In parallel, deep-field observations from the James Webb Space Telescope (JWST) have motivated broader discussions of early structure formation:
+\begin{itemize}
+    \item \textbf{(a)} A reported directional asymmetry ($\approx 60\%$, 158 vs.\ 105 galaxies) in the rotation directions of high-redshift spiral galaxies in JADES \cite{Shamir2024}, although this signal remains contested and independent statistical re-analyses of galaxy-spin catalogs find results consistent with large-scale isotropy \cite{Iye2021,Stiskalek2024,Patel2024}, a conclusion that is itself disputed \cite{Shamir2024Comment}; and
+    \item \textbf{(b)} A population of compact ``Little Red Dots'' (LRDs) and high-redshift active galactic nuclei ($M_{\text{BH}} \sim 10^7$ to $10^9\,M_\odot$ at $z > 6$) whose inferred black-hole-to-stellar mass ratios ($M_{\text{BH}} / M_* \sim 0.01$ to $0.25$) lie well above local baselines \cite{Harikane2023,Maiolino2024,Matthee2024,Kocevski2024}.
+\end{itemize}
+
+The \textbf{4D-to-3D Horizon Vortex Cosmology} explores the conceptual hypothesis that our universe exists inside the event horizon of a rotating black hole in four spatial dimensions, where crossing the horizon traps the radial spatial coordinate into unidirectional infall (emerging as 1D Time, $T$) while the perpendicular 3-sphere ($S^3$) forms our 3D space. Modeling the competition between outer-horizon gravitational lapse acceleration and inner-horizon rotational braking yields a closed-form, one-parameter dynamical dark-energy equation of state:
+\begin{equation}
+\label{eq:w_vortex_intro}
+w_{\text{vortex}}(z) = -1 + \tau_0 a_*^2 - 3 a_*^2 \frac{z}{1 + z}, \qquad \tau_0 = 1 - \Omega_m
+\end{equation}
+This has the Chevallier-Polarski-Linder (CPL) form \cite{Chevallier2001,Linder2003} with $w_0 = -1 + (1 - \Omega_m)a_*^2$ and $w_a = -3a_*^2$, adding \textbf{only one extra free parameter} (the dimensionless vortex parameter $a_* \in [0, 0.5]$) over flat $\Lambda\text{CDM}$ and making a sharp, parameter-free slope prediction:
+\begin{equation}
+\label{eq:ratio_intro}
+\frac{w_a}{1 + w_0} = -\frac{3}{1 - \Omega_m} \approx -4.4
+\end{equation}
+
+\subsection*{Summary of Empirical and Theoretical Findings}
+
+This manuscript presents the heuristic geometric motivation (\S\S \ref{sec:axioms}--\ref{sec:ansatze}), a systematic empirical evaluation against public cosmological datasets (\S\S \ref{sec:datasets}--\ref{sec:evidence}), and a symbolic tensor audit (\S\S \ref{sec:audit_4d}--\ref{sec:audit_5d}, \ref{sec:alt_geom}). All cosmological fits assume standard early-universe recombination physics ($z_*$, the sound horizon $r_d$, and standard linear perturbation evolution in CAMB \cite{Lewis2000,Fang2008}). Exploratory cross-domain tests on illustrative binned arrays for galaxy spins and black-hole masses are documented separately in Appendix~\ref{app:illustrative}.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.4cm} X}
+\toprule
+Test / Audit Domain & Key Findings \\
+\midrule
+Planck 2018 (\texttt{plik-lite}) + DESI DR2 + SNe (Cobaya + CAMB, \S \ref{sec:planck_full}) & Using Cobaya \cite{Torrado2021} and CAMB \cite{Lewis2000} with DESI's public BAO likelihoods and the Planck 2018 likelihood \cite{Planck2020Likelihood,Planck2020,Planck2020Lensing} (low-$\ell$ TT/EE, high-$\ell$ \texttt{plik-lite}, and lensing; without cosmic chronometers), the 1-parameter vortex expansion law improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +9.71$ ($3.1\sigma$) with Pantheon+, $+11.52$ ($3.4\sigma$) with DES-Dovekie, $+10.38$ ($3.2\sigma$) with Union3, and $+6.01$ ($2.5\sigma$) without SNe, at best-fit $a_* = 0.437\text{--}0.464$. It captures $88\text{--}94\%$ of the 2-parameter $w_0w_a\text{CDM}$ improvement with Pantheon+ and DES-Dovekie using one fewer parameter. \\
+\addlinespace
+Bayesian Evidence (\texttt{dynesty} Nested Sampling, \S \ref{sec:evidence}) & Computed on the compressed Planck 2018 distance priors \cite{Chen2019}, DESI DR2 BAO, cosmic chronometers \cite{Moresco2020}, and SNe. Yields weak evidence over $\Lambda\text{CDM}$ ($\ln B = +1.84$ to $+2.38 \pm 0.24$, odds of $6:1$ to $11:1$ with SNe) and \textbf{moderate-to-strong evidence over 2-parameter $w_0w_a\text{CDM}$} ($\ln B = +2.75$ to $+5.46 \pm 0.26$, odds of $16:1$ to $235:1$), largely because $w_0w_a\text{CDM}$ pays an Occam penalty for its wide $(w_0, w_a)$ priors while the fixed vortex ratio slices through the high-likelihood region. \\
+\addlinespace
+Fixed Ratio Test $w_a/(1+w_0) \approx -4.4$ (\S\S \ref{sec:ratio_test}--\ref{sec:des_test}, \ref{sec:planck_full}) & Consistent with Pantheon+ ($0.8\sigma$) and the 2025 DES-Dovekie recalibration ($0.9\text{--}1.2\sigma$); exhibits mild $1.8\text{--}2.5\sigma$ tension with original DES-SN5YR and Union3, which prefer a shallower slope ($-3.3$ to $-3.5$). \\
+\addlinespace
+Symbolic Geometry Audit (\texttt{SymPy}, \S\S \ref{sec:audit_4d}--\ref{sec:audit_5d}, \ref{sec:alt_geom}) & Symbolic tensor verification shows that the heuristic 4D Berger-sphere metric (\S \ref{sec:berger_metric}) and 5D equal-spin Myers-Perry interior \cite{Myers1986} cannot simultaneously drive $w(z)$ and satisfy CMB isotropy (squashing $\sim \mathcal{O}(a_*^2) \gg 10^{-5}$). Adopting the known construction of locking an internal $SU(2)$ gauge/torsion field to the Maurer-Cartan triad of a round $S^3$ ($A^a = \psi(t)\sigma^a$ \cite{Cervero1978,Galtsov1991,Maleknejad2011,Adshead2012}, \S \ref{sec:alt_geom}) restores \textbf{exact spatial isotropy} and non-zero chirality ($\mathbf{E}\cdot\mathbf{B} \neq 0$), while deriving the phantom crossing at $z_{\text{cross}} \approx 0.30$ from a ghost-free action remains an open theoretical problem. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{The Six Foundational Axioms}
+\label{sec:axioms}
+% ==============================================================================
+
+\subsection*{Axiom 1: 4D-to-3D Signature Transition ($\text{4D Space} \to \text{3D Space} + \text{1D Time}$)}
+Prior to crossing the parent event horizon, the ambient bulk manifold possesses four spatial dimensions $(w, x, y, z)$. Crossing the parent horizon at radius $R_H$ gravitationally traps the fourth radial spatial coordinate $R = \sqrt{w^2 + x^2 + y^2 + z^2}$ into unidirectional inward fall. In the metric tensor, the radial signature flips ($+dR^2 \to -dT^2$), converting the fourth spatial dimension into our 1D Time coordinate ($T$), while the perpendicular 3-dimensional hypersphere ($S^3$) forms our 3D physical space.
+
+\subsection*{Axiom 2: Global Hopf-Fibered Vortex Topology}
+Rotation of the parent black hole in 4D space occurs across two orthogonal planes (equal-spin Myers-Perry geometry \cite{Myers1986}). This wraps the interior 3-sphere $S^3$ into a homogeneous manifold fibered by the Hopf map ($S^1 \hookrightarrow S^3 \to S^2$). Every point in 3D space is spatially homogeneous (cohomogeneity-1, no privileged center), while the light cone is threaded by a chiral vortex field.
+
+\subsection*{Axiom 3: Observer-Relative Light-Cone Universes and Geometric Redshift}
+Every object's observable universe is defined strictly by the backward-pointing null light cone ($ds^2 = 0$) from which photons can reach it during the radial infall. Cosmic expansion and redshift $z$ are modeled as relativistic optical projections of differential gravitational time dilation along the radial-temporal infall gradient $dT$, replacing a static vacuum energy ($\Lambda$).
+
+\subsection*{Axiom 4: The CMB as a Horizon Separation Trace (Untested Conjecture)}
+Conceptually, the framework interprets the Cosmic Microwave Background (CMB) as the redshifted thermal and acoustic trace of our causal separation from the parent event horizon boundary (where local Tolman-Unruh proper temperature diverges as $T \to R_H$). \emph{Important caveat:} A quantitative horizon-trace perturbation theory has not yet been developed; consequently, all empirical tests in \S \ref{sec:validation} assume standard early-universe recombination physics ($z_* \approx 1090$, the standard sound horizon $r_d$, and standard Boltzmann evolution in CAMB), leaving Axiom 4 untested by the present data fits.
+
+\subsection*{Axiom 5: Branching Sub-Vortex ``Shoulders'' and Reversed Galaxy Formation (Qualitative Conjecture)}
+Observed primordial and supermassive black holes are conjectured to be localized secondary sub-vortex funnels (``shoulders'') branching off the main interior vortex flow. As our advancing 3D spatial slice falls along the time axis $T$ toward a sub-vortex pinch-off throat ($T_{\text{throat}} < T_{\text{obs}}$), the curvature of that funnel is hypothesized to indent our 3D slice \textbf{before} horizon intersection---creating a gravitational potential well that gathers gas into stars and protogalaxies prior to the black hole horizon appearing at $T_{\text{obs}} = T_{\text{throat}}$.
+
+\subsection*{Axiom 6: Time-Superposition and Light-Cone Quantum Localization (Untested Conjecture)}
+Because time $T$ is modeled as a trapped radial coordinate, quantum systems are conjectured to evolve via the relational Page-Wootters mechanism \cite{Page1983} in coherent superpositions along the infall trajectory, while tracing out causal degrees of freedom beyond an observer's local causal diamond (Type $\text{II}_1$ von Neumann algebra \cite{Chandrasekaran2023}) induces gravitational decoherence at the boundary of the observer's light cone. Like Axiom 4, this quantum sector makes no quantitative predictions tested in the present cosmological fits.
+
+% ==============================================================================
+\section{Heuristic Resolution of Classical Black Hole Cosmology Paradoxes}
+\label{sec:paradoxes}
+% ==============================================================================
+
+\emph{Note: This section outlines the physical motivation of the 4D-to-3D framework; strict symbolic tensor audits of these mechanisms are presented in \S\S \ref{sec:audit_4d}--\ref{sec:audit_5d} and \S \ref{sec:alt_geom}.}
+
+\subsection{The Kantowski-Sachs Spaghettification Paradox}
+\begin{itemize}
+    \item \textbf{Why 3D fails:} Inside a standard $3+1\text{D}$ Schwarzschild horizon, the angular sphere is only 2-dimensional ($S^2$, metric $T^2 d\Omega_2^2$), while the third spatial axis comes from the exterior coordinate $dX^2$. As $T$ decreases, one spatial axis stretches while the other two shrink.
+    \item \textbf{The 4D-to-3D motivation:} Starting with 4 spatial dimensions means the angular boundary at radius $R$ is a 3-dimensional hypersphere ($S^3$, metric $T^2 d\Omega_3^2$). If all 3 spatial dimensions $(x, y, z)$ live on an un-squashed $S^3$ perpendicular to the radial time $T$, they scale identically in all three directions. (See \S \ref{sec:audit_5d} and \S \ref{sec:alt_geom} for how metric squashing vs.\ $SU(2)$ triad locking affects this isotropy.)
+\end{itemize}
+
+\subsection{The Cosmic Rotation vs.\ CMB Isotropy Paradox}
+\begin{itemize}
+    \item \textbf{Why 3D rotation fails:} Rotating a 2-sphere $S^2$ creates fixed poles and induces a large spiral shear in the CMB, violating Planck's $\Delta T/T < 10^{-5}$ isotropy bound.
+    \item \textbf{The 4D Hopf / $SU(2)$ motivation:} On $S^3 \cong SU(2)$, a chiral field aligned with the left-invariant Maurer-Cartan frame is cohomogeneity-1 (homogeneous at every point in 3D space). As shown in \S \ref{sec:alt_geom}, while putting rotation directly into the metric tensor squashes $S^3$ excessively, locking an internal $SU(2)$ gauge/torsion condensate to the $S^3$ triad \cite{Cervero1978,Galtsov1991,Maleknejad2011,Adshead2012} preserves exact metric isotropy while maintaining non-zero parity-odd chirality.
+\end{itemize}
+
+\subsection{The High-Redshift Overmassive Black Hole Question}
+\begin{itemize}
+    \item \textbf{Why standard astrophysics is challenged:} Forming stars first and growing black holes via Eddington-limited accretion requires either heavy direct-collapse seeds or super-Eddington phases to produce $10^8\,M_\odot$ black holes with $M_{\text{BH}} / M_* > 0.1$ at $z \sim 8\text{--}10$ \cite{Maiolino2024,Kocevski2024}.
+    \item \textbf{The Sub-Vortex Shoulder motivation:} Reversing the causal sequence so that an approaching sub-vortex funnel creates a gravitational potential well ahead of its throat could allow baryonic gas to gather around the potential well before the light cone intersects the throat.
+\end{itemize}
+
+% ==============================================================================
+\section{Geometric Motivation and Phenomenological Ans\"atze}
+\label{sec:ansatze}
+% ==============================================================================
+
+\emph{Note: Sections \ref{sec:signature_flip}--\ref{sec:pw_clock} present the original heuristic metric and phenomenological equations used to motivate the empirical tests. In \S\S \ref{sec:audit_4d}--\ref{sec:audit_5d} and \S \ref{sec:alt_geom}, these equations are audited symbolically with SymPy against the exact Einstein and Yang-Mills field equations.}
+
+\subsection{Pre-Horizon 4D Euclidean Manifold and the Horizon Signature Flip}
+\label{sec:signature_flip}
+
+Consider a 4-dimensional spatial manifold $\mathbb{R}^4$ with coordinates $(w, x, y, z)$ and radial coordinate $R = \sqrt{w^2 + x^2 + y^2 + z^2}$. Parameterize the 3-sphere $S^3$ in Hopf coordinates $(\theta, \phi, \psi)$ with $0 \le \theta \le \pi$, $0 \le \phi < 2\pi$, and $0 \le \psi < 4\pi$:
+\begin{align}
+w + i x &= R \cos(\theta / 2) \exp\left(i (\psi + \phi) / 2\right) \\
+y + i z &= R \sin(\theta / 2) \exp\left(i (\psi - \phi) / 2\right)
+\end{align}
+For a parent black hole of gravitational radius $R_H$ and equal bi-planar angular momentum parameter $a$ (with dimensionless spin $a_* = a / R_H \in [0, 0.5]$), the radial horizon polynomial is:
+\begin{equation}
+\label{eq:delta_poly}
+\Delta(R) = R^4 - R_H^2 R^2 + a^2 R_H^2
+\end{equation}
+The roots of $\Delta(R) = 0$ define the outer event horizon ($R_+$) and inner Cauchy vortex throat ($R_-$):
+\begin{equation}
+\label{eq:horizon_roots}
+R_\pm^2 = \frac{R_H^2}{2} \left[ 1 \pm \sqrt{1 - 4 a_*^2} \right]
+\end{equation}
+Real horizon roots exist only for $a_* \le 0.5$. Inside the trapping region ($R_- < R < R_+$), $\Delta(R) < 0$. The radial metric component $g_{RR}$ flips sign from positive (spacelike) to negative (timelike). I define the interior radial-time coordinate $T = R$, flowing inward from $R_+$ toward $R_-$.
+
+\subsection{The Interior 3+1D Berger-Sphere (Hopf Fibration) Metric Ansatz}
+\label{sec:berger_metric}
+
+Dropping the exterior time coordinate yields the heuristic $3+1\text{D}$ Berger-sphere line element (audited symbolically in \S \ref{sec:audit_4d}):
+\begin{equation}
+\label{eq:berger_line_element}
+ds^2 = -\frac{T^2 c^2}{|\Delta(T)|} dT^2 + T^2 \left[ d\sigma_2^2 + \lambda^2(T)\left(d\psi + \cos\theta\,d\phi - \Omega_{\text{FD}}(T) dT\right)^2 \right]
+\end{equation}
+where:
+\begin{itemize}
+    \item $d\sigma_2^2 = \frac{1}{4}\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)$ is the metric on the 2-sphere base $S^2$,
+    \item $(d\psi + \cos\theta\,d\phi)$ is the 1-form along the Hopf vortex fiber $S^1$,
+    \item $\lambda^2(T) = 1 + \frac{R_H^2 a^2}{T^4} = 1 + \frac{a_*^2 R_H^4}{T^4}$ is the fiber stretching factor,
+    \item $\Omega_{\text{FD}}(T) = \frac{R_H^2 a}{T^4 + R_H^2 a^2}$ is the heuristic frame-dragging rate along $T$.
+\end{itemize}
+
+\subsection{Radial Infall vs.\ Inner-Horizon Centrifugal Braking: Motivating $w_{\text{vortex}}(z)$}
+\label{sec:expansion_law}
+
+Along the backward-pointing null light cone of an observer at current radial-time coordinate $T_0$, the effective horizon potential $V(T) = |\Delta(T)| / (T^2 R_H^2)$ is:
+\begin{equation}
+\label{eq:horizon_potential}
+V(T) = 1 - \left(\frac{T}{R_H}\right)^2 - \frac{a_*^2 R_H^2}{T^2}
+\end{equation}
+Two physical mechanisms compete in this potential:
+\begin{enumerate}
+    \item \textbf{Outer-Horizon Lapse Acceleration:} Near the parent horizon (high $z$), the steep lapse gradient pulls the light cone faster than a static cosmological constant, yielding an effective phantom regime $w_{\text{vortex}}(z) < -1$.
+    \item \textbf{Inner-Horizon Centrifugal Barrier:} Towards the inner horizon (low $z \to 0$), the repulsive term ($-a_*^2 R_H^2 / T^2$) brakes the radial infall so that $w_{\text{vortex}}(0) > -1$.
+\end{enumerate}
+
+In the initial heuristic setup (audited symbolically in \S \ref{sec:audit_4d}), the observer's normalized radial coordinate $T_0 / R_H$ is identified linearly with the fractional matter density, $T_0 / R_H = \Omega_m$, so that the dimensionless horizon depth is $\tau_0 = 1 - T_0 / R_H = 1 - \Omega_m$. Expanding the effective equation of state to first order in the lookback scale factor separation $(1 - a) = z / (1 + z)$ motivates the phenomenological \textbf{vortex expansion law} (treated here as an empirical ansatz inspired by $V(T)$ rather than a formal geodesic derivation from the metric):
+\begin{equation}
+\label{eq:w_vortex}
+w_{\text{vortex}}(z) = -1 + \tau_0 a_*^2 - 3 a_*^2 \left(\frac{z}{1 + z}\right)
+\end{equation}
+Comparison with the standard Chevallier-Polarski-Linder (CPL) parameterization $w(z) = w_0 + w_a z / (1 + z)$ \cite{Chevallier2001,Linder2003} gives the two locked dark-energy parameters:
+\begin{equation}
+\label{eq:w0_wa_locked}
+w_{0,\text{eff}} = -1 + \tau_0 a_*^2 = -1 + (1 - \Omega_m) a_*^2 > -1, \qquad w_{a,\text{eff}} = -3 a_*^2 < 0
+\end{equation}
+and the parameter-free slope ratio and phantom-crossing redshift:
+\begin{equation}
+\label{eq:ratio_and_zcross}
+\frac{w_{a,\text{eff}}}{1 + w_{0,\text{eff}}} = -\frac{3}{\tau_0} = -\frac{3}{1 - \Omega_m} \approx -4.4, \qquad z_{\text{cross}} = \frac{\tau_0}{3 - \tau_0} \approx 0.30
+\end{equation}
+Integrating the relativistic continuity equation along the backward light cone:
+\begin{equation}
+\frac{\rho_{\text{geom}}(z)}{\rho_{\text{geom}}(0)} = \exp\left( 3 \int_0^z \frac{1 + w_{\text{vortex}}(z')}{1 + z'} dz' \right)
+\end{equation}
+gives the exact analytical path-integrated expansion rate $E_{\text{vortex}}(z) = H(z) / H_0$ (shown here prior to adding radiation; see \S \ref{sec:rad_test} for the full radiation-corrected equation):
+\begin{equation}
+\label{eq:E_vortex}
+E_{\text{vortex}}(z) = \sqrt{ \Omega_m (1 + z)^3 + (1 - \Omega_m) (1 + z)^{3(\tau_0 - 3)a_*^2} \exp\left( \frac{9 a_*^2 z}{1 + z} \right) }
+\end{equation}
+
+\subsection{Phenomenological Galaxy Spin Asymmetry Ansatz}
+\label{sec:spin_ansatz}
+
+Expanding the fraction of spiral galaxies rotating in a preferred vortex hemisphere to second order in the lookback scale $x(z) = 1 - a = z / (1 + z)$ gives the phenomenological parameterization:
+\begin{equation}
+\label{eq:p_aligned}
+P_{\text{aligned}}(z) = 0.50 + A_{\text{spin}} \left(\frac{z}{1 + z}\right) + Q_{\text{hopf}} \left(\frac{z}{1 + z}\right)^2
+\end{equation}
+In the exploratory cross-domain toy tests (Appendix~\ref{app:illustrative}), the two coefficients were set to the heuristic combinations:
+\begin{equation}
+\label{eq:spin_couplings}
+A_{\text{spin}} = a_* \Omega_m, \qquad Q_{\text{hopf}} = \frac{1}{4} a_*^2 (1 - \Omega_m)
+\end{equation}
+\emph{As demonstrated in the symbolic audit (\S \ref{sec:audit_4d}), these expressions do not follow from the \S \ref{sec:berger_metric} metric and were identified after free fits to illustrative arrays; they remain untested against unbinned galaxy catalogs.}
+
+\subsection{Qualitative Sub-Vortex Pre-Horizon Seeding Hypothesis}
+\label{sec:subvortex_qualitative}
+
+To address the appearance of overmassive black holes at high redshift (Axiom 5), I hypothesize that a secondary sub-vortex funnel whose apparent-horizon throat sits at radial-time depth $T_{\text{throat}} < T_{\text{obs}}$ deforms the geometry of our 3D spatial hypersurface $\Sigma_T$ prior to horizon intersection ($\Delta T = T_{\text{obs}} - T_{\text{throat}} > 0$):
+\begin{itemize}
+    \item \textbf{Stage 1 (Pre-Horizon Indentation, $\Delta T > 0$):} Before $\Sigma_T$ intersects $T_{\text{throat}}$, the extrinsic and bulk curvature gradients associated with the approaching funnel throat are conjectured to induce a localized, horizon-free gravitational potential well on $\Sigma_T$. Ambient baryonic gas falls into this collisionless geometric well, initiating star and protogalaxy formation prior to the appearance of a local black hole horizon.
+    \item \textbf{Stage 2 (Horizon Intersection, $\Delta T \to 0^+$):} As the advancing slice $\Sigma_T$ reaches $T_{\text{throat}}$, the trapped surface intersects our slice, manifesting as a central primordial or supermassive black hole inside the already-assembling stellar system.
+\end{itemize}
+\emph{Note on theoretical status:} An earlier draft attempted to model this indentation using the trace of the projected electric Weyl tensor $\mathcal{E}_{ij}$ in a brane-world Gauss-Codazzi equation; however, $\mathcal{E}_{ij}$ is identically traceless and the brane-world projection does not apply to a spacelike hypersurface in $3+1\text{D}$. Formulating a rigorous projected gravitational potential for a branching sub-vortex throat on $\Sigma_T$ therefore remains an open theoretical task (\S \ref{sec:next_theory}).
+
+\subsection{Phenomenological JWST SMBH Scaling Ansatz ($\gamma_{\text{SMBH}}$)}
+\label{sec:smbh_ansatz}
+
+Motivated by the hypothesis of a fixed topological seed scale $M_{\text{BH}} \sim M_{\text{vortex}}$ around which stellar mass $M_*(z)$ accumulates over cosmic time, the exploratory toy model in Appendix~\ref{app:illustrative} parameterizes the black-hole-to-stellar mass ratio as a power law in $(1 + z)$:
+\begin{equation}
+\label{eq:smbh_scaling}
+\log_{10}\left( \frac{M_{\text{BH}}}{M_*} \right)(z) = \alpha_0 + \gamma_{\text{SMBH}} \log_{10}(1 + z), \qquad \gamma_{\text{SMBH}} = 3 \left( 1 - \Omega_m + 0.5 a_*^2 \right)
+\end{equation}
+Like Eq.~\eqref{eq:spin_couplings}, this relation is a post-hoc phenomenological ansatz rather than a derived consequence of the metric.
+
+\subsection{Page-Wootters Relational Infall Clock and Light-Cone Quantum Localization}
+\label{sec:pw_clock}
+
+Promoting the trapped radial coordinate $T$ to a quantum clock Hilbert space $\mathcal{H}_T$ with momentum operator $\hat{P}_T = -i\hbar \frac{\partial}{\partial T}$ \cite{Page1983}, the total state $|\Psi\rangle \in \mathcal{H}_T \otimes \mathcal{H}_{\text{matter}}$ obeys the Wheeler-DeWitt horizon constraint:
+\begin{equation}
+\left( \hat{P}_T + \hat{H}_{\text{matter}}(T) \right) |\Psi\rangle = 0 \implies |\Psi\rangle = \int dT \, |T\rangle \otimes |\psi(T)\rangle
+\end{equation}
+Tracing out degrees of freedom outside an observer's local causal diamond $\mathcal{D}(x_0)$ (Type $\text{II}_1$ von Neumann algebra \cite{Chandrasekaran2023}) yields a reduced density matrix governed by a phenomenological Lindblad master equation:
+\begin{equation}
+\frac{d\hat{\rho}_{\text{obs}}}{dT} = -\frac{i}{\hbar} \left[\hat{H}_{\text{matter}}, \hat{\rho}_{\text{obs}}\right] - \frac{\Gamma_{\text{LC}}}{2} \left[\hat{X}, \left[\hat{X}, \hat{\rho}_{\text{obs}}\right]\right]
+\end{equation}
+
+% ==============================================================================
+\section{Empirical Validation and Symbolic Geometry Audit}
+\label{sec:validation}
+% ==============================================================================
+
+\subsection{Summary of Public Cosmological Datasets Tested}
+\label{sec:datasets}
+
+All quantitative cosmological tests in \S\S \ref{sec:rad_test}--\ref{sec:evidence} are performed exclusively on verified public datasets, assuming standard early-universe recombination physics:
+\begin{enumerate}
+    \item \textbf{Type Ia Supernovae (used one compilation at a time due to shared low-$z$ SNe):}
+    \begin{itemize}
+        \item \textbf{Pantheon+SH0ES (1,580 observables):} Unbinned Hubble-flow SNe ($z_{\text{HD}} > 0.01$, non-calibrators) from the official Pantheon+ release \cite{Scolnic2022,Brout2022}, evaluated using Cholesky decomposition on the full $1580\times 1580$ statistical + systematic covariance matrix with exact analytical marginalization over the absolute magnitude offset $M$.
+        \item \textbf{DES-SN5YR Original (1,829 observables):} Original Dark Energy Survey 5-Year release \cite{DES2024} used in DESI DR2.
+        \item \textbf{DES-Dovekie (1,820 observables):} The 2025 recalibration of the DES 5-Year sample \cite{DESDovekie2025} with updated inverse statistical + systematic covariance.
+        \item \textbf{Union3 (22 observables):} Binned distance modulus compilation \cite{Rubin2023} with full covariance.
+    \end{itemize}
+    \item \textbf{DESI DR2 Baryon Acoustic Oscillations (13 observables):} Official DESI DR2 Table IV measurements \cite{DESI2025} across 7 redshift bins ($z = 0.295$ to $2.330$), including isotropic $D_V/r_d$ and 6 anisotropic $(D_M/r_d, D_H/r_d)$ pairs with their $2\times 2$ cross-correlations $r_{\text{MH}}$.
+    \item \textbf{Cosmic Microwave Background (tested in three progressive stages):}
+    \begin{itemize}
+        \item \emph{Stage 1 (\S\S \ref{sec:rad_test}--\ref{sec:des_test}):} Planck 2018 shift parameter $R_{\text{CMB}} = 1.7502 \pm 0.0046$ at $z_* = 1089.80$ from Chen, Huang \& Wang (2019) \cite{Chen2019}.
+        \item \emph{Stage 2 (\S \ref{sec:extended_tests}, \S \ref{sec:evidence}):} Planck 2018 $3\times 3$ compressed distance priors $(R, \ell_A, \Omega_b h^2)$ from Chen, Huang \& Wang (2019) \cite{Chen2019}.
+        \item \emph{Stage 3 (\S \ref{sec:planck_full}):} Planck 2018 likelihood \cite{Planck2020Likelihood,Planck2020,Planck2020Lensing} (low-$\ell$ TT, low-$\ell$ EE, high-$\ell$ \texttt{plik-lite} TTTEEE, and CMB lensing) computed with CAMB \cite{Lewis2000} inside Cobaya \cite{Torrado2021}.
+    \end{itemize}
+    \item \textbf{Cosmic Chronometers (15 observables, \S \ref{sec:extended_tests}, \S \ref{sec:evidence}):} Direct $H(z)$ measurements \cite{Moresco2012,Moresco2015,Moresco2016} with the full statistical and stellar-population systematic covariance matrix of Moresco et al.\ (2020) \cite{Moresco2020}.
+\end{enumerate}
+
+\subsection{Radiation-Corrected Expansion Test}
+\label{sec:rad_test}
+
+The Planck 2018 CMB shift parameter $R = 1.7502 \pm 0.0046$ \cite{Chen2019} is defined for a cosmology that includes radiation, which contributes significantly at recombination ($z_* \approx 1090$). Adding photons plus $N_{\text{eff}} = 3.044$ neutrino species to the expansion rate gives:
+\begin{align}
+\label{eq:omega_r}
+\Omega_r h^2 &= 2.469 \times 10^{-5} (1 + 0.2271 N_{\text{eff}}) \approx 4.18 \times 10^{-5} \\
+E^2(z) &= \Omega_m (1+z)^3 + \Omega_r (1+z)^4 + (1 - \Omega_m - \Omega_r) f_{\text{vortex}}(z)
+\end{align}
+Only $H_0 \cdot r_d$ is constrained by uncalibrated BAO + SNe, so $h$ is fixed ($0.674$, with $h = 0.73$ as a sensitivity check) to set $\Omega_r$. Data: the 1,580 real Pantheon+ supernovae with full covariance, DESI DR2 BAO, and $R$. Script: \texttt{vortex\_radiation.py}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{X c c c c c c c c}
+\toprule
+\textbf{Setup} & \textbf{$\Lambda\text{CDM}$ $\chi^2$} & \textbf{Vortex $\chi^2$} & \textbf{Best $a_*$} & \textbf{$\Omega_m$} & \textbf{$w_0 / w_a$} & \textbf{$\Delta\chi^2$} & \textbf{$\Delta\text{AIC}$} & \textbf{$\Delta\text{BIC}$} \\
+\midrule
+No radiation (uncorrected $R$) & $1400.19$ & $1397.90$ & $0.333$ & $0.3048$ & $-0.923 / -0.333$ & $+2.29$ ($1.5\sigma$) & $-0.29$ & $+5.08$ \\
+\textbf{With radiation, $h = 0.674$} & \textbf{1401.35} & \textbf{1396.03} & \textbf{0.414} & \textbf{0.3133} & \textbf{$-0.882 / -0.514$} & \textbf{$+5.32$ ($2.3\sigma$)} & \textbf{$-3.32$} & \textbf{$+2.06$} \\
+With radiation, $h = 0.73$ & $1400.96$ & $1396.13$ & $0.404$ & $0.3121$ & $-0.888 / -0.489$ & $+4.84$ ($2.2\sigma$) & $-2.84$ & $+2.54$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Profile of $\chi^2$ in $a_*$ (radiation included, $h = 0.674$, other parameters re-fitted):
+\begin{center}
+\small
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{$a_*$} & $0.00$ & $0.10$ & $0.20$ & $0.30$ & $0.40$ & $0.50$ \\
+\midrule
+\textbf{$\chi^2$ relative to $\Lambda\text{CDM}$} & $0.00$ & $-0.64$ & $-2.29$ & $-4.20$ & $-5.30$ & $-4.37$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Findings:}
+\begin{itemize}
+    \item Without radiation, $\Lambda\text{CDM}$ fitted $R$ by shifting $\Omega_m$ low ($0.3026$). With radiation it needs $\Omega_m \approx 0.310$, which worsens its BAO fit ($\chi^2$: $10.91 \to 12.79$). The vortex model absorbs this through $a_*$, so the preference grows from $1.5\sigma$ to $2.3\sigma$, and is stable to the choice of $h$.
+    \item The $1\sigma$ range of $a_*$ is roughly $0.31\text{--}0.50$. Its upper end reaches the $a_* \le 0.5$ limit required for real horizon roots in \S \ref{sec:signature_flip}.
+    \item AIC mildly favours the vortex model ($-3.3$); BIC, which charges $\ln(1594) \approx 7.4$ per extra parameter, mildly favours $\Lambda\text{CDM}$ ($+2.1$).
+\end{itemize}
+
+\subsection{Testing the Fixed Dark-Energy Ratio $w_a / (1 + w_0) = -3 / \tau_0$}
+\label{sec:ratio_test}
+
+Because $w(z) = -1 + \tau_0 a_*^2 - 3a_*^2 z/(1+z)$ has the exact CPL form with $w_0 = -1 + \tau_0 a_*^2$ and $w_a = -3a_*^2$, the vortex model is a one-parameter slice of $w_0w_a\text{CDM}$ along the line:
+\begin{equation}
+w_a = -\frac{3}{\tau_0} (1 + w_0), \qquad \tau_0 = 1 - \Omega_m \quad (\text{slope} \approx -4.4 \text{ for } \Omega_m \approx 0.31)
+\end{equation}
+whereas generic $w_0w_a\text{CDM}$ leaves both parameters free. Script: \texttt{vortex\_ratio\_test.py}.
+
+\paragraph{Part 1: Direct likelihood comparison} (1,580 Pantheon+ SNe with full covariance, DESI DR2 BAO, radiation-corrected Planck 2018 $R$):
+
+\begin{center}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Model} & \textbf{$k$} & \textbf{$\chi^2$} & \textbf{$\Omega_m$} & \textbf{$w_0$} & \textbf{$w_a$} \\
+\midrule
+$\Lambda\text{CDM}$ & $2$ & $1401.35$ & $0.3101$ & $-1$ & $0$ \\
+Vortex & $3$ & $1396.03$ & $0.3133$ & $-0.882$ & $-0.514$ \\
+$w_0w_a\text{CDM}$ (CPL) & $4$ & $1395.56$ & $0.3152$ & $-0.865$ & $-0.505$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item The free CPL fit gives $w_a / (1 + w_0) = -3.74$; with $\Omega_m = 0.3133$, the vortex model requires $-3 / (1 - 0.3133) = -4.37$.
+    \item Forcing the vortex ratio costs only $\Delta\chi^2 = +0.48$ ($1\text{ dof}$, $p = 0.49$), so the prediction is fully consistent with these data. Because it uses one fewer parameter, the vortex model beats $w_0w_a\text{CDM}$ on both AIC ($-1.5$) and BIC ($-6.9$).
+    \item Profiling over the ratio $k = w_a / (1 + w_0)$: $\Delta\chi^2$ relative to CPL is $+4.32$ ($k = -1.5$), $+2.14$ ($-2.5$), $+0.09$ ($-3.5$), $+0.48$ ($-4.37$), $+2.14$ ($-5.5$), $+3.53$ ($-7.0$). The data allow roughly $-2.9$ to $-4.9$ at $1\sigma$, which contains the vortex value.
+\end{itemize}
+
+\paragraph{Part 2: Published DESI DR2 $w_0w_a\text{CDM}$ constraints} (DESI Collaboration 2025 \cite{DESI2025}, Table V). Approximating posteriors as Gaussian with correlation reconstructed from the published pivot redshift:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{l c c c c X}
+\toprule
+\textbf{DESI Combination} & \textbf{$w_0$} & \textbf{$w_a$} & \textbf{Ratio $w_a/(1+w_0)$} & \textbf{Vortex Needs} & \textbf{Distance to Vortex Line} \\
+\midrule
+DESI + CMB & $-0.42 \pm 0.21$ & $-1.75 \pm 0.58$ & $-3.02$ & $-4.64$ & $2.1\sigma$ ($\rho \approx -0.96$ from pivot) \\
+DESI + CMB + Pantheon+ & $-0.838 \pm 0.055$ & $-0.62^{+0.22}_{-0.19}$ & $-3.83$ & $-4.36$ & $0.7\text{--}1.1\sigma$ \\
+DESI + CMB + Union3 & $-0.667 \pm 0.088$ & $-1.09^{+0.31}_{-0.27}$ & $-3.27$ & $-4.46$ & $1.9\text{--}2.7\sigma$ \\
+DESI + CMB + DESY5 & $-0.752 \pm 0.057$ & $-0.86^{+0.23}_{-0.20}$ & $-3.47$ & $-4.41$ & $2.1\sigma$ ($\rho \approx -0.89$ from pivot) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{DES 5-Year Supernova Test (Original DES-SN5YR vs.\ DES-Dovekie)}
+\label{sec:des_test}
+
+To test the DESY5 tension directly without Gaussian approximations, the full DES supernova likelihood was integrated into the pipeline in place of Pantheon+. Two public versions of the DES sample were evaluated (\url{https://github.com/des-science/DES-SN5YR}):
+\begin{itemize}
+    \item \textbf{Original DES-SN5YR} (1,829 SNe) \cite{DES2024}, the version used in DESI DR2.
+    \item \textbf{DES-Dovekie} (1,820 SNe) \cite{DESDovekie2025}, the 2025 recalibration with updated inverse stat+sys covariance.
+\end{itemize}
+Script: \texttt{vortex\_desy5.py}.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{X l l}
+\toprule
+\textbf{Quantity} & \textbf{Original DES-SN5YR} & \textbf{DES-Dovekie (2025 Recalibration)} \\
+\midrule
+$\Lambda\text{CDM}$ $\chi^2$ & $1659.73$ & $1646.59$ \\
+Vortex $\chi^2$ ($a_*$ free) & $1648.81$ ($a_* = 0.520$) & $1639.19$ ($a_* = 0.463$) \\
+Vortex $\chi^2$ ($a_* \le 0.5$) & $1648.86$ ($a_* = 0.500$) & $1639.19$ ($a_* = 0.463$) \\
+$w_0w_a\text{CDM}$ $\chi^2$ & $1645.67$ & $1638.40$ \\
+Vortex $w_0 / w_a$ & $-0.815 / -0.812$ & $-0.853 / -0.643$ \\
+$w_0w_a\text{CDM}$ $w_0 / w_a$ & $-0.778 / -0.763$ & $-0.834 / -0.624$ \\
+Ratio $w_a/(1+w_0)$: free fit vs.\ vortex & $-3.44$ vs.\ $-4.43$ & $-3.76$ vs.\ $-4.39$ \\
+\textbf{Vortex vs.\ $\Lambda\text{CDM}$} ($\Delta\chi^2$, 1 extra param) & \textbf{$+10.9$ ($\approx 3.3\sigma$)} & \textbf{$+7.4$ ($\approx 2.7\sigma$)} \\
+\textbf{Vortex vs.\ $w_0w_a\text{CDM}$} ($\Delta\chi^2$, 1 dof) & \textbf{$+3.1$ ($1.8\sigma$, $p = 0.077$)} & \textbf{$+0.8$ ($0.9\sigma$, $p = 0.37$)} \\
+Vortex vs.\ $w_0w_a\text{CDM}$: $\Delta\text{AIC} / \Delta\text{BIC}$ & $+1.1 / -4.4$ & \textbf{$-1.2 / -6.7$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Profile of $\chi^2 - \chi^2(w_0w_a\text{CDM})$ over a fixed ratio $k = w_a / (1 + w_0)$:
+\begin{center}
+\small
+\begin{tabular}{l c c c c c c c}
+\toprule
+\textbf{$k$} & $-2.0$ & $-3.0$ & $-3.5$ & $-4.0$ & \textbf{$-4.4$ (vortex)} & $-5.0$ & $-6.0$ \\
+\midrule
+Original DES-SN5YR & $+5.65$ & $+0.75$ & $+0.02$ & $+1.20$ & \textbf{$+3.13$} & $+6.32$ & $+9.93$ \\
+DES-Dovekie & $+4.82$ & $+1.35$ & $+0.17$ & $+0.13$ & \textbf{$+0.84$} & $+2.37$ & $+4.45$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Findings:}
+\begin{itemize}
+    \item With the original DES-SN5YR sample, the fixed ratio is in $1.8\sigma$ tension with a free $w_0w_a\text{CDM}$ fit, and the unconstrained fit sits slightly past $a_* = 0.5$ (capping at $a_* \le 0.5$ costs only $0.05$ in $\chi^2$).
+    \item With the recalibrated \textbf{DES-Dovekie} sample, the tension with free $w_0w_a\text{CDM}$ drops to $0.9\sigma$ ($\Delta\chi^2 = +0.8$), $a_* = 0.463$ lies inside the horizon bound, and the vortex model beats $w_0w_a\text{CDM}$ on both AIC ($-1.2$) and BIC ($-6.7$) while beating $\Lambda\text{CDM}$ by $\Delta\chi^2 = +7.4$ ($2.7\sigma$).
+\end{itemize}
+
+\subsection{Symbolic Consistency Audit of the 4D Metric (\S\S \ref{sec:signature_flip}--\ref{sec:spin_ansatz})}
+\label{sec:audit_4d}
+
+The heuristic \S \ref{sec:berger_metric} line element was checked symbolically in SymPy (script: \texttt{vortex\_metric\_check.py}, units $c = R_H = 1$) by computing the Einstein tensor in the orthonormal frame adapted to the Hopf fibration. Five strict limitations were identified:
+\begin{enumerate}
+    \item \textbf{The 4D frame-dragging term is pure gauge.} Because $\Omega_{\text{FD}}(T)$ in Eq.~\eqref{eq:berger_line_element} depends only on $T$, the coordinate shift $\psi \to \psi' + \int\Omega_{\text{FD}}\,dT$ removes it from the metric completely, and the Ricci scalar does not depend on $\Omega_{\text{FD}}$. (Physical frame-dragging requires coupling the Hopf fiber to the exterior Killing coordinate $t$, as in the 5D Myers-Perry metric; see \S \ref{sec:audit_5d}.)
+    \item \textbf{Trapping-region bound under linear scaling $T_0/R_H = \Omega_m$.} $T$ is timelike only where $\Delta(T) < 0$, i.e., $a_*^2 < (T/R_H)^2(1 - (T/R_H)^2)$. Under the linear identification $T_0/R_H = \Omega_m$, this requires:
+    \begin{equation}
+    \label{eq:linear_trapping_bound}
+    a_* \le \Omega_m \sqrt{1 - \Omega_m^2} \approx 0.30
+    \end{equation}
+    Every unconstrained fit ($a_* \approx 0.41\text{--}0.52$) exceeds this linear bound:
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{l c c c l c}
+\toprule
+\textbf{Fit} & \textbf{$\Omega_m$} & \textbf{$a_*$} & \textbf{Linear Bound} & \textbf{$\Delta(T_0)$} & \textbf{$\lambda^2(T_0)$} \\
+\midrule
+Pantheon+ (radiation, \S \ref{sec:rad_test}) & $0.3133$ & $0.414$ & $0.298$ & $+0.083$ (outside) & $18.8$ \\
+DES-SN5YR original (\S \ref{sec:des_test}) & $0.3180$ & $0.520$ & $0.301$ & $+0.180$ ($a_* > 0.5$) & $27.5$ \\
+DES-Dovekie (\S \ref{sec:des_test}) & $0.3147$ & $0.463$ & $0.299$ & $+0.125$ (outside) & $22.9$ \\
+Planck + DESI + Pantheon+ (\S \ref{sec:planck_full}) & $0.3070$ & $0.437$ & $0.292$ & $+0.106$ (outside) & $22.5$ \\
+Planck + DESI + DES-Dovekie (\S \ref{sec:planck_full}) & $0.3072$ & $0.445$ & $0.292$ & $+0.113$ (outside) & $23.2$ \\
+Planck + DESI + Union3 (\S \ref{sec:planck_full}) & $0.3075$ & $0.464$ & $0.293$ & $+0.130$ (outside) & $25.1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+    \item \textbf{Severe spatial anisotropy at $T_0$.} Under $\lambda^2(T_0) = 1 + a_*^2/\Omega_m^4 \approx 18\text{--}28$, the Hopf fiber is stretched $4\text{--}5\times$ relative to the base sphere, incompatible with CMB isotropy.
+    \item \textbf{Exotic stress-energy required.} The Einstein tensor of the Eq.~\eqref{eq:berger_line_element} metric requires negative energy density ($8\pi G\rho \approx -730$ to $-1060$ in units of $R_H^{-2}$) and large anisotropic pressures.
+    \item \textbf{Couplings are not derived from the Eq.~\eqref{eq:berger_line_element} metric.} $Q_{\text{hopf}} = \frac{1}{4} a_*^2 \tau_0$ equals $\frac{1}{4}(\lambda^2 - 1)\tau_0$ evaluated at $T = R_H$ rather than $T_0$; evaluated at $T_0$ it would be $\approx 3.7\text{--}4.2$ for the full-Planck fits (and $2.99$ for the illustrative fit of Appendix~\ref{app:illustrative}), impossible for a probability coefficient. Likewise, $A_{\text{spin}}$, $\gamma_{\text{SMBH}}$, and $E_{\text{vortex}}(z)$ lack an explicit $T$-to-$z$ geodesic derivation from the line element.
+\end{enumerate}
+
+\textbf{Impact of imposing the strict bound $a_* \le 0.30$:}
+\begin{center}
+\small
+\begin{tabular}{l c c c}
+\toprule
+\textbf{SNe Sample} & \textbf{Vortex vs.\ $\Lambda\text{CDM}$ ($a_*$ free)} & \textbf{Vortex vs.\ $\Lambda\text{CDM}$ ($a_* \le 0.30$)} & \textbf{Cost of Bound} \\
+\midrule
+Pantheon+ (radiation) & $+5.32$ ($a_* = 0.414$) & $+4.13$ ($a_* = 0.296$) & $+1.18$ \\
+DES-SN5YR original & $+10.93$ ($a_* = 0.520$) & $+6.31$ ($a_* = 0.299$) & $+4.61$ \\
+DES-Dovekie & $+7.40$ ($a_* = 0.463$) & $+4.99$ ($a_* = 0.297$) & $+2.41$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Rebuilding the Geometry from the Exact 5D Myers-Perry Interior}
+\label{sec:audit_5d}
+
+The exact 5D equal-spin Myers-Perry vacuum black hole metric \cite{Myers1986} in cohomogeneity-1 form ($\sigma_1, \sigma_2, \sigma_3 = d\psi + \cos\theta\,d\phi$ on $S^3$) is:
+\begin{equation}
+\label{eq:myers_perry_5d}
+ds^2 = -\frac{g^2}{h^2} dt^2 + \frac{dr^2}{g^2} + \frac{r^2}{4}\left(\sigma_1^2 + \sigma_2^2\right) + \frac{r^2 h^2}{4}\left(\sigma_3 - W(r) dt\right)^2
+\end{equation}
+where $g^2 = 1 - \frac{2\mu}{r^2} + \frac{2\mu a^2}{r^4}$ ($r^4 g^2 = \Delta(r)$ of \S \ref{sec:signature_flip} with $R_H^2 = 2\mu$), $h^2 = 1 + \frac{2\mu a^2}{r^4}$, and $W(r) = \frac{4\mu a}{r^4 + 2\mu a^2}$. Script: \texttt{vortex\_5d\_myers\_perry.py}.
+
+\begin{itemize}
+    \item \textbf{What works:} SymPy confirms $R_{\mu\nu} = 0$ (exact 5D vacuum solution) for $W = 4\mu a / (r^4 + 2\mu a^2)$ (noting that the heuristic normalization in \S \ref{sec:berger_metric} is a factor of 2 too small). Frame-dragging is physical ($d(\sigma_3 - W\,dt) \neq 0$), and horizons exist for $a_* \le 0.5$.
+    \item \textbf{What fails:}
+    \begin{enumerate}
+        \item Inside the horizon ($r_- < r < r_+$), $r$ becomes timelike, but the exterior Killing coordinate $t$ becomes a \textbf{fourth spatial direction} (topology $\mathbb{R}_t \times S^3$), whose scale $|g|/h$ collapses at both horizons.
+        \item The $S^3$ squashing is $h^2 - 1 = a_*^2 R_H^4 / r^4 \ge a_*^2$ everywhere inside the horizon ($0.11$ at $a_* = 0.30$, and $0.27\text{--}0.44$ at $a_* = 0.41\text{--}0.46$). Matching CMB isotropy ($\sim 10^{-5}$) requires $a_* \lesssim 0.003$, which would make $|w_a| \lesssim 3 \times 10^{-5}$. Thus, within pure vacuum general relativity, $a_*$ cannot simultaneously be a metric squashing parameter and the dark-energy parameter.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Extended Data Tests: Planck Distance Priors, Cosmic Chronometers, and MCMC}
+\label{sec:extended_tests}
+
+This section tests the expansion law against an expanded dataset combining supernovae (Pantheon+, DES-Dovekie, or Union3), DESI DR2 BAO (13 points, $r_d$ free), Planck 2018 $3\times 3$ distance priors $(R, \ell_A, \Omega_b h^2)$ \cite{Chen2019}, and 15 cosmic chronometer $H(z)$ measurements with full systematic covariance \cite{Moresco2020}. Scripts: \texttt{vortex\_full\_tests.py} and \texttt{vortex\_mcmc.py}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{l c c c c X}
+\toprule
+\textbf{Model} & \textbf{Extra} & \textbf{$\Delta\chi^2$} & \textbf{$\Delta\text{AIC}$} & \textbf{$\Delta\text{BIC}$} & \textbf{Best Fit} \\
+\midrule
+\multicolumn{6}{l}{\emph{A. Pantheon+ + DESI DR2 + Planck priors + chronometers (1,611 data points)}} \\
+$\Lambda\text{CDM}$ & $0$ & $0$ & $0$ & $0$ & $h = 0.681, \Omega_m = 0.310$ \\
+\textbf{4D-to-3D vortex} & $1$ & \textbf{$+4.99$} & \textbf{$-2.99$} & $+2.40$ & $a_* = 0.406$ ($w_0 = -0.887, w_a = -0.495$) \\
+4D-to-3D vortex, strict ($a_* \le 0.30$) & $1$ & $+3.96$ & $-1.96$ & $+3.42$ & $a_* = 0.296$ (at bound) \\
+$w_0w_a\text{CDM}$ & $2$ & $+5.50$ & $-1.50$ & $+9.27$ & $w_0 = -0.869, w_a = -0.489$ \\
+\midrule
+\multicolumn{6}{l}{\emph{B. DES-Dovekie + DESI DR2 + Planck priors + chronometers (1,851 data points)}} \\
+$\Lambda\text{CDM}$ & $0$ & $0$ & $0$ & $0$ & $h = 0.681, \Omega_m = 0.311$ \\
+\textbf{4D-to-3D vortex} & $1$ & \textbf{$+6.99$} & \textbf{$-4.99$} & $+0.53$ & $a_* = 0.455$ ($w_0 = -0.858, w_a = -0.622$) \\
+4D-to-3D vortex, strict ($a_* \le 0.30$) & $1$ & $+4.83$ & $-2.83$ & $+2.69$ & $a_* = 0.297$ (at bound) \\
+$w_0w_a\text{CDM}$ & $2$ & $+7.82$ & $-3.82$ & $+7.22$ & $w_0 = -0.838, w_a = -0.606$ \\
+\midrule
+\multicolumn{6}{l}{\emph{C. Union3 + DESI DR2 + Planck priors + chronometers (53 data points)}} \\
+$\Lambda\text{CDM}$ & $0$ & $0$ & $0$ & $0$ & $h = 0.681, \Omega_m = 0.310$ \\
+\textbf{4D-to-3D vortex} & $1$ & \textbf{$+6.62$} & \textbf{$-4.62$} & \textbf{$-2.65$} & $a_* = 0.487$ ($w_0 = -0.838, w_a = -0.711$) \\
+4D-to-3D vortex, strict ($a_* \le 0.30$) & $1$ & $+4.24$ & $-2.24$ & $-0.27$ & $a_* = 0.297$ (at bound) \\
+$w_0w_a\text{CDM}$ & $2$ & $+10.92$ & $-6.92$ & $-2.98$ & $w_0 = -0.707, w_a = -0.949$ \\
+\midrule
+\multicolumn{6}{l}{\emph{D. DESI DR2 + Planck priors + chronometers, no supernovae (31 data points)}} \\
+$\Lambda\text{CDM}$ & $0$ & $0$ & $0$ & $0$ & $h = 0.683, \Omega_m = 0.307$ \\
+\textbf{4D-to-3D vortex} & $1$ & \textbf{$+3.10$} & $-1.10$ & $+0.33$ & $a_* = 0.406$ ($w_0 = -0.887, w_a = -0.495$) \\
+4D-to-3D vortex, strict ($a_* \le 0.30$) & $1$ & $+2.48$ & $-0.48$ & $+0.95$ & $a_* = 0.295$ (at bound) \\
+$w_0w_a\text{CDM}$ & $2$ & $+5.73$ & $-1.73$ & $+1.14$ & $w_0 = -0.532, w_a = -1.419$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{MCMC Posteriors (\texttt{emcee} \cite{ForemanMackey2013}, 32 walkers $\times$ 2,500 steps, flat prior $a_* \in [0, 0.5]$):}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{X l l l}
+\toprule
+\textbf{Parameter} & \textbf{A. Pantheon+} & \textbf{B. DES-Dovekie} & \textbf{C. Union3} \\
+\midrule
+$h$ & $0.6805 \pm 0.0043$ & $0.6797 \pm 0.0041$ & $0.6794 \pm 0.0043$ \\
+$\Omega_m$ & $0.3125 \pm 0.0058$ & $0.3138 \pm 0.0057$ & $0.3143 \pm 0.0060$ \\
+$r_d\text{ [Mpc]}$ (free, recovered) & $147.25 \pm 0.52$ & $147.22 \pm 0.52$ & $147.26 \pm 0.53$ \\
+\textbf{$a_*$} & \textbf{$0.367^{+0.084}_{-0.127}$} & \textbf{$0.406^{+0.065}_{-0.111}$} & \textbf{$0.414^{+0.059}_{-0.106}$} \\
+$a_*$ $95\%$ interval (prior-bounded at $0.50$) & $0.069\text{--}0.490$ & $0.121\text{--}0.496$ & $0.136\text{--}0.495$ \\
+$w_0$ (derived) & $-0.907^{+0.047}_{-0.053}$ & $-0.887^{+0.039}_{-0.053}$ & $-0.882^{+0.036}_{-0.052}$ \\
+$w_a$ (derived) & $-0.405^{+0.232}_{-0.205}$ & $-0.495^{+0.234}_{-0.171}$ & $-0.515^{+0.230}_{-0.158}$ \\
+$P(a_* \le 0.30,\text{ strict bound})$ & $0.27$ & $0.16$ & $0.14$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In all three supernova combinations, $a_* = 0$ (plain $\Lambda\text{CDM}$) is excluded at $>95\%$ confidence, while the upper ends of the $95\%$ intervals ($0.490\text{--}0.496$) are truncated by the $a_* \le 0.50$ prior boundary. The sound horizon $r_d \approx 147.2\text{ Mpc}$ is recovered independently from the data.
+
+\subsection{Full Planck 2018 Likelihood Test (Cobaya + CAMB)}
+\label{sec:planck_full}
+
+Replacing compressed CMB priors with the \textbf{Planck 2018 likelihood} \cite{Planck2020Likelihood,Planck2020,Planck2020Lensing} (low-$\ell$ TT, low-$\ell$ EE, high-$\ell$ \texttt{plik-lite} TTTEEE, and CMB lensing; cosmic chronometers are not included in these runs) inside Cobaya \cite{Torrado2021} and CAMB \cite{Lewis2000} (with $r_d$ computed physically by CAMB and dark-energy perturbations solved via CAMB's PPF module \cite{Fang2008}; script: \texttt{vortex\_planck\_full.py}) increases the vortex model's $\Delta\chi^2$ advantage over $\Lambda\text{CDM}$ by a factor of $1.6\text{--}2.0\times$ relative to the compressed-prior fits.
+
+\paragraph{Pipeline verification against published DESI DR2 and Dovekie $w_0w_a\text{CDM}$ results:}
+DESI DR2 Results II \cite{DESI2025} used Planck PR4 CamSpec and ACT DR6 lensing rather than Planck 2018 \texttt{plik-lite}, which likely accounts for the slight offset between $+10.2$ and $+12.5$ in the no-SNe baseline. For DES-Dovekie, Popovic et al.\ \cite{DESDovekie2025} report $w_0 = -0.803 \pm 0.054, w_a = -0.72 \pm 0.21$ ($3.2\sigma$), and DESI DR2 Results IV \cite{DESI2026} (using an updated Planck PR4 + ACT DR6 + SPT-3G CMB combination and DESI Ly$\alpha$ full-shape data, so it serves as a close reference rather than an identical dataset match) reports $w_0 = -0.821 \pm 0.054, w_a = -0.65 \pm 0.20$ with $\Delta\chi^2_{\text{MAP}} = -12.9$ ($+12.9$ in the sign convention below), compared to $-0.794 / -0.769$ and $+13.1$ found here:
+\begin{center}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Combination} & \textbf{This Work $w_0 / w_a$} & \textbf{Published Reference} & \textbf{This Work $\Delta\chi^2$} & \textbf{Ref.\ $|\Delta\chi^2_{\text{MAP}}|$} \\
+\midrule
+Planck + DESI & $-0.418 / -1.739$ & $-0.42 / -1.75$ \cite{DESI2025} & $+10.2$ & $+12.5$ \cite{DESI2025} \\
++ Pantheon+ & $-0.839 / -0.641$ & $-0.838 / -0.62$ \cite{DESI2025} & $+10.3$ & $+10.7$ \cite{DESI2025} \\
++ Union3 & $-0.655 / -1.115$ & $-0.667 / -1.09$ \cite{DESI2025} & $+16.4$ & $+17.4$ \cite{DESI2025} \\
++ DES-Dovekie & $-0.794 / -0.769$ & $-0.821 / -0.65$ \cite{DESI2026} & $+13.1$ & $+12.9$ \cite{DESI2026} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Planck 2018 (\texttt{plik-lite}) + DESI DR2 + SNe Results:}
+For BIC, the effective sample size $N$ counts the Planck likelihood bins, DESI BAO points ($\sim 690$ non-SNe points combined), and supernovae: $N \approx 2{,}270$ (Pantheon+), $2{,}510$ (DES-Dovekie), $712$ (Union3), and $690$ (no SNe).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l l c c c c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Data} & \textbf{Model} & \textbf{$\chi^2$} & \textbf{$\Delta\chi^2$} & \textbf{$\Delta\text{AIC}$} & \textbf{$\Delta\text{BIC}$} & \textbf{Best Fit} \\
+\midrule
+Planck + DESI + Pantheon+ & $\Lambda\text{CDM}$ & $2434.67$ & $0$ & $0$ & $0$ & $H_0 = 68.37$, $\Omega_m = 0.302$ \\
+ & \textbf{Vortex 4D$\to$3D} & $2424.95$ & \textbf{$+9.71$ ($3.1\sigma$)} & \textbf{$-7.71$} & \textbf{$-1.99$} & $a_* = 0.437$, $w_0 = -0.868$, $w_a = -0.573$ \\
+ & $w_0w_a\text{CDM}$ & $2424.35$ & $+10.31$ & $-6.31$ & $+5.14$ & $w_0 = -0.839$, $w_a = -0.641$ \\
+\midrule
+Planck + DESI + DES-Dovekie & $\Lambda\text{CDM}$ & $2663.43$ & $0$ & $0$ & $0$ & $H_0 = 68.26$, $\Omega_m = 0.303$ \\
+ & \textbf{Vortex 4D$\to$3D} & $2651.91$ & \textbf{$+11.52$ ($3.4\sigma$)} & \textbf{$-9.52$} & \textbf{$-3.69$} & $a_* = 0.445$, $w_0 = -0.863$, $w_a = -0.594$ \\
+ & $w_0w_a\text{CDM}$ & $2650.37$ & $+13.06$ & $-9.06$ & $+2.60$ & $w_0 = -0.794$, $w_a = -0.769$ \\
+\midrule
+Planck + DESI + Union3 & $\Lambda\text{CDM}$ & $1056.68$ & $0$ & $0$ & $0$ & $H_0 = 68.26$, $\Omega_m = 0.303$ \\
+ & \textbf{Vortex 4D$\to$3D} & $1046.30$ & \textbf{$+10.38$ ($3.2\sigma$)} & $-8.38$ & \textbf{$-3.81$} & $a_* = 0.464$, $w_0 = -0.851$, $w_a = -0.645$ \\
+ & $w_0w_a\text{CDM}$ & $1040.25$ & $+16.43$ & $-12.43$ & $-3.29$ & $w_0 = -0.655$, $w_a = -1.115$ \\
+\midrule
+Planck + DESI (no SNe) & $\Lambda\text{CDM}$ & $1027.93$ & $0$ & $0$ & $0$ & $H_0 = 68.39$, $\Omega_m = 0.301$ \\
+ & \textbf{Vortex 4D$\to$3D} & $1021.92$ & \textbf{$+6.01$ ($2.5\sigma$)} & $-4.01$ & $+0.53$ & $a_* = 0.451$, $w_0 = -0.859$, $w_a = -0.609$ \\
+ & $w_0w_a\text{CDM}$ & $1017.72$ & $+10.21$ & $-6.21$ & $+2.87$ & $w_0 = -0.418$, $w_a = -1.739$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Direct comparison of 1-parameter Vortex vs.\ 2-parameter $w_0w_a\text{CDM}$ ($1\text{ dof}$):}
+\begin{center}
+\small
+\begin{tabular}{l c c l l}
+\toprule
+\textbf{Data} & \textbf{$\chi^2_{\text{vortex}} - \chi^2_{w_0w_a}$} & \textbf{Tension} & \textbf{$\Delta\text{AIC}$} & \textbf{$\Delta\text{BIC}$} \\
+\midrule
++ Pantheon+ & $+0.60$ & $0.8\sigma$ & \textbf{$-1.40$ (vortex preferred)} & \textbf{$-7.13$ (vortex preferred)} \\
++ DES-Dovekie & $+1.54$ & $1.2\sigma$ & \textbf{$-0.46$ (vortex preferred)} & \textbf{$-6.29$ (vortex preferred)} \\
++ Union3 & $+6.05$ & $2.5\sigma$ & $+4.05$ ($w_0w_a$ preferred) & $-0.52$ (even) \\
+No SNe & $+4.20$ & $2.0\sigma$ & $+2.20$ ($w_0w_a$ preferred) & \textbf{$-2.34$ (vortex preferred)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Bayesian Evidence (Nested Sampling via \texttt{dynesty})}
+\label{sec:evidence}
+
+Bayesian marginal likelihoods ($\ln Z$) were computed via nested sampling (\texttt{dynesty} \cite{Speagle2020}, 500 live points, rejection-walk sampling; script: \texttt{vortex\_evidence.py}) on the compressed-CMB likelihood of \S \ref{sec:extended_tests} (supernovae + DESI DR2 BAO + Planck 2018 $3\times 3$ distance priors + cosmic chronometers), using flat priors: $h \in (0.50, 0.90)$, $\Omega_m \in (0.15, 0.45)$, $\Omega_b h^2 \in (0.018, 0.027)$, $r_d \in (120, 175)\text{ Mpc}$; vortex $a_* \in (0, 0.5)$; strict vortex $a_* \in (0, 0.30)$; and DESI DR2 priors $w_0 \in (-3, 1)$, $w_a \in (-3, 2)$ for $w_0w_a\text{CDM}$. Because the marginal likelihood integrates over the prior volume, the resulting Bayes factors depend directly on the chosen prior widths: in particular, the broad standard prior box on $(w_0, w_a)$ imposes a substantial Occam penalty on $w_0w_a\text{CDM}$. Statistical uncertainties on $\ln B$ are $\approx \pm 0.24$ for Vortex vs.\ $\Lambda\text{CDM}$ and $\approx \pm 0.26$ for comparisons involving $w_0w_a\text{CDM}$ (where the $\ln Z$ uncertainty is $\approx 0.20$).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c}
+\toprule
+ & \multicolumn{3}{c}{$\ln B$ vs.\ $\Lambda\text{CDM}$} & $\ln B$ (odds) \\
+\cmidrule(lr){2-4}
+\textbf{Data (compressed Planck priors)} & \textbf{Vortex} & \textbf{Strict} & \textbf{$w_0w_a\text{CDM}$} & \textbf{Vortex vs.\ $w_0w_a\text{CDM}$} \\
+\midrule
+Pantheon+ + DESI + Planck priors + CC & \textbf{$+1.84 \pm 0.24$} & $+1.34 \pm 0.24$ & $-3.62 \pm 0.26$ & \textbf{$+5.46 \pm 0.26$ ($235{:}1$)} \\
+DES-Dovekie + DESI + Planck priors + CC & \textbf{$+2.38 \pm 0.24$} & $+1.36 \pm 0.24$ & $-2.76 \pm 0.26$ & \textbf{$+5.14 \pm 0.26$ ($171{:}1$)} \\
+Union3 + DESI + Planck priors + CC & \textbf{$+2.13 \pm 0.24$} & $+0.96 \pm 0.24$ & $-0.62 \pm 0.26$ & \textbf{$+2.75 \pm 0.26$ ($15.6{:}1$)} \\
+DESI + Planck priors + CC (no SNe) & $+0.74 \pm 0.24$ & $+0.76 \pm 0.24$ & $-2.06 \pm 0.26$ & \textbf{$+2.80 \pm 0.26$ ($16.4{:}1$)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Vortex vs.\ $\Lambda\text{CDM}$:} Weak evidence for the vortex model on the Jeffreys scale ($\ln B = +1.84$ to $+2.38 \pm 0.24$, betting odds of roughly $6:1$ to $11:1$) across all three supernova compilations, and inconclusive without supernovae ($+0.74$). Because the Planck 2018 \texttt{plik-lite} likelihood (\S \ref{sec:planck_full}) gives a larger $\Delta\chi^2$ gap than the compressed distance priors used here, full-Planck Bayes factors might be stronger, though nested sampling on the full Boltzmann likelihood ($\sim 250{,}000$ CAMB evaluations per model) has not yet been performed.
+    \item \textbf{Vortex vs.\ $w_0w_a\text{CDM}$:} Moderate to strong evidence for the vortex model in every combination ($\ln B = +2.75$ to $+5.46 \pm 0.26$, odds of $16:1$ to $235:1$)---including Union3, where $w_0w_a\text{CDM}$ achieved the lower point-estimate $\chi^2$. The vortex model's fixed slope concentrates prior mass along the empirical likelihood ridge, whereas $w_0w_a\text{CDM}$ pays a large Occam penalty for wide $(w_0, w_a)$ priors.
+\end{itemize}
+
+\subsection{Testing Alternative Geometric Realizations: Rescaled Position, Axial Torsion, and $SU(2)$ Condensates}
+\label{sec:alt_geom}
+
+Three theoretical modifications were tested symbolically and numerically to address the geometric problems identified in \S\S \ref{sec:audit_4d}--\ref{sec:audit_5d} (scripts: \texttt{vortex\_rescaled\_torsion\_test.py} and \texttt{vortex\_su2\_audit.py}).
+
+\paragraph{1. Alternative post-hoc observer position: $(T_0/R_H)^2 = \Omega_m$ instead of $T_0/R_H = \Omega_m$.}
+To test whether the linear trapping-bound conflict of \S \ref{sec:audit_4d} can be relaxed, I consider an alternative post-hoc identification introduced after the fits, $\Omega_m = (T_0/R_H)^2$, which keeps $\tau_0 = 1 - (T_0/R_H)^2 = 1 - \Omega_m$ unchanged while modifying the horizon trapping condition $\Delta(T_0) \le 0$ to:
+\begin{equation}
+\label{eq:rescaled_trapping_bound}
+\Omega_m^2 - \Omega_m + a_*^2 \le 0 \implies a_* \le \sqrt{\Omega_m (1 - \Omega_m)} \approx 0.461
+\end{equation}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l c c c c c c}
+\toprule
+\textbf{Full-Planck Fit (\S \ref{sec:planck_full})} & \textbf{$\Omega_m$} & \textbf{$a_*$} & \textbf{Bound} & \textbf{Inside?} & \textbf{Position} & \textbf{$\lambda^2 - 1$} \\
+\midrule
+Planck + DESI + Pantheon+ & $0.3070$ & $0.437$ & $0.4612$ & yes & $0.13$ & $2.03$ \\
+Planck + DESI + DES-Dovekie & $0.3072$ & $0.445$ & $0.4613$ & yes & $0.10$ & $2.10$ \\
+Planck + DESI + Union3 & $0.3075$ & $0.464$ & $0.4615$ & \textbf{no} & $-0.02$ & $2.28$ \\
+Planck + DESI (no SNe) & $0.3078$ & $0.451$ & $0.4616$ & yes & $0.07$ & $2.15$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize Position: fractional distance of $T_0$ from the inner horizon $R_-$ (0) to the outer horizon $R_+$ (1). $\lambda^2 - 1$: Berger-sphere squashing at $T_0$.\par}
+\emph{Verdict:} This resolves the trapping-bound conflict for three of the four full-Planck fits, placing $T_0$ within $7\text{--}13\%$ of the way from the inner Cauchy horizon $R_-$ to $R_+$, while the Union3 fit sits $2\%$ beyond $R_-$. However, it \textbf{does not fix the metric anisotropy}: the Berger-sphere squashing at $T_0$ remains $\lambda^2 - 1 = a_*^2/\Omega_m^2 \approx 2.0\text{--}2.3$, five orders of magnitude above the $\sim 10^{-5}$ CMB isotropy limit.
+
+\paragraph{2. Algebraic Einstein-Cartan axial torsion on a round $S^3$.}
+Putting rotation into a totally antisymmetric torsion tensor $T_{ijk} = 2h(T)\epsilon_{ijk}$ on a round $S^3$ ($\lambda = 1$) preserves exact spatial isotropy. However, standard algebraic Einstein-Cartan torsion scales as stiff matter ($-\Omega_s(1+z)^6$, $w = +1$): if repulsive ($\Omega_s > 0$), $w_{\text{eff}}(z) < -1$ everywhere (never yielding $w_0 > -1$); if attractive ($\Omega_s < 0$), $w_a > 0$ (wrong sign). Worse, $(1+z_*)^6 \approx 10^{18}$ at recombination drives the fitted parameter to $\Omega_s \approx -1 \times 10^{-20}$ with $\Delta\chi^2 = 0.00$.
+
+\paragraph{3. $SU(2)$ gauge/torsion condensate locked to the Maurer-Cartan triad of a round $S^3$.}
+In cosmological gauge-field models, it is well known that because $S^3 \cong SU(2)$, locking an internal $SU(2)$ gauge field to the left-invariant Maurer-Cartan 1-forms $\sigma^a$ of a round $S^3$/FLRW background, $A^a = \psi(t)\sigma^a$ (where $d\sigma^a = \frac{1}{2}\epsilon^a_{bc}\sigma^b \wedge \sigma^c$), compensates spatial rotations with internal $SU(2)$ gauge transformations \cite{Cervero1978,Galtsov1991,Maleknejad2011,Adshead2012}. Explicit symbolic derivation of the Yang-Mills field strength $F^a = dA^a + \frac{g}{2}\epsilon^a_{bc}A^b \wedge A^c$ in \texttt{vortex\_su2\_audit.py} confirms that in the orthonormal frame:
+\begin{equation}
+\label{eq:su2_eb_fields}
+E^a_i = \frac{2\dot{\psi}}{a} \delta^a_i, \qquad B^a_i = \frac{4\psi(1 + g\psi)}{a^2} \delta^a_i
+\end{equation}
+\begin{itemize}
+    \item \emph{What succeeds:} Both $E^a_i$ and $B^a_i$ are strictly proportional to the identity matrix $\delta^a_i$. Consequently, the stress-energy tensor is \textbf{exactly isotropic with zero shear} for any amplitude $\psi(t)$, removing the Berger-sphere squashing problem while retaining a non-zero, parity-odd chiral Pontryagin density $E^a_i B^a_i \neq 0$.
+    \item \emph{What remains open:} For a canonical Yang-Mills Lagrangian, the stress-energy trace vanishes ($-\rho + 3p = 0$), yielding radiation-like behavior ($w = 1/3$) for any $\psi(t)$. Furthermore, because the vortex expansion law crosses $w = -1$ at $z_{\text{cross}} \approx 0.30$ ($1 + w = +0.14$ today vs.\ $-0.16$ at $z = 1$), the Vikman no-go theorem \cite{Vikman2005} shows that a single minimally coupled scalar field (k-essence) cannot cross $w = -1$ without its kinetic function $K(\psi)$ flipping sign (developing a ghost instability) at $z_{\text{cross}}$. (Note also that $z_{\text{cross}} = \tau_0/(3 - \tau_0) \approx 0.300$ and matter-dark energy equality $z_{\text{eq}} \approx 0.334$ are distinct functions of $\Omega_m$ that happen to cross near $\Omega_m = 0.315$.)
+    \item \emph{Viable ghost-free route:} Reproducing $w(z)$ on the isotropic $SU(2)$-locked $S^3$ without a ghost could be realized by a higher-derivative \textbf{kinetic braiding (Horndeski $G_3$-type)} coupling \cite{Deffayet2010} or a multi-field dark-sector interaction.
+\end{itemize}
+
+% ==============================================================================
+\section{Conclusions and Open Next Steps}
+\label{sec:conclusions}
+% ==============================================================================
+
+\subsection{Overall Status of the Theory}
+\label{sec:status}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.6cm} X}
+\toprule
+Component of Framework & Current Status After Audit \\
+\midrule
+1-Parameter Expansion Law ($w(z) = -1 + \tau_0 a_*^2 - 3a_*^2 z/(1+z)$) & \textbf{Supported at $2.5\sigma\text{--}3.4\sigma$ as an economical dynamical dark-energy model.} Beats $\Lambda\text{CDM}$ across every dataset combination tested (reflecting the underlying DESI $w_0w_a$ preference), reaching $\Delta\chi^2 = +9.71$ to $+11.52$ ($3.1\sigma\text{--}3.4\sigma$) with supernovae and $+6.01$ ($2.5\sigma$) without supernovae using Planck 2018 (\texttt{plik-lite}) + DESI DR2 (\S \ref{sec:planck_full}). Weakly favored over $\Lambda\text{CDM}$ ($\ln B = +1.84$ to $+2.38 \pm 0.24$) and moderately to strongly favored over 2-parameter $w_0w_a\text{CDM}$ ($\ln B = +2.75$ to $+5.46 \pm 0.26$) in compressed-Planck Bayesian evidence (\S \ref{sec:evidence}). \\
+\addlinespace
+Fixed Slope Prediction ($w_a / (1 + w_0) = -3 / \tau_0 \approx -4.4$) & \textbf{Consistent with Pantheon+ ($0.8\sigma$) and DES-Dovekie ($0.9\text{--}1.2\sigma$)}; shows mild $1.8\text{--}2.5\sigma$ tension with original DES-SN5YR and Union3 (\S\S \ref{sec:ratio_test}--\ref{sec:des_test}, \ref{sec:planck_full}). Supernova calibration is the primary discriminator. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.6cm} X}
+\toprule
+Component of Framework & Current Status After Audit (Continued) \\
+\midrule
+Geometric Derivation (\S\S \ref{sec:audit_4d}--\ref{sec:audit_5d}, \ref{sec:alt_geom}) & \textbf{Partially resolved; action derivation remains open.} Metric-based rotation (4D Berger sphere or 5D Myers-Perry interior) fails due to excessive $S^3$ squashing ($\sim \mathcal{O}(a_*^2) \gg 10^{-5}$). Locking an $SU(2)$ condensate to the Maurer-Cartan triad of a round $S^3$ ($A^a = \psi(t)\sigma^a$ \cite{Cervero1978,Galtsov1991,Maleknejad2011,Adshead2012}, \S \ref{sec:alt_geom}) solves the isotropy and chirality problem, and the alternative post-hoc identification $(T_0/R_H)^2 = \Omega_m$ relaxes the trapping bound for 3 of 4 fits ($a_* \le 0.461$), while deriving both the partition and the phantom crossing from a ghost-free action remains open. \\
+\addlinespace
+Galaxy Spin, SMBH Seeding, Horizon CMB Trace, and Quantum Sectors (Axioms 4--6) & \textbf{Untested on public catalogs / Qualitative.} All cosmological fits assume standard early-universe recombination physics (leaving Axiom 4 untested), Axiom 6 makes no quantitative observational predictions yet, and the phenomenological spin and SMBH formulas (Appendix~\ref{app:illustrative}) have only been evaluated on illustrative binned arrays rather than raw catalogs with selection functions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Open Theoretical Next Steps}
+\label{sec:next_theory}
+\begin{enumerate}
+    \item \textbf{Construct an explicit ghost-free action on the $SU(2)$-locked $S^3$:} Build a kinetic-braiding (Horndeski $G_3$ \cite{Deffayet2010}) or coupled gauge-scalar Lagrangian for $A^a = \psi(t)\sigma^a$ that derives the fixed slope ratio $w_a / (1 + w_0) = -3 / \tau_0$ from first principles while maintaining positive kinetic energy ($D_{\text{kin}} > 0$) and gradient stability ($c_s^2 > 0$) across the phantom crossing at $z_{\text{cross}} \approx 0.30$.
+    \item \textbf{Derive the observer horizon partition $(T_0/R_H)^2 = \Omega_m$ and stability near $R_-$:} Provide a first-principles dynamical explanation for why the present hypersurface sits near the inner horizon turnaround ($a_* \approx 0.44\text{--}0.46$ vs.\ the bound $\sqrt{\Omega_m(1-\Omega_m)} \approx 0.461$) without triggering Cauchy-horizon instabilities.
+    \item \textbf{Formulate quantitative perturbation and sub-vortex equations:} Develop a rigorous $3+1\text{D}$ hypersurface projection for sub-vortex throats (\S \ref{sec:subvortex_qualitative}) and derive any galaxy-spin or black-hole scaling laws from the action prior to catalog fitting.
+\end{enumerate}
+
+\subsection{Open Observational Next Steps}
+\label{sec:next_obs}
+\begin{enumerate}
+    \item \textbf{Full-Planck Bayesian Evidence on a compute cluster:} Extend the \texttt{dynesty} nested-sampling runs of \S \ref{sec:evidence} from the compressed Planck distance priors to the Planck 2018 \texttt{plik-lite} likelihood of \S \ref{sec:planck_full} ($\sim 250{,}000$ CAMB evaluations per model).
+    \item \textbf{Raw catalog testing for Galaxy Spins and JWST SMBHs:} Test any derived spin or black-hole predictions against published unbinned galaxy-spin catalogs (including the null re-analyses of Refs.~\cite{Iye2021,Stiskalek2024,Patel2024}) and unbinned JWST high-$z$ AGN catalogs \cite{Harikane2023,Maiolino2024,Matthee2024,Kocevski2024} with explicit flux and volume selection modeling.
+    \item \textbf{Updated DESI DR2 Results IV, Union3.1, and Upcoming Stage-IV Surveys:} Re-run the full likelihood and evidence pipeline on the updated DESI DR2 Results IV dataset (including Ly$\alpha$ full-shape and SPT-3G CMB data) and Union3.1 \cite{DESI2026}, and test the sharp slope prediction $w_a / (1 + w_0) = -3 / (1 - \Omega_m) \approx -4.4$ against upcoming DESI DR3, Euclid, and Rubin Observatory LSST releases.
+\end{enumerate}
+
+% ==============================================================================
+\section{Reproducible Python Verification Suite and Code Availability}
+\label{sec:code_suite}
+% ==============================================================================
+
+\subsection{Analysis Script Index and Reproducibility Notes}
+\label{sec:script_index}
+
+All Python verification scripts, shell batch runners (\texttt{run\_planck\_all.sh}, \texttt{run\_evidence\_all.sh}), pinned package requirements (\texttt{requirements.txt}), data download script and checksums (\texttt{fetch\_data.sh}, \texttt{SHA256SUMS}) with instructions (\texttt{README.md}), Cobaya YAML configuration files, and logged minimizer (\texttt{planck\_runs/*.minimum.txt}) and nested-sampling evidence summary outputs (\texttt{evidence\_runs/*.txt}) are provided in the ancillary files directory (\texttt{anc/}) distributed alongside this manuscript, with the complete standalone radiation-corrected verification script reproduced in \S \ref{sec:standalone_code}. External Planck 2018 likelihood data packages (\texttt{cobaya\_packages/}) are installed directly via Cobaya (\texttt{cobaya-install}) rather than redistributed.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Ancillary File / Path (\texttt{anc/})} & \textbf{Section} & \textbf{Purpose} \\
+\midrule
+\texttt{vortex\_radiation.py} & \S \ref{sec:rad_test} & Radiation-corrected expansion fit (1,580 Pantheon+ SNe + DESI DR2 BAO + Planck 2018 $R_{\text{CMB}}$). \\
+\texttt{vortex\_ratio\_test.py} & \S \ref{sec:ratio_test} & Likelihood profile of the fixed slope ratio $w_a/(1+w_0) = -3/\tau_0$ vs.\ free $w_0w_a\text{CDM}$ and DESI contours. \\
+\texttt{vortex\_desy5.py} & \S \ref{sec:des_test} & Full likelihood comparison on Original DES-SN5YR (1,829 SNe) and 2025 DES-Dovekie (1,820 SNe). \\
+\texttt{vortex\_metric\_check.py} & \S \ref{sec:audit_4d} & Symbolic SymPy audit of the \S \ref{sec:berger_metric} 4D Berger-sphere metric, trapping bound, and Einstein tensor. \\
+\texttt{vortex\_5d\_myers\_perry.py} & \S \ref{sec:audit_5d} & Symbolic SymPy verification of the exact 5D equal-spin Myers-Perry vacuum interior. \\
+\texttt{vortex\_full\_tests.py} & \S \ref{sec:extended_tests} & Extended fits adding Union3, Planck 2018 $3\times 3$ distance priors $(R, \ell_A, \Omega_b h^2)$, and 15 cosmic chronometers. \\
+\texttt{vortex\_mcmc.py} & \S \ref{sec:extended_tests} & \texttt{emcee} Markov Chain Monte Carlo posterior sampling (32 walkers $\times$ 2,500 steps) across Pantheon+, Dovekie, and Union3. \\
+\texttt{vortex\_planck\_full.py} & \S \ref{sec:planck_full} & Planck 2018 likelihood (low-$\ell$ TT/EE, \texttt{plik-lite} TTTEEE, lensing) + DESI DR2 + SNe via Cobaya and CAMB. \\
+\texttt{vortex\_evidence.py} & \S \ref{sec:evidence} & \texttt{dynesty} nested-sampling Bayesian evidence ($\ln B$) calculation against $\Lambda\text{CDM}$ and $w_0w_a\text{CDM}$. \\
+\texttt{vortex\_rescaled\_torsion\_test.py} & \S \ref{sec:alt_geom} & Symbolic and numerical tests of $(T_0/R_H)^2 = \Omega_m$ rescaling and $a^{-6}$ Einstein-Cartan axial torsion. \\
+\texttt{vortex\_su2\_audit.py} & \S \ref{sec:alt_geom} & First-principles Maurer-Cartan derivation of the isotropic $SU(2)$ triad-locked condensate $A^a = \psi(t)\sigma^a$ on $S^3$. \\
+\texttt{vortex\_model.py}, \texttt{vortex\_cmb\_shift.py} & App.\ \ref{app:illustrative} & Initial exploratory prototyping scripts (unintegrated shortcut vs.\ path-integrated geodesic on mock 6-point SNe). \\
+\texttt{vortex\_joint\_spin.py}, \texttt{vortex\_unified.py} & App.\ \ref{app:illustrative} & Exploratory scripts coupling the expansion fit to illustrative binned galaxy-spin and SMBH arrays. \\
+\texttt{vortex\_pantheon.py} & App.\ \ref{app:illustrative} & Initial unbinned 1,580 Pantheon+ SNe downloader and Cholesky solver prior to the \S \ref{sec:rad_test} radiation correction. \\
+\texttt{run\_planck\_all.sh}, \texttt{run\_evidence\_all.sh} & \S\S \ref{sec:planck_full}--\ref{sec:evidence} & Batch execution scripts that run the Cobaya full-Planck minimizations and \texttt{dynesty} evidence jobs. \\
+\texttt{fetch\_data.sh}, \texttt{SHA256SUMS} & \S\S \ref{sec:rad_test}--\ref{sec:evidence} & Downloads the public supernova and chronometer data from pinned repository commits and verifies SHA-256 checksums. \\
+\texttt{README.md}, \texttt{requirements.txt}, \texttt{*.yaml} & \S\S \ref{sec:rad_test}--\ref{sec:alt_geom} & Data-folder setup instructions, pinned Python dependencies, and Cobaya YAML configuration files. \\
+\texttt{planck\_runs/*.minimum.txt}, \texttt{evidence\_runs/*.txt} & \S\S \ref{sec:planck_full}--\ref{sec:evidence} & Logged BOBYQA minimizer outputs and \texttt{dynesty} nested-sampling evidence summary logs. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Standalone Reproducible Script (Pantheon+ + DESI DR2 + Radiation-Corrected CMB)}
+\label{sec:standalone_code}
+
+\footnotesize
+\begin{verbatim}
+import os
+import urllib.request
+import numpy as np
+from scipy.linalg import cho_factor, cho_solve
+from scipy.optimize import minimize
+
+C_LIGHT = 299792.458  # km/s
+DATA_DIR = "./pantheon_data"
+BASE_URL = (
+    "https://raw.githubusercontent.com/PantheonPlusSH0ES/"
+    "DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/"
+)
+DAT_URL = BASE_URL + "Pantheon%2BSH0ES.dat"
+COV_URL = BASE_URL + "Pantheon%2BSH0ES_STAT%2BSYS.cov"
+
+DESI_DR2_ISO = (0.295, 7.942, 0.075)
+DESI_DR2_ANISO = [
+    (0.510, 13.588, 0.167, 21.863, 0.425, -0.459),
+    (0.706, 17.351, 0.177, 19.455, 0.330, -0.404),
+    (0.934, 21.576, 0.152, 17.641, 0.193, -0.416),
+    (1.321, 27.601, 0.318, 14.176, 0.221, -0.434),
+    (1.484, 30.512, 0.760, 12.817, 0.516, -0.500),
+    (2.330, 38.988, 0.531,  8.632, 0.101, -0.431),
+]
+Z_CMB, R_CMB_OBS, R_CMB_ERR = 1089.80, 1.7502, 0.0046
+OMEGA_R_H2 = 2.469e-5 * (1.0 + 0.2271 * 3.044)
+
+
+def load_or_download_pantheon():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    dat_path = os.path.join(DATA_DIR, "Pantheon+SH0ES.dat")
+    cov_path = os.path.join(DATA_DIR, "Pantheon+SH0ES_STAT+SYS.cov")
+    npz_cache = os.path.join(DATA_DIR, "pantheon_cov_cache.npz")
+
+    if not os.path.exists(dat_path):
+        urllib.request.urlretrieve(DAT_URL, dat_path)
+    if os.path.exists(npz_cache):
+        c = np.load(npz_cache)
+        return c["z_hd"], c["z_hel"], c["mu_obs"], c["cov_hubble"]
+    if not os.path.exists(cov_path):
+        urllib.request.urlretrieve(COV_URL, cov_path)
+
+    with open(dat_path, "r") as f:
+        header = f.readline().strip().split()
+        idx = {name: i for i, name in enumerate(header)}
+        rows = [line.strip().split() for line in f if line.strip()]
+
+    z_hd_all = np.array([float(r[idx["zHD"]]) for r in rows])
+    z_hel_all = np.array([float(r[idx["zHEL"]]) for r in rows])
+    m_b_corr = np.array([float(r[idx["m_b_corr"]]) for r in rows])
+    is_calib = np.array([int(float(r[idx["IS_CALIBRATOR"]])) for r in rows])
+
+    raw_cov = np.loadtxt(cov_path)
+    n_tot = int(raw_cov[0])
+    cov_full = raw_cov[1:].reshape((n_tot, n_tot))
+
+    mask = (z_hd_all > 0.01) & (is_calib == 0)
+    z_hd, z_hel, mu_obs = z_hd_all[mask], z_hel_all[mask], m_b_corr[mask]
+    cov_hubble = cov_full[np.ix_(mask, mask)]
+    np.savez_compressed(
+        npz_cache, z_hd=z_hd, z_hel=z_hel, mu_obs=mu_obs, cov_hubble=cov_hubble
+    )
+    return z_hd, z_hel, mu_obs, cov_hubble
+
+
+def E_z_cpl_radiation(z, omega_m, w0, wa, h_val=0.674):
+    omega_r = OMEGA_R_H2 / (h_val ** 2)
+    omega_de = 1.0 - omega_m - omega_r
+    de_s = ((1.0 + z) ** (3.0 * (1.0 + w0 + wa))) * np.exp(-3.0 * wa * z / (1.0 + z))
+    return np.sqrt(omega_m * (1.0 + z)**3 + omega_r * (1.0 + z)**4 + omega_de * de_s)
+
+
+def build_expansion_evaluator(z_hd, z_hel, mu_obs, cov_hubble, h_val=0.674):
+    cho_cov = cho_factor(cov_hubble, lower=True)
+    ones_vec = np.ones_like(mu_obs)
+    cinv_ones = cho_solve(cho_cov, ones_vec)
+    ones_cinv_ones = np.dot(ones_vec, cinv_ones)
+
+    z_grid = np.linspace(0.0, 2.40, 2401)
+    gl_n, gl_w = np.polynomial.legendre.leggauss(64)
+    z_hi_n = 0.5 * (Z_CMB - 2.40) * gl_n + 0.5 * (Z_CMB + 2.40)
+    z_hi_w = 0.5 * (Z_CMB - 2.40) * gl_w
+
+    def evaluate_cpl(hrd, omega_m, w0, wa):
+        if not (9000.0 < hrd < 11500.0 and 0.15 < omega_m < 0.45):
+            return 1e10
+        inv_E = 1.0 / E_z_cpl_radiation(z_grid, omega_m, w0, wa, h_val)
+        dz = z_grid[1] - z_grid[0]
+        cum_int = np.zeros_like(z_grid)
+        cum_int[1:] = np.cumsum(0.5 * (inv_E[:-1] + inv_E[1:]) * dz)
+
+        int_sne = np.interp(z_hd, z_grid, cum_int)
+        delta_mu = mu_obs - 5.0 * np.log10((1.0 + z_hel) * int_sne)
+        cinv_d = cho_solve(cho_cov, delta_mu)
+        c2_sne = (np.dot(delta_mu, cinv_d)
+                  - np.dot(ones_vec, cinv_d)**2 / ones_cinv_ones)
+
+        c2_bao = 0.0
+        z_iso, dv_obs, dv_err = DESI_DR2_ISO
+        dh_iso = C_LIGHT / (hrd * E_z_cpl_radiation(z_iso, omega_m, w0, wa, h_val))
+        dm_iso = (C_LIGHT / hrd) * np.interp(z_iso, z_grid, cum_int)
+        c2_bao += ((dv_obs - (z_iso * dm_iso**2 * dh_iso)**(1.0 / 3.0)) / dv_err) ** 2
+
+        for (z_a, dm_obs, dm_err, dh_obs, dh_err, r_c) in DESI_DR2_ANISO:
+            dh_t = C_LIGHT / (hrd * E_z_cpl_radiation(z_a, omega_m, w0, wa, h_val))
+            dm_t = (C_LIGHT / hrd) * np.interp(z_a, z_grid, cum_int)
+            rm, rh = (dm_obs - dm_t) / dm_err, (dh_obs - dh_t) / dh_err
+            c2_bao += (rm**2 + rh**2 - 2.0 * r_c * rm * rh) / (1.0 - r_c**2)
+
+        int_cmb = cum_int[-1] + np.sum(
+            z_hi_w / E_z_cpl_radiation(z_hi_n, omega_m, w0, wa, h_val)
+        )
+        c2_cmb = ((R_CMB_OBS - np.sqrt(omega_m) * int_cmb) / R_CMB_ERR) ** 2
+        return c2_sne + c2_bao + c2_cmb
+
+    return evaluate_cpl
+
+
+if __name__ == "__main__":
+    z_hd, z_hel, mu_obs, cov_hubble = load_or_download_pantheon()
+    eval_cpl = build_expansion_evaluator(z_hd, z_hel, mu_obs, cov_hubble)
+    res_l = minimize(lambda p: eval_cpl(p[0], p[1], -1.0, 0.0),
+                     [10110.0, 0.310], method="Nelder-Mead")
+    res_v = minimize(
+        lambda p: eval_cpl(p[0], p[1], -1.0 + (1.0 - p[1]) * p[2]**2, -3.0 * p[2]**2)
+        if 0.0 <= p[2] <= 0.50 else 1e10,
+        [10060.0, 0.313, 0.414], method="Nelder-Mead"
+    )
+    print(f"LCDM Chi2: {res_l.fun:.2f} | "
+          f"Vortex Chi2: {res_v.fun:.2f} (a*={res_v.x[2]:.3f})")
+\end{verbatim}
+\normalsize
+
+% ==============================================================================
+\appendix
+\section{Illustrative Cross-Domain Toy Arrays and Prototyping History}
+\label{app:illustrative}
+% ==============================================================================
+
+During the initial code prototyping prior to the public-data expansion tests of \S\S \ref{sec:rad_test}--\ref{sec:evidence}, exploratory scripts (\texttt{vortex\_model.py}, \texttt{vortex\_cmb\_shift.py}, \texttt{vortex\_joint\_spin.py}, \texttt{vortex\_unified.py}, and \texttt{vortex\_pantheon.py}) were used to test how the expansion parameters $(\Omega_m, a_*)$ could be coupled to phenomenological galaxy-spin and SMBH mass-ratio trends. \textbf{Important note:} Unlike the verified public datasets in \S \ref{sec:datasets}, the 7-bin galaxy-spin array, the 9-bin SMBH mass-ratio array, and the 6-point supernova $E(z)$ array used in those prototyping scripts were hand-entered illustrative summary arrays rather than measurements extracted from public catalogs (for example, only the highest-redshift spin bin, $N = 263$ galaxies at $60.1\%$, reflects the JADES sample of Ref.~\cite{Shamir2024}, while the 6-point SNe $E(z)$ values differ between \texttt{vortex\_model.py} ($1.038, 1.089, \dots$) and the later scripts ($1.058, 1.122, \dots$) prior to integrating the real 1,580-SNe Pantheon+ covariance matrix). They are recorded here solely for completeness of the code history:
+\begin{enumerate}
+    \item \textbf{Initial unintegrated shortcut vs.\ path-integrated geodesic:} In \texttt{vortex\_model.py}, plugging $w(z)$ directly into $(1+z)^{3(1+w(z))}$ without integrating the continuity equation gave $\Delta\chi^2 = 0.01$ and pushed $\tau_0$ to its $0.990$ bound. Integrating the continuity equation and locking $\tau_0 = 1 - \Omega_m$ in \texttt{vortex\_cmb\_shift.py} produced a minimum at $a_* = 0.3818, \Omega_m = 0.3060$ on the illustrative 20-point expansion setup ($\chi^2 = 12.40$ vs.\ $16.75$ for $\Lambda\text{CDM}$).
+    \item \textbf{Post-hoc cross-domain locking on the illustrative arrays:} Free fits to the 7-bin illustrative spin array ($\chi^2 = 0.59$ vs.\ $219.22$ for a flat $p = 0.50$ null) gave $A_{\text{spin}} = 0.1198, Q_{\text{hopf}} = 0.0260$. Free linear regression on the 9-bin illustrative SMBH array gave slope $\gamma_{\text{SMBH}} = +2.324$ ($\chi^2 = 1.77$, compared to $\chi^2 = 311.34$ when fixing a constant baseline at the $z = 0$ value $-2.85$, or $\chi^2 = 116.62$ when fitting a constant horizontal intercept freely).
+    \item \textbf{Difference between $\gamma_{\text{SMBH}} = +2.310$ and $+2.308$:} Locking $A_{\text{spin}} = a_* \Omega_m$, $Q_{\text{hopf}} = \frac{1}{4} a_*^2 \tau_0$, and $\gamma_{\text{SMBH}} = 3(\tau_0 + 0.5 a_*^2)$ in the 36-point binned fit (\texttt{vortex\_unified.py}, where $\Omega_m = 0.3061, a_* = 0.3903$) yielded $\gamma_{\text{SMBH}} = +2.310$, whereas replacing the 6 mock SNe points with the 1,580 real Pantheon+ SNe (\texttt{vortex\_pantheon.py}, where $\Omega_m = 0.3059, a_* = 0.3882$ without radiation in $R_{\text{CMB}}$) yielded $\gamma_{\text{SMBH}} = +2.308$ and $Q_{\text{hopf}} = 0.0262$. Removing the 3 free trend parameters increased $\chi^2$ by $+0.27$ ($1400.26 \to 1400.53$), while comparing against a $\Lambda\text{CDM}$ model with freely fitted spin and SMBH trends reduced the total $\chi^2$ difference to the expansion-only value ($\Delta\chi^2 = +2.03$ before the radiation correction of \S \ref{sec:rad_test}).
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{DESI2024}
+DESI Collaboration (A.~G.~Adame et al.), ``DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations,'' \emph{JCAP} \textbf{02} (2025) 021, \texttt{arXiv:2404.03002 [astro-ph.CO]}.
+
+\bibitem{DESI2025}
+DESI Collaboration (M.~Abdul-Karim et al.), ``DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints,'' \emph{Phys.\ Rev.\ D} \textbf{112} (2025) 083515, \texttt{arXiv:2503.14738 [astro-ph.CO]}.
+
+\bibitem{DESI2026}
+DESI Collaboration (A.~G.~Adame et al.), ``DESI DR2 Results IV: Alcock-Paczy\'nski Measurements from the Lyman Alpha Forest and Cosmological Constraints,'' \texttt{arXiv:2607.27410 [astro-ph.CO]} (2026).
+
+\bibitem{Shamir2024}
+L.~Shamir, ``The distribution of galaxy rotation in JWST Advanced Deep Extragalactic Survey,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{538} (2025) 76, \texttt{doi:10.1093/mnras/staf292}, \texttt{arXiv:2502.18781 [astro-ph.CO]}.
+
+\bibitem{Shamir2024Comment}
+L.~Shamir, ``Reproducible empirical evidence of cosmological-scale asymmetry in galaxy spin directions: comment on arXiv:2404.06617,'' \texttt{arXiv:2404.13864 [astro-ph.CO]} (2024).
+
+\bibitem{Iye2021}
+M.~Iye, M.~Yagi, and H.~Fukumoto, ``Spin Parity of Spiral Galaxies III: Dipole Analysis of the Distribution of SDSS Spirals with 3D Random Walk Simulations,'' \emph{Astrophys.\ J.} \textbf{907} (2021) 123, \texttt{arXiv:2011.00662 [astro-ph.GA]}.
+
+\bibitem{Stiskalek2024}
+R.~Stiskalek and H.~Desmond, ``Symmetry in Hyper Suprime-Cam galaxy spin directions,'' \texttt{arXiv:2410.18884 [astro-ph.CO]} (2024).
+
+\bibitem{Patel2024}
+D.~Patel and H.~Desmond, ``No evidence for anisotropy in galaxy spin directions,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{534} (2024) 1553, \texttt{arXiv:2404.06617 [astro-ph.GA]}.
+
+\bibitem{Harikane2023}
+Y.~Harikane et al., ``A JWST/NIRSpec First Census of Broad-Line AGNs at $z = 4\text{--}7$: Detection of 10 Faint AGNs with $M_{\text{BH}} \sim 10^6\text{--}10^8\,M_\odot$ and Their Host Galaxy Properties,'' \emph{Astrophys.\ J.} \textbf{959} (2023) 39, \texttt{arXiv:2303.11946 [astro-ph.GA]}.
+
+\bibitem{Maiolino2024}
+R.~Maiolino et al., ``JADES: The diverse population of infant Black Holes at $4 < z < 11$,'' \emph{Astron.\ Astrophys.} \textbf{691} (2024) A145, \texttt{arXiv:2308.01230 [astro-ph.GA]}.
+
+\bibitem{Matthee2024}
+J.~Matthee et al., ``Little Red Dots: An Abundant Population of Faint Active Galactic Nuclei at $z \sim 5$ Revealed by the EIGER and FRESCO JWST Surveys,'' \emph{Astrophys.\ J.} \textbf{963} (2024) 129, \texttt{arXiv:2306.05448 [astro-ph.GA]}.
+
+\bibitem{Kocevski2024}
+D.~D.~Kocevski et al., ``The Rise of Faint, Red AGNs at $z > 4$: A Sample of Little Red Dots in the JWST Extragalactic Legacy Fields,'' \emph{Astrophys.\ J.} \textbf{986} (2025) 126, \texttt{arXiv:2404.03576 [astro-ph.GA]}.
+
+\bibitem{Chevallier2001}
+M.~Chevallier and D.~Polarski, ``Accelerating Universes with Scaling Dark Matter,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{10} (2001) 213, \texttt{arXiv:gr-qc/0009008}.
+
+\bibitem{Linder2003}
+E.~V.~Linder, ``Exploring the Expansion History of the Universe,'' \emph{Phys.\ Rev.\ Lett.} \textbf{90} (2003) 091301, \texttt{arXiv:astro-ph/0208512}.
+
+\bibitem{Lewis2000}
+A.~Lewis, A.~Challinor, and A.~Lasenby, ``Efficient Computation of Cosmic Microwave Background Anisotropies in Closed Friedmann-Robertson-Walker Models,'' \emph{Astrophys.\ J.} \textbf{538} (2000) 473, \texttt{arXiv:astro-ph/9911177}.
+
+\bibitem{Fang2008}
+W.~Fang, W.~Hu, and A.~Lewis, ``Crossing the Phantom Divide with Parameterized Post-Friedmann Dark Energy,'' \emph{Phys.\ Rev.\ D} \textbf{78} (2008) 087303, \texttt{arXiv:0808.3125 [astro-ph]}.
+
+\bibitem{Torrado2021}
+J.~Torrado and A.~Lewis, ``Cobaya: Code for Bayesian Analysis of hierarchical physical models,'' \emph{JCAP} \textbf{05} (2021) 057, \texttt{arXiv:2005.05290 [astro-ph.IM]}.
+
+\bibitem{Chen2019}
+L.~Chen, Q.-G.~Huang, and K.~Wang, ``Distance Priors from Planck Final Release,'' \emph{JCAP} \textbf{02} (2019) 028, \texttt{arXiv:1808.05724 [astro-ph.CO]}.
+
+\bibitem{Moresco2012}
+M.~Moresco et al., ``Improved constraints on the expansion rate of the Universe up to $z \sim 1.1$ from the spectroscopic evolution of cosmic chronometers,'' \emph{JCAP} \textbf{08} (2012) 006, \texttt{arXiv:1201.3609 [astro-ph.CO]}.
+
+\bibitem{Moresco2015}
+M.~Moresco, ``Raising the bar: new constraints on the Hubble parameter with cosmic chronometers at $z \sim 2$,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{450} (2015) L16, \texttt{arXiv:1503.01116 [astro-ph.CO]}.
+
+\bibitem{Moresco2016}
+M.~Moresco et al., ``A $6\%$ measurement of the Hubble parameter at $z \sim 0.45$: direct evidence of the epoch of cosmic re-acceleration,'' \emph{JCAP} \textbf{05} (2016) 014, \texttt{arXiv:1601.01701 [astro-ph.CO]}.
+
+\bibitem{Moresco2020}
+M.~Moresco et al., ``Setting the Stage for Cosmic Chronometers. II. Impact of Stellar Population Synthesis Models Systematics and Full Covariance Matrix,'' \emph{Astrophys.\ J.} \textbf{898} (2020) 82, \texttt{arXiv:2003.07362 [astro-ph.GA]}.
+
+\bibitem{Myers1986}
+R.~C.~Myers and M.~J.~Perry, ``Black Holes in Higher Dimensional Space-Times,'' \emph{Annals Phys.} \textbf{172} (1986) 304.
+
+\bibitem{Cervero1978}
+J.~Cervero and L.~Jacobs, ``Classical Yang-Mills Fields in a Robertson-Walker Universe,'' \emph{Phys.\ Lett.\ B} \textbf{78} (1978) 427.
+
+\bibitem{Galtsov1991}
+D.~V.~Gal'tsov and M.~S.~Volkov, ``Yang-Mills cosmology: Cold matter for a hot universe,'' \emph{Phys.\ Lett.\ B} \textbf{256} (1991) 17.
+
+\bibitem{Maleknejad2011}
+A.~Maleknejad and M.~M.~Sheikh-Jabbari, ``Gauge-flation: Inflation From Non-Abelian Gauge Fields,'' \emph{Phys.\ Lett.\ B} \textbf{723} (2013) 224, \texttt{arXiv:1102.1513 [hep-ph]}.
+
+\bibitem{Adshead2012}
+P.~Adshead and M.~Wyman, ``Chromo-Natural Inflation: Natural inflation on a steep potential with classical non-Abelian gauge fields,'' \emph{Phys.\ Rev.\ Lett.} \textbf{108} (2012) 261302, \texttt{arXiv:1202.2366 [hep-th]}.
+
+\bibitem{Page1983}
+D.~N.~Page and W.~K.~Wootters, ``Evolution without evolution: Dynamics described by stationary observables,'' \emph{Phys.\ Rev.\ D} \textbf{27} (1983) 2885.
+
+\bibitem{Chandrasekaran2023}
+V.~Chandrasekaran, R.~Longo, G.~Penington, and E.~Witten, ``An algebra of observables for de Sitter space,'' \emph{JHEP} \textbf{02} (2023) 082, \texttt{arXiv:2206.10780 [hep-th]}.
+
+\bibitem{Scolnic2022}
+D.~Scolnic et al., ``The Pantheon+ Analysis: The Full Data Set and Light-curve Release,'' \emph{Astrophys.\ J.} \textbf{938} (2022) 113, \texttt{arXiv:2112.03863 [astro-ph.CO]}.
+
+\bibitem{Brout2022}
+D.~Brout et al., ``The Pantheon+ Analysis: Cosmological Constraints,'' \emph{Astrophys.\ J.} \textbf{938} (2022) 110, \texttt{arXiv:2202.04077 [astro-ph.CO]}.
+
+\bibitem{DES2024}
+DES Collaboration (T.~M.~C.~Abbott et al.), ``The Dark Energy Survey: Cosmology Results with $\sim 1500$ New High-redshift Type Ia Supernovae Using the Full 5 yr Data Set,'' \emph{Astrophys.\ J.\ Lett.} \textbf{973} (2024) L14, \texttt{arXiv:2401.02929 [astro-ph.CO]}.
+
+\bibitem{DESDovekie2025}
+B.~Popovic et al.\ (DES Collaboration), ``The Dark Energy Survey Supernova Program: A Reanalysis of Cosmology Results and Evidence for Evolving Dark Energy with an Updated Type Ia Supernova Calibration,'' \texttt{arXiv:2511.07517 [astro-ph.CO]} (2025).
+
+\bibitem{Rubin2023}
+D.~Rubin et al., ``Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework,'' \emph{Astrophys.\ J.} (2025), \texttt{doi:10.3847/1538-4357/adc0a5}, \texttt{arXiv:2311.12098 [astro-ph.CO]}.
+
+\bibitem{Planck2020Likelihood}
+Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A5, \texttt{arXiv:1907.12875 [astro-ph.CO]}.
+
+\bibitem{Planck2020}
+Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. VI. Cosmological parameters,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A6, \texttt{arXiv:1807.06209 [astro-ph.CO]}.
+
+\bibitem{Planck2020Lensing}
+Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. VIII. Gravitational lensing,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A8, \texttt{arXiv:1807.06210 [astro-ph.CO]}.
+
+\bibitem{ForemanMackey2013}
+D.~Foreman-Mackey, D.~W.~Hogg, D.~Lang, and J.~Goodman, ``\texttt{emcee}: The MCMC Hammer,'' \emph{Publ.\ Astron.\ Soc.\ Pac.} \textbf{125} (2013) 306, \texttt{arXiv:1202.3665 [astro-ph.IM]}.
+
+\bibitem{Speagle2020}
+J.~S.~Speagle, ``\texttt{dynesty}: a dynamic nested sampling package for estimating Bayesian posteriors and evidences,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{493} (2020) 3132, \texttt{arXiv:1904.02180 [astro-ph.IM]}.
+
+\bibitem{Vikman2005}
+A.~Vikman, ``Can dark energy evolve to the phantom?'' \emph{Phys.\ Rev.\ D} \textbf{71} (2005) 023515, \texttt{arXiv:astro-ph/0407107}.
+
+\bibitem{Deffayet2010}
+C.~Deffayet, O.~Pujolas, I.~Sawicki, and A.~Vikman, ``Imperfect Dark Energy from Kinetic Gravity Braiding,'' \emph{JCAP} \textbf{10} (2010) 026, \texttt{arXiv:1008.0048 [hep-th]}.
+
+\end{thebibliography}
+
+\end{document}

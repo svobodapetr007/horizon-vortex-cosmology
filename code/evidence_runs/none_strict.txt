@@ -1,0 +1,1 @@
+EVIDENCE none strict lnZ = -25.246 +/- 0.170  max lnL = -8.418  (chi2_min = 16.84)  ncall = 222639

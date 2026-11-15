@@ -1,0 +1,1 @@
+EVIDENCE desdovekie w0wa lnZ = -845.433 +/- 0.200  max lnL = -822.545  (chi2_min = 1645.09)  ncall = 308406

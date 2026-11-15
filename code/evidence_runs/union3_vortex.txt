@@ -1,0 +1,1 @@
+EVIDENCE union3 vortex lnZ = -37.568 +/- 0.174  max lnL = -19.997  (chi2_min = 39.99)  ncall = 231752

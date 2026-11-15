@@ -1,0 +1,1 @@
+EVIDENCE desdovekie vortex lnZ = -840.294 +/- 0.173  max lnL = -822.916  (chi2_min = 1645.83)  ncall = 229588

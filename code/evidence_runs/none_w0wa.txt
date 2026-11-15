@@ -1,0 +1,1 @@
+EVIDENCE none w0wa lnZ = -28.059 +/- 0.192  max lnL = -6.826  (chi2_min = 13.65)  ncall = 286296
