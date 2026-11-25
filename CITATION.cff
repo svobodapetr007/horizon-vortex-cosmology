@@ -9,6 +9,13 @@ version: "2.0"
 doi: 10.5281/zenodo.24246983   # concept DOI: resolves to the latest version
 date-released: 2026-11-25
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24535664
+    description: "Version 2.0 of the paper and analysis code on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.24246984
+    description: "Version 1.0 on Zenodo"
 repository-code: "https://github.com/svobodapetr007/horizon-vortex-cosmology"
 keywords:
   - cosmology

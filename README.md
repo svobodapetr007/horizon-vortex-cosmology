@@ -98,9 +98,9 @@ code/
 
 ## Citation
 
-Please cite the Zenodo record. This DOI always resolves to the latest version (v1 alone: [10.5281/zenodo.24246984](https://doi.org/10.5281/zenodo.24246984)):
+Please cite the Zenodo record. The DOI below always resolves to the latest version. Version-specific DOIs: v2.0 [10.5281/zenodo.24535664](https://doi.org/10.5281/zenodo.24535664), v1.0 [10.5281/zenodo.24246984](https://doi.org/10.5281/zenodo.24246984).
 
-> Svoboda, P. (2026). *The 4D-to-3D Horizon Vortex Cosmology*. Zenodo. https://doi.org/10.5281/zenodo.24246983
+> Svoboda, P. (2026). *The 4D-to-3D Horizon Vortex Cosmology* (Version 2). Zenodo. https://doi.org/10.5281/zenodo.24246983
 
 GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff).
 
