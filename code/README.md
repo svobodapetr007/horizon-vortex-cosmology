@@ -1,10 +1,14 @@
-# Ancillary files: The 4D-to-3D Horizon Vortex Cosmology
+# Code and logged results
 
-These are the code, configuration files and logged results behind the numbers in the paper. Section numbers below refer to the paper.
+Everything behind the numbers in paper v2. Section numbers refer to the v2 paper unless marked "v1".
+Run every command from this directory (`code/`): the scripts use relative paths and import each other.
 
-## 1. Set up the environment
+**Quickest check:** `python check_results.py` (about a minute, needs only numpy, scipy and sympy). It recomputes
+162 numbers printed in the paper from the logged outputs below and reports PASS or FAIL for each.
 
-The results were produced with Python 3.14.4 and the pinned versions in `requirements.txt`.
+## 1. Environment
+
+Results were produced with Python 3.14.4 and the pinned versions in `requirements.txt`.
 
 ```sh
 python -m venv .venv
@@ -12,9 +16,10 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## 2. Download the data
+## 2. Data
 
-The supernova and chronometer data are not redistributed here. `fetch_data.sh` downloads them from the original public repositories, pinned to the exact commits used in the paper, and checks every file against `SHA256SUMS`:
+The supernova and chronometer data are not redistributed. `fetch_data.sh` downloads them from the original public
+repositories, pinned to the exact commits used, and checks every file against `SHA256SUMS`:
 
 ```sh
 sh fetch_data.sh
@@ -28,9 +33,9 @@ sh fetch_data.sh
 | `union3_data/` | Union3 (22 binned distance moduli) | github.com/CobayaSampler/sn_data @ `261e356` |
 | `cc_data/` | Cosmic chronometers and the Moresco et al. (2020) covariance components | gitlab.com/mmoresco/CCcovariance @ `8814133` |
 
-The DESI DR2 BAO values and the Planck 2018 distance priors are written directly into the scripts.
+DESI DR2 BAO values and the Planck 2018 distance priors are written into the scripts.
 
-The full-Planck runs (Section 5.8) also need the Planck 2018 likelihoods and the DESI and supernova likelihoods packaged for Cobaya. These are installed with Cobaya, not redistributed:
+The full-Planck runs also need the Planck 2018, DESI DR2 and SN likelihoods packaged for Cobaya:
 
 ```sh
 cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE planck_2018_highl_plik.TTTEEE_lite_native \
@@ -38,46 +43,99 @@ cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE planck_2018_highl_plik.TT
   -p cobaya_packages
 ```
 
-## 3. Run
+## 3. Patched CLASS (full-Planck runs of v2)
 
-Run every script from this directory, because they read the data folders through relative paths.
+The depth law enters CLASS v3.4.2 as a dark-energy fluid, `fluid_equation_of_state = VTX`, with parameters
+`vtx_s` (= a\*²) and `vtx_k` (the crossing threshold k, default 1). Perturbations use the PPF framework.
 
-| Script | Paper section | What it does |
-|---|---|---|
-| `vortex_radiation.py` | 5.2 | Radiation-corrected fit: Pantheon+, DESI DR2 BAO and the Planck 2018 shift parameter R |
-| `vortex_ratio_test.py` | 5.3 | Fixed ratio w_a/(1+w_0) = -3/tau_0 against free w0waCDM, and the comparison with DESI's published contours |
-| `vortex_desy5.py` | 5.4 | Full DES-SN5YR and DES-Dovekie likelihoods |
-| `vortex_metric_check.py` | 5.5 | SymPy audit of the 4D Berger-sphere metric, the trapping bound and the strict-bound refits |
-| `vortex_5d_myers_perry.py` | 5.6 | SymPy vacuum check of the 5D equal-spin Myers-Perry metric, and the interior squashing |
-| `vortex_full_tests.py` | 5.7 | Pantheon+ / DES-Dovekie / Union3, DESI DR2, Planck distance priors and chronometers |
-| `vortex_mcmc.py` | 5.7 | emcee posteriors (32 walkers x 2,500 steps) |
-| `vortex_planck_full.py <sn> <model>` | 5.8 | Full Planck 2018 likelihood with Cobaya + CAMB (BOBYQA minimizer) |
-| `run_planck_all.sh` | 5.8 | All 12 full-Planck minimizations, plus the four w0waCDM restarts |
-| `vortex_evidence.py <sn> <model>` | 5.9 | dynesty nested sampling (500 live points) |
-| `run_evidence_all.sh` | 5.9 | All 16 evidence runs |
-| `vortex_rescaled_torsion_test.py` | 5.10 | Rescaled observer position, and the axial-torsion fit |
-| `vortex_su2_audit.py` | 5.10 | Maurer-Cartan derivation of the SU(2) triad-locked field strength, the null energy condition, and the z_cross vs z_eq check |
-| `vortex_model.py`, `vortex_cmb_shift.py`, `vortex_joint_spin.py`, `vortex_unified.py`, `vortex_pantheon.py` | Appendix A | Early prototyping scripts. The spin, SMBH and 6-point SN E(z) arrays in them are hand-entered illustrative values, not measurements (see Appendix A). |
+```sh
+sh class_patch/build_class.sh     # clones CLASS v3.4.2, applies the patch, builds, pip-installs classy
+```
 
-Arguments: `<sn>` is one of `pantheonplus`, `desdovekie`, `union3`, `none`. `<model>` is `lcdm`, `vortex` or `w0wa` for `vortex_planck_full.py`, and `lcdm`, `vortex`, `strict` or `w0wa` for `vortex_evidence.py`. For `vortex_planck_full.py <sn> w0wa <w0,wa>`, the optional third argument restarts the w0waCDM minimizer from a given point, taking the best of 4 runs. `run_planck_all.sh` lists the starting points that were used.
+See [`class_patch/README.md`](class_patch/README.md) for what the patch changes and how it was validated.
 
-A full-Planck minimization took 12–25 minutes on one core (one CAMB thread). The 12 runs plus the 4 restarts in `run_planck_all.sh` finish in a few hours on 6 cores. Each evidence run needs about 200,000–300,000 likelihood calls.
+## 4. Paper section → script → logged output
 
-Both run scripts call `python`. Set `PYTHON=/path/to/python` to use a different interpreter.
+### Paper v2
 
-`vortex_pantheon.py` stores a parsed copy of the Pantheon+ covariance in `pantheon_data/pantheon_cov_cache.npz` the first time it runs.
+| § | Result | Script (runner) | Logged output |
+|---|---|---|---|
+| 4.3 | Depth law, CPL projection, ratio derivation | `vortex_ratio_derivation.py` | `planck_runs/ratio_derivation.txt` |
+| 5.2 | Compressed fits: depth law, linear law, w₀wₐ, Variant 2 | `vortex_variant2_bounded_test.py` | `planck_runs/variant2_bounded.txt` |
+| 5.2, 8.2 | Standalone depth law vs linear law vs ΛCDM (printed in the paper) | `standalone_depth_law.py` | expected output in its docstring |
+| 5.3 | Full-Planck fits: ΛCDM, linear law, depth law, per SN sample | `vortex_planck_class.py` (`run_class_vtx.sh`) | `planck_runs/class/<sn>_{lcdm,vortex,vtx}.*` |
+| 5.3 | No SNe, linear law without SNe, depth law + Ω_k | `vortex_v2_final_tests.py` (`run_v2_final_tests.sh`) | `planck_runs/class_v2/none_*`, `desdovekie_vtx_omk.*` |
+| 5.3 | Per-likelihood and per-DESI-bin χ² breakdown | `vortex_bao_bins.py` | `planck_runs/bao_bins_desdovekie.txt` |
+| 5.3 | v1 CAMB cross-check | `vortex_planck_full.py` (`run_planck_all.sh`) | `planck_runs/<sn>_{lcdm,vortex,w0wa}.*` |
+| 5.4 | Full-Planck MCMC of the depth law (6 chains) | `vortex_mcmc_class.py` (`run_mcmc_vtx.sh`) | `planck_runs/mcmc_vtx/` |
+| 5.4 | Posterior summary and derived predictions | `vortex_mcmc_vtx_summary.py` | `planck_runs/mcmc_vtx/summary.txt` |
+| 5.4 | w₀–wₐ correlation for the DESI DR2 Results IV comparison | `vortex_desi_w0wa_corr.py` | `planck_runs/desi_w0wa_corr.txt` |
+| 5.5 | Free-k fits (single runs) | `vortex_planck_class.py` (`run_class_vtxk.sh`) | `planck_runs/class/<sn>_vtxk.*` |
+| 5.5 | Profiles χ²(k), 8 values of k × 3 SN samples | `vortex_v2_final_tests.py` (`run_v2_final_tests.sh`) | `planck_runs/class_v2/<sn>_vtxk_k*.*` |
+| 5.6 | Bayesian evidence (5 models × 4 data combinations) | `vortex_evidence.py` (`run_evidence_all.sh`) | `evidence_runs/<sn>_<model>.txt` |
+| 6.1 | Trapping bounds of the three depth readings, 5D Myers-Perry check, compressed free-k | `vortex_depth_geometry.py` | `planck_runs/depth_geometry.txt` |
+| 6.1 | Infall-clock consistency test | `vortex_v2_final_tests.py --test infall` | `planck_runs/class_v2/infall.txt` |
+| 6.2 | SymPy audits of the 4D Berger-sphere and 5D Myers-Perry interiors | `vortex_metric_check.py`, `vortex_5d_myers_perry.py` | printed |
+| 6.3 | Rescaled observer, axial torsion, SU(2) condensate | `vortex_rescaled_torsion_test.py`, `vortex_su2_audit.py` | printed |
+| Figs. 1–3 | w(z), k profiles, a\* posterior | `vortex_v2_figures.py` | `../paper/figures/` |
+| all | Check every headline number against the logs | `check_results.py` | printed |
 
-## 4. Logged results
+`<sn>` is one of `desdovekie`, `pantheonplus`, `union3`, `none`. Model names in file names:
+
+| Name | Model |
+|---|---|
+| `lcdm` | ΛCDM |
+| `vortex` | v1 linear law, w₀ = −1 + (1−Ωₘ)a\*², wₐ = −3a\*² |
+| `vtx` | v2 depth law |
+| `vtxk` | depth law with free threshold k |
+| `depth` | depth law, used in the evidence runs |
+| `strict` | v1 law with a\* inside the linear-reading trapping bound |
+| `w0wa` | w₀wₐCDM |
+
+### Scripts kept from v1
+
+`vortex_radiation.py` (v1 §5.2), `vortex_ratio_test.py` (v1 §5.3), `vortex_desy5.py` (v1 §5.4),
+`vortex_full_tests.py` (the compressed likelihood used by most v2 scripts, v1 §5.7), `vortex_mcmc.py` (v1 §5.7),
+and the prototyping scripts `vortex_model.py`, `vortex_cmb_shift.py`, `vortex_joint_spin.py`, `vortex_unified.py` and
+`vortex_pantheon.py` (Appendix A; their spin, SMBH and 6-point SN arrays are illustrative, not measurements).
+These files are unchanged from the v1 release, so the section numbers in their comments refer to the v1 paper.
+
+## 5. Running times (one core per job unless noted)
+
+| Run | Time |
+|---|---|
+| `check_results.py` | ~1 min |
+| `standalone_depth_law.py`, compressed fits | seconds to minutes |
+| One full-Planck minimization with CLASS | 0.5–6 h (BOBYQA, best of 2; profile points ~40 min, the free-a\* depth-law fits ~5.5 h on a loaded machine) |
+| `run_class_vtx.sh` + `run_class_vtxk.sh` + `run_v2_final_tests.sh` (12 + 27 fits) | 1–2 days on 4–6 cores |
+| `run_mcmc_vtx.sh` | ~6 days on 6 cores (each chain stops itself at R−1 < 0.02 and can be resumed) |
+| `run_evidence_all.sh` | 200,000–300,000 likelihood calls per run; hours in total |
+
+Both kinds of runner call `python`; set `PYTHON=/path/to/python` to use another interpreter, and `JOBS=n` to change
+the parallelism of the CLASS runners.
+
+## 6. Logged results
 
 | Path | Contents |
 |---|---|
-| `planck_runs/*.minimize.input.yaml`, `*.minimize.updated.yaml` | The exact Cobaya configuration of each full-Planck run (Section 5.8) |
-| `planck_runs/*.minimum.txt` | Best-fit parameters and chi^2 of each run, the values reported in Section 5.8. `*_w0wa_restart` are the restarted w0waCDM fits. |
-| `evidence_runs/*.txt` | dynesty output for each evidence run, ending with the line `EVIDENCE <sn> <model> lnZ = ... +/- ...` (Section 5.9) |
+| `planck_runs/class/*.minimize.{input,updated}.yaml` | exact Cobaya configuration of each v2 full-Planck fit |
+| `planck_runs/class/*.minimum.txt`, `planck_runs/class_v2/*.minimum.txt` | best-fit parameters and χ² of each fit |
+| `planck_runs/mcmc_vtx/desdovekie_vtx_c[1-6].1.txt.gz` | the six MCMC chains (Cobaya format, gzipped; first column = weight) |
+| `planck_runs/mcmc_vtx/*.{input,updated}.yaml`, `*.covmat`, `*.progress` | chain configuration, proposal covariance and convergence history |
+| `planck_runs/*.minimum.txt`, `*.yaml` (top level) | v1 CAMB fits (cross-check in §5.3) |
+| `evidence_runs/*.txt` | one line per run: `EVIDENCE <sn> <model> lnZ = ... +/- ...` |
+| `planck_runs/*.txt` | text outputs of the compressed analyses (see the table in Section 4) |
 
-MCMC chains and nested-sampling dead points were not saved. Re-running `vortex_mcmc.py` and `run_evidence_all.sh` regenerates them.
+Nested-sampling dead points were not saved; `run_evidence_all.sh` regenerates them.
 
-## 5. Notes
+## 7. Notes
 
-- The section references in the script comments match the paper's numbering.
-- Small differences in the last digit can come from minimizer starting points and floating-point differences between platforms.
+- **Minimizer noise.** BOBYQA minima of the full-Planck likelihood scatter by ≈ 0.3–0.7 in χ² between restarts. Along
+  the flat k direction, a single unconstrained free-k run stops early, which is why the reported free-k minima come
+  from the fixed-k profiles.
+- **High-z safeguard.** In CLASS the fluid uses w = −1 + 3 tanh(x/3) with x = a\*²[1 − Ωₘ(1+z)³]. This equals the depth
+  law wherever dark energy matters and caps 1 + w at −3 above z ≈ 2 (paper §4.3).
+- **Two classy builds.** The fits were run with two builds of the same patched source. The `vtx` fits and MCMC used a
+  build made before `vtx_k` was added, which is identical to k = 1. The `vtxk` fits and profiles used the later build.
+  `class_patch/` contains the final source, which reproduces both.
+- **Floating point.** The last digit can differ across platforms and minimizer starting points.

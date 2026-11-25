@@ -1,0 +1,1 @@
+EVIDENCE union3 depth lnZ = -36.906 +/- 0.173  max lnL = -19.736  (chi2_min = 39.47)  ncall = 226791

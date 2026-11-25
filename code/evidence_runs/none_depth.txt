@@ -1,0 +1,1 @@
+EVIDENCE none depth lnZ = -24.724 +/- 0.171  max lnL = -7.750  (chi2_min = 15.50)  ncall = 224310

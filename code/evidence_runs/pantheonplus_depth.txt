@@ -1,0 +1,1 @@
+EVIDENCE pantheonplus depth lnZ = -718.215 +/- 0.173  max lnL = -700.803  (chi2_min = 1401.61)  ncall = 229822

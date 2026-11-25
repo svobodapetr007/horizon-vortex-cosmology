@@ -1,0 +1,14 @@
+compressed fit (Dovekie + DESI DR2 + Planck priors, no CC): best w0 = -0.834, wa = -0.622, chi2 = 1638.40
+emcee: 9600 samples, acceptance 0.51; w0 = -0.826 +/- 0.061, wa = -0.666 +/- 0.250, rho(w0,wa) = -0.901
+  this estimate  DESI errors                             : Delta chi2 = 1.03  (68% contour for 2 params is 2.30; 1D-equivalent 1.01 sigma)
+  this estimate  DESI (+) depth-law errors in quadrature : Delta chi2 = 0.44  (68% contour for 2 params is 2.30; 1D-equivalent 0.66 sigma)
+  rho = -0.70    DESI errors                             : Delta chi2 = 0.34  (68% contour for 2 params is 2.30; 1D-equivalent 0.58 sigma)
+  rho = -0.70    DESI (+) depth-law errors in quadrature : Delta chi2 = 0.15  (68% contour for 2 params is 2.30; 1D-equivalent 0.38 sigma)
+  rho = -0.85    DESI errors                             : Delta chi2 = 0.68  (68% contour for 2 params is 2.30; 1D-equivalent 0.83 sigma)
+  rho = -0.85    DESI (+) depth-law errors in quadrature : Delta chi2 = 0.29  (68% contour for 2 params is 2.30; 1D-equivalent 0.54 sigma)
+  rho = -0.95    DESI errors                             : Delta chi2 = 2.05  (68% contour for 2 params is 2.30; 1D-equivalent 1.43 sigma)
+  rho = -0.95    DESI (+) depth-law errors in quadrature : Delta chi2 = 0.88  (68% contour for 2 params is 2.30; 1D-equivalent 0.94 sigma)
+# 23 Nov 2026, final MCMC point (-0.831, -0.706), errors (0.0565, 0.2335), rho = -0.901 from the fit above:
+#   DESI errors: Delta chi2 = 1.10 (rho -0.85: 0.72; -0.95: 2.17; crosses 2.30 at rho ~ -0.953)
+#   DESI (+) depth-law errors: Delta chi2 = 0.49
+#   1D offsets vs DESI errors: w0 0.19 sigma, wa 0.28 sigma

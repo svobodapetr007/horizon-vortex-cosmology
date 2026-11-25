@@ -1,0 +1,20 @@
+A. Age calibration (v1 recipe): tau0 = 13.8 Gyr = proper infall time since R_+  ->  R_H = 2 c tau0 / theta0
+  case           |    a* |  R-/RH  T0/RH  R+/RH |  theta0 | R_H Gly | tau_tot | tau_rem
+  MCMC mean      | 0.349 |  0.377  0.556  0.926 |  122.3d |   12.93 |   20.31 |    6.51
+  MCMC -1 sig    | 0.280 |  0.293  0.556  0.956 |  117.5d |   13.46 |   21.14 |    7.34
+  MCMC +1 sig    | 0.419 |  0.477  0.556  0.879 |  134.5d |   11.76 |   18.47 |    4.67
+  Dovekie BF     | 0.338 |  0.363  0.556  0.932 |  121.3d |   13.04 |   20.48 |    6.68
+
+B. Consistency with the depth law itself (quadratic reading: T(a)/R_H = sqrt(Om) a^(-3/2))
+  depth law puts T = R_+ at z = 0.406; FLRW time since then = 4.40 Gyr (age of universe 13.73 Gyr)
+  (i)  age calibration: R_H = 2 c * 13.8 Gyr / theta0 = 12.93 Gly, but then the infall from R_+ took 13.8 Gyr, not 4.40
+  (ii) calibrating on the depth law's own crossing time: R_H = 2 c * 4.40 Gyr / theta0 = 4.13 Gly
+  (iii) matching the rate today, c sqrt(V(T0)) = (3/2) H0 T0: R_H = 9.39 Gly
+  shape check with R_H from (ii): infall-clock proper time vs FLRW time since R_+, at fixed T
+    z = 0.000  T/R_H = 0.556  lookback: infall  0.00 Gyr, FLRW  0.00 Gyr
+    z = 0.081  T/R_H = 0.625  lookback: infall  0.52 Gyr, FLRW  1.10 Gyr
+    z = 0.162  T/R_H = 0.696  lookback: infall  1.08 Gyr, FLRW  2.07 Gyr
+    z = 0.244  T/R_H = 0.771  lookback: infall  1.71 Gyr, FLRW  2.93 Gyr
+    z = 0.325  T/R_H = 0.847  lookback: infall  2.51 Gyr, FLRW  3.71 Gyr
+    z = 0.406  T/R_H = 0.926  lookback: infall  4.40 Gyr, FLRW  4.40 Gyr
+  Verdict: the infall clock and the depth law describe the same T(t) only if (ii) and (iii) agree; the 13.8-Gyr recipe (i) is inconsistent with the depth law by construction.

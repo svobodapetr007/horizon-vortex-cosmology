@@ -4,6 +4,8 @@ code/des_data/
 code/union3_data/
 code/cc_data/
 code/cobaya_packages/
+# CLASS checkout made by code/class_patch/build_class.sh
+code/class_patch/class_public/
 # Python
 __pycache__/
 *.pyc

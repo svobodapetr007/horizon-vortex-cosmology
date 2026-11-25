@@ -1,0 +1,33 @@
+Part 1: a* = 0.3376; R_+/R_H = 0.9321, R_-/R_H = 0.3622; w = -1 at Om(1+z)^3 = 1, z = 0.477
+  linear: today T0/R_H = 0.3105 (OUTSIDE the trapped zone), bound a* <= 0.2952 (violated); z(R_+) = 0.443, z(R_H) = 0.477, z(R_-) = +0.053
+    quad: today T0/R_H = 0.5572 (inside the trapped zone), bound a* <= 0.4627 (ok); z(R_+) = 0.409, z(R_H) = 0.477, z(R_-) = -0.250
+   Rplus: today T0/R_H = 0.5194 (inside the trapped zone), bound a* <= 0.4252 (ok); z(R_+) = 0.477, z(R_H) = 0.548, z(R_-) = -0.214
+  brute-force Rplus bound: a* <= 0.4252  (closed form sqrt(Om)/(1+Om) = 0.4252)
+
+Part 2: SymPy, 5D equal-spin Myers-Perry (2 mu = R_H^2, spin a* R_H)
+  r^4 g^2 = R_H**4*a_s**2 - R_H**2*r**2 + r**4   (same Delta(R) as the paper)
+  limits r->oo: g^2 -> 1, h^2 -> 1, W -> 0
+  (v,r) block: (-R_H**4*a_s**2 + R_H**2*r**2 - r**4)/(R_H**4*a_s**2 + r**4) dv^2 + 2*r**2/sqrt(R_H**4*a_s**2 + r**4) dv dr + 0 dr^2   -> regular where g^2 = 0
+  g^tt = (-R_H**4*a_s**2 - r**4)/(R_H**4*a_s**2 - R_H**2*r**2 + r**4)
+  rain geodesic (E=1, L=0): (dr/dtau)^2 = R_H**2/r**2
+  -k.u candidates at r = 0.6 R_H: [ 0.4515 -4.65   -4.65    0.4515]; expected h/(h + R_H/r) = 0.4515
+
+Part 3: redshift of light that falls in, for rain emitters and a rain observer
+  linear: observer at T0/R_H = 0.310: z(emitter at R_H) = -0.032 (depth law says 0.477), z(emitter at infinity) = 0.884  <- largest redshift any infalling source can show
+    quad: observer at T0/R_H = 0.557: z(emitter at R_H) = 0.137 (depth law says 0.477), z(emitter at infinity) = 1.215  <- largest redshift any infalling source can show
+   Rplus: observer at T0/R_H = 0.519: z(emitter at R_H) = 0.131 (depth law says 0.477), z(emitter at infinity) = 1.202  <- largest redshift any infalling source can show
+  Observed: SNe to z ~ 2.3, DESI Ly-alpha BAO z = 2.33, quasars z ~ 7.6, CMB z = 1090.
+  a* = 0.050: the largest z ANY rain observer (any depth) sees from infalling sources is 3.162 (observer at T0/R_H = 0.224)
+  a* = 0.200: the largest z ANY rain observer (any depth) sees from infalling sources is 1.581 (observer at T0/R_H = 0.447)
+  a* = 0.338: the largest z ANY rain observer (any depth) sees from infalling sources is 1.217 (observer at T0/R_H = 0.581)
+  a* = 0.450: the largest z ANY rain observer (any depth) sees from infalling sources is 1.054 (observer at T0/R_H = 0.671)
+  a* = 0.500: the largest z ANY rain observer (any depth) sees from infalling sources is 1.000 (observer at T0/R_H = 0.707)
+  (spin keeps nu -> 1 as r -> 0, because h ~ a* R_H^2/r^2 outgrows R_H/r; z = 1089 is unreachable)
+
+Part 4: free-ratio test, 1 + w = B (k - Om(1+z)^3); lock k = 1   (compressed: SNe + DESI DR2 + Planck priors + CC)
+            SN | chi2 LCDM | lock dchi2 B | free dchi2 B, k | k-1 tension | crossing z (free)
+    desdovekie |   1652.72 |       6.82 0.108 |       7.18 0.096, 1.18 [0.93, 1.56] | 0.60 sigma | 0.55
+[Disk Check] Free space available: 49,317.8 MB (Required: ~51 MB)
+  -> Loading pre-parsed Pantheon+ matrix from fast .npz cache...
+  pantheonplus |   1407.48 |       5.95 0.098 |       6.27 0.089, 1.19 [0.93, 1.66] | 0.56 sigma | 0.56
+        union3 |     46.56 |       7.19 0.144 |       9.10 0.136, 1.38 [1.19, 1.78] | 1.38 sigma | 0.62

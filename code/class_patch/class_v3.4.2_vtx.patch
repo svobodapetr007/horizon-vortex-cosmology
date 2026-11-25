@@ -1,0 +1,350 @@
+--- a/include/background.h
++++ b/include/background.h
+@@ -12,7 +12,7 @@
+ 
+ /** list of possible parametrisations of the DE equation of state */
+ 
+-enum equation_of_state {CLP,EDE};
++enum equation_of_state {CLP,EDE,VTX};
+ 
+ 
+ /** list of possible parametrizations of the varying fundamental constants */
+@@ -76,6 +76,15 @@
+   double Omega0_dcdmdr;   /**< \f$ \Omega_{0 dcdm}+\Omega_{0 dr} \f$: decaying cold dark matter (dcdm) decaying to dark radiation (dr) */
+   double Omega_ini_dcdm;  /**< \f$ \Omega_{ini,dcdm} \f$: rescaled initial value for dcdm density (see 1407.2418 for definitions) */
+   double Gamma_dcdm;      /**< \f$ \Gamma_{dcdm} \f$: decay constant for decaying cold dark matter */
++
++  /* IDE (vortex project): cdm -> fld energy conversion, Q = Gamma(a) rho_cdm along the cdm velocity,
++     Gamma(a) = ide_Gamma * H0 * s(z)/s_max with s(z) the Madau-Dickinson star-formation-rate shape.
++     Omega0_cdm is then the EARLY (a -> 0) cdm density, a^3 rho_cdm decreases at late times. */
++  double ide_Gamma;        /**< conversion amplitude in units of H0 (0 = off) */
++  double ide_fld_factor;   /**< internal: multiplier of the unsourced fld initial density (shooting) */
++  double ide_rho_cdm_today;/**< internal: rho_cdm today */
++  double ide_rho_fld_today;/**< internal: rho_fld today */
++  short has_ide;           /**< IDE switched on? */
+   double tau_dcdm;
+ 
+   int N_ncdm;                            /**< Number of distinguishable ncdm species */
+@@ -108,6 +117,8 @@
+   double c_gamma_over_c_fld; /**< ppf parameter defined in eq. (16) of 0808.3125 [astro-ph] */
+   enum equation_of_state fluid_equation_of_state; /**< parametrisation scheme for fluid equation of state */
+   double w0_fld;   /**< \f$ w0_{DE} \f$: current fluid equation of state parameter */
++  double vtx_s;    /**< VTX: w = -1 + C tanh(s(1 - Om a^-3)/C), C = 3 (vortex depth law) */
++  double vtx_k;    /**< VTX: free-ratio offset, w = -1 + C tanh(s(k - Om a^-3)/C); k = 1 is the depth law */
+   double wa_fld;   /**< \f$ wa_{DE} \f$: fluid equation of state parameter derivative */
+   double cs2_fld;  /**< \f$ c^2_{s~DE} \f$: sound speed of the fluid in the frame comoving with the fluid (so, this is
+                       not [delta p/delta rho] in the synchronous or newtonian gauge!) */
+@@ -255,6 +266,7 @@
+   int index_bi_rho_dcdm;/**< {B} dcdm density */
+   int index_bi_rho_dr;  /**< {B} dr density */
+   int index_bi_rho_fld; /**< {B} fluid density */
++  int index_bi_rho_cdm; /**< {B} cdm density (only with IDE) */
+   int index_bi_phi_scf;       /**< {B} scalar field value */
+   int index_bi_phi_prime_scf; /**< {B} scalar field derivative wrt conformal time */
+ 
+@@ -413,6 +425,8 @@
+                            double * pvecback
+                            );
+ 
++  double background_ide_rate(struct background *pba, double a);
++
+   int background_w_fld(
+                        struct background * pba,
+                        double a,
+--- a/source/background.c
++++ b/source/background.c
+@@ -436,7 +436,10 @@
+ 
+   /* cdm */
+   if (pba->has_cdm == _TRUE_) {
+-    pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
++    if (pba->has_ide == _TRUE_)
++      pvecback[pba->index_bg_rho_cdm] = pvecback_B[pba->index_bi_rho_cdm];
++    else
++      pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
+     rho_tot += pvecback[pba->index_bg_rho_cdm];
+     p_tot += 0.;
+     rho_m += pvecback[pba->index_bg_rho_cdm];
+@@ -660,6 +663,14 @@
+  * @param integral_fld   Output: function \f$ \int_{a}^{a_0} da 3(1+w_{fld})/a \f$
+  * @return the error status
+  */
++
++/* IDE: conversion rate Gamma(a) in units of 1/Mpc (same units as H) */
++double background_ide_rate(struct background *pba, double a) {
++  double z = 1./a - 1.;
++  double s = pow(1.+z,2.7)/(1.+pow((1.+z)/2.9,5.6));
++  double zp = 1.86, smax = pow(1.+zp,2.7)/(1.+pow((1.+zp)/2.9,5.6));
++  return pba->ide_Gamma * pba->H0 * s / smax;
++}
+ 
+ int background_w_fld(
+                      struct background * pba,
+@@ -679,6 +690,11 @@
+   case CLP:
+     *w_fld = pba->w0_fld + pba->wa_fld * (1. - a);
+     break;
++  case VTX:
++    Omega_m = pba->Omega0_b + pba->Omega0_cdm + pba->Omega0_ncdm_tot;
++    if (a < 1.e-30) *w_fld = -1. - 3.;
++    else *w_fld = -1. + 3.*tanh(pba->vtx_s*(pba->vtx_k - Omega_m/(a*a*a))/3.);
++    break;
+   case EDE:
+     // Omega_ede(a) taken from eq. (10) in 1706.00730
+     Omega_ede = (pba->Omega0_fld - pba->Omega_EDE*(1.-pow(a,-3.*pba->w0_fld)))
+@@ -714,6 +730,13 @@
+   case CLP:
+     *dw_over_da_fld = - pba->wa_fld;
+     break;
++  case VTX:
++    if (a < 1.e-30) *dw_over_da_fld = 0.;
++    else {
++      double xx = pba->vtx_s*(pba->vtx_k - Omega_m/(a*a*a))/3.;
++      *dw_over_da_fld = (xx < -300.) ? 0. : pba->vtx_s*3.*Omega_m/pow(a,4)/pow(cosh(xx),2);
++    }
++    break;
+   case EDE:
+     d2Omega_ede_over_da2 = 0.;
+     *dw_over_da_fld = - d2Omega_ede_over_da2*a/3./(1.-Omega_ede)/Omega_ede
+@@ -736,6 +759,9 @@
+   switch (pba->fluid_equation_of_state) {
+   case CLP:
+     *integral_fld = 3.*((1.+pba->w0_fld+pba->wa_fld)*log(1./a) + pba->wa_fld*(a-1.));
++    break;
++  case VTX:
++    *integral_fld = 0.;  /* computed numerically in background_initial_conditions */
+     break;
+   case EDE:
+     class_stop(pba->error_message,"EDE implementation not finished: to finish it, read the comments in background.c just before this line\n");
+@@ -980,6 +1006,7 @@
+   pba->has_ncdm = _FALSE_;
+   pba->has_dcdm = _FALSE_;
+   pba->has_dr = _FALSE_;
++  pba->has_ide = (pba->ide_Gamma != 0.) ? _TRUE_ : _FALSE_;
+   pba->has_scf = _FALSE_;
+   pba->has_lambda = _FALSE_;
+   pba->has_fld = _FALSE_;
+@@ -1164,6 +1191,9 @@
+ 
+   /* -> energy density in fluid */
+   class_define_index(pba->index_bi_rho_fld,pba->has_fld,index_bi,1);
++
++  /* -> energy density in cdm (only integrated when IDE is on) */
++  class_define_index(pba->index_bi_rho_cdm,pba->has_ide,index_bi,1);
+ 
+   /* -> scalar field and its derivative wrt conformal time (Zuma) */
+   class_define_index(pba->index_bi_phi_scf,pba->has_scf,index_bi,1);
+@@ -1913,11 +1943,18 @@
+   /** - allocate vector of quantities to be integrated */
+   class_alloc(pvecback_integration,pba->bi_size*sizeof(double),pba->error_message);
+ 
++  int ide_iter, ide_maxiter = (pba->has_ide == _TRUE_) ? 30 : 1;
++  double ide_target, ide_mismatch;
++  pba->ide_fld_factor = 1.;
++  for (ide_iter = 0; ide_iter < ide_maxiter; ide_iter++) {
++
+   /** - impose initial conditions with background_initial_conditions() */
+   class_call(background_initial_conditions(ppr,pba,pvecback,pvecback_integration,&(loga_ini)),
+              pba->error_message,
+              pba->error_message);
+ 
++  if (ide_iter == 0) {
++
+   /** - Determine output vector */
+   loga_final = 0.; // with our conventions, loga is in fact log(a/a_0); we integrate until today, when log(a/a_0) = 0
+   pba->bt_size = ppr->background_Nloga;
+@@ -1941,6 +1978,8 @@
+     used_in_output[index_loga] = 1;
+   }
+ 
++  } /* end of ide_iter == 0 allocation block */
++
+   /** - choose the right evolver */
+   switch (ppr->background_evolver) {
+ 
+@@ -1979,6 +2018,21 @@
+              pba->error_message,
+              pba->error_message);
+ 
++  if (pba->has_ide == _TRUE_) {
++    /* IDE shooting: fld today must absorb the cdm energy lost, so that the budget closes with H(today) = H0 */
++    pba->ide_rho_cdm_today = pvecback_integration[pba->index_bi_rho_cdm];
++    pba->ide_rho_fld_today = pvecback_integration[pba->index_bi_rho_fld];
++    ide_target = pba->Omega0_fld*pba->H0*pba->H0 + (pba->Omega0_cdm*pba->H0*pba->H0 - pba->ide_rho_cdm_today);
++    ide_mismatch = (ide_target - pba->ide_rho_fld_today)/ide_target;
++    if (pba->background_verbose > 1)
++      printf(" -> IDE shooting iteration %d: fld factor %.10f, relative mismatch %.3e\n", ide_iter, pba->ide_fld_factor, ide_mismatch);
++    if (fabs(ide_mismatch) < 1.e-9) break;
++    pba->ide_fld_factor += (ide_target - pba->ide_rho_fld_today)/(pba->Omega0_fld*pba->H0*pba->H0);
++    class_test(pba->ide_fld_factor <= 0., pba->error_message, "IDE shooting failed: fld factor %e", pba->ide_fld_factor);
++    class_test(ide_iter == ide_maxiter-1, pba->error_message, "IDE shooting did not converge (mismatch %e)", ide_mismatch);
++  }
++  } /* end of IDE shooting loop */
++
+   /** - recover some quantities today */
+   /* -> age in Gyears */
+   pba->age = pvecback_integration[pba->index_bi_time]/_Gyr_over_Mpc_;
+@@ -2251,8 +2305,28 @@
+        [(1+w_fld)/a] da] (e.g. with the Romberg method?) instead of
+        calling background_w_fld */
+ 
++    if (pba->fluid_equation_of_state == VTX) {
++      /* depth law: numerical int_{ln a_ini}^0 3(1+w) dln a (Simpson), done once here */
++      int n, N = 20000;
++      double Om_v = pba->Omega0_b + pba->Omega0_cdm + pba->Omega0_ncdm_tot;
++      double u0 = log(a), du = -u0/N, sum = 0.;
++      for (n = 0; n <= N; n++) {
++        double f = 9.*tanh(pba->vtx_s*(pba->vtx_k - Om_v*exp(-3.*(u0 + n*du)))/3.);
++        sum += ((n == 0 || n == N) ? 1. : ((n % 2) ? 4. : 2.)) * f;
++      }
++      integral_fld = sum*du/3.;
++    }
++
+     /* rho_fld at initial time */
+     pvecback_integration[pba->index_bi_rho_fld] = rho_fld_today * exp(integral_fld);
++    if (pba->has_ide == _TRUE_)
++      pvecback_integration[pba->index_bi_rho_fld] *= pba->ide_fld_factor;
++
++  }
++
++  if (pba->has_ide == _TRUE_) {
++    /* early-anchored cdm: Omega0_cdm is the density cdm would have today without conversion */
++    pvecback_integration[pba->index_bi_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) * pow(a,-3);
+ 
+   }
+ 
+@@ -2658,8 +2732,15 @@
+   if (pba->has_fld == _TRUE_) {
+     /** - Compute fld density \f$ d\rho/dloga = -3 (1+w_{fld}(a)) \rho \f$ */
+     dy[pba->index_bi_rho_fld] = -3.*(1.+pvecback[pba->index_bg_w_fld])*y[pba->index_bi_rho_fld];
++    if (pba->has_ide == _TRUE_)
++      dy[pba->index_bi_rho_fld] += background_ide_rate(pba,a)/H*y[pba->index_bi_rho_cdm];
+   }
+ 
++  if (pba->has_ide == _TRUE_) {
++    /* IDE: cdm loses energy to fld, d rho_cdm/dloga = -3 rho_cdm - Gamma/H rho_cdm */
++    dy[pba->index_bi_rho_cdm] = -3.*y[pba->index_bi_rho_cdm] - background_ide_rate(pba,a)/H*y[pba->index_bi_rho_cdm];
++  }
++
+   if (pba->has_scf == _TRUE_) {
+     /** - Scalar field equation: \f$ \phi'' + 2 a H \phi' + a^2 dV = 0 \f$  (note H is wrt cosmological time)
+         written as \f$ d\phi/dlna = phi' / (aH) \f$ and \f$ d\phi'/dlna = -2*phi' - (a/H) dV \f$ */
+--- a/source/input.c
++++ b/source/input.c
+@@ -2880,6 +2880,15 @@
+   if (has_m_budget == _TRUE_) {
+     class_test(Omega_m_remaining < pba->Omega0_dcdmdr, errmsg, "Too much energy density from massive species. At this point only %e is left for Omega_m, but requested 'Omega_dcdmdr = %e'",Omega_m_remaining, pba->Omega0_dcdmdr);
+     Omega_m_remaining-= pba->Omega0_dcdmdr;
++  }
++
++  /** 7.1.d) IDE (vortex project): cdm -> fld conversion amplitude, in units of H0 */
++  class_call(parser_read_double(pfc,"ide_Gamma",&param1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  if (flag1 == _TRUE_) {
++    class_test(param1 < 0., errmsg, "ide_Gamma must be >= 0 (energy flows from cdm into fld)");
++    pba->ide_Gamma = param1;
+   }
+ 
+   /** 7.2) Multi-interacting dark matter (idm) */
+@@ -3372,6 +3381,9 @@
+       else if ((strstr(string1,"EDE") != NULL) || (strstr(string1,"ede") != NULL)) {
+         pba->fluid_equation_of_state = EDE;
+       }
++      else if ((strstr(string1,"VTX") != NULL) || (strstr(string1,"vtx") != NULL)) {
++        pba->fluid_equation_of_state = VTX;
++      }
+       else {
+         class_stop(errmsg,"incomprehensible input '%s' for the field 'fluid_equation_of_state'",string1);
+       }
+@@ -3382,6 +3394,11 @@
+       /* Read */
+       class_read_double("w0_fld",pba->w0_fld);
+       class_read_double("wa_fld",pba->wa_fld);
++      class_read_double("cs2_fld",pba->cs2_fld);
++    }
++    if (pba->fluid_equation_of_state == VTX) {
++      class_read_double("vtx_s",pba->vtx_s);
++      class_read_double("vtx_k",pba->vtx_k);
+       class_read_double("cs2_fld",pba->cs2_fld);
+     }
+     if (pba->fluid_equation_of_state == EDE) {
+@@ -6043,6 +6060,8 @@
+   pba->Omega_ini_dcdm = 0.;
+   /** 7.1.c) Decay constant */
+   pba->Gamma_dcdm = 0.0;
++  pba->ide_Gamma = 0.0;
++  pba->ide_fld_factor = 1.0;
+   pba->tau_dcdm = 0.0;
+ 
+   /** 7.2) Interacting Dark Matter */
+@@ -6092,6 +6111,8 @@
+   pba->cs2_fld = 1.;
+   /** 9.a.2.1) 'CLP' case */
+   pba->wa_fld = 0.;
++  pba->vtx_s = 0.;
++  pba->vtx_k = 1.;
+   /** 9.a.2.2) 'EDE' case */
+   pba->Omega_EDE = 0.;
+   /** 9.b) Omega scalar field */
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -768,6 +768,10 @@
+       break;
+     }
+   }
++
++  class_test((pba->has_ide == _TRUE_) && ((ppt->gauge != synchronous) || (pba->use_ppf == _TRUE_) || (pba->has_fld == _FALSE_)),
++             ppt->error_message,
++             "IDE (ide_Gamma > 0) is implemented only in synchronous gauge, with a true fluid (use_ppf = no, Omega_Lambda = 0)");
+ 
+   class_test((ppt->gauge == synchronous) && (pba->has_cdm == _FALSE_),
+              ppt->error_message,
+@@ -7863,9 +7867,14 @@
+       if (pba->use_ppf == _FALSE_) {
+         ppw->delta_rho_fld = ppw->pvecback[pba->index_bg_rho_fld]*y[ppw->pv->index_pt_delta_fld];
+         ppw->rho_plus_p_theta_fld = (1.+w_fld)*ppw->pvecback[pba->index_bg_rho_fld]*y[ppw->pv->index_pt_theta_fld];
+-        ca2_fld = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
+-        /** We must gauge transform the pressure perturbation from the fluid rest-frame to the gauge we are working in */
+-        ppw->delta_p_fld = pba->cs2_fld * ppw->delta_rho_fld + (pba->cs2_fld-ca2_fld)*(3*a_prime_over_a*ppw->rho_plus_p_theta_fld/k/k);
++        double ide_Qr_p = 0.;
++        if (pba->has_ide == _TRUE_)
++          ide_Qr_p = a*background_ide_rate(pba,a)*ppw->pvecback[pba->index_bg_rho_cdm]/ppw->pvecback[pba->index_bg_rho_fld];
++        ca2_fld = w_fld + w_prime_fld / (-3.*(1.+w_fld)*a_prime_over_a + ide_Qr_p);
++        /** We must gauge transform the pressure perturbation from the fluid rest-frame to the gauge we are working in
++            (IDE: -rho'/rho = 3 aH (1+w) - Qr replaces 3 aH (1+w)) */
++        ppw->delta_p_fld = pba->cs2_fld * ppw->delta_rho_fld
++          + (pba->cs2_fld-ca2_fld)*((3*a_prime_over_a - ide_Qr_p/(1.+w_fld))*ppw->rho_plus_p_theta_fld/k/k);
+       }
+       else {
+         s2sq = ppw->s_l[2]*ppw->s_l[2];
+@@ -10797,7 +10806,13 @@
+         class_call(background_w_fld(pba,a,&w_fld,&dw_over_da_fld,&integral_fld), pba->error_message, ppt->error_message);
+         w_prime_fld = dw_over_da_fld * a_prime_over_a * a;
+ 
+-        ca2 = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
++        /* IDE: Qr = a Gamma rho_cdm / rho_fld (conformal rate of energy injection per unit fld energy) */
++        double ide_Qr = 0.;
++        if (pba->has_ide == _TRUE_)
++          ide_Qr = a*background_ide_rate(pba,a)*ppw->pvecback[pba->index_bg_rho_cdm]/ppw->pvecback[pba->index_bg_rho_fld];
++
++        /* adiabatic sound speed ca2 = p'/rho' with rho'/rho = -3 aH (1+w) + Qr */
++        ca2 = w_fld + w_prime_fld / (-3.*(1.+w_fld)*a_prime_over_a + ide_Qr);
+         cs2 = pba->cs2_fld;
+ 
+         /** - ----> fluid density */
+@@ -10813,6 +10828,14 @@
+           -(1.-3.*cs2)*a_prime_over_a*y[pv->index_pt_theta_fld]
+           +cs2*k2/(1.+w_fld)*y[pv->index_pt_delta_fld]
+           +metric_euler;
++
++        if (pba->has_ide == _TRUE_) {
++          /* energy transfer Q^mu = Gamma rho_cdm u_cdm^mu (Valiviita, Majerotto & Maartens 2008), synchronous gauge:
++             delta Q/Q = delta_cdm, theta_cdm = 0 */
++          dy[pv->index_pt_delta_fld] += ide_Qr*(y[pv->index_pt_delta_cdm] - y[pv->index_pt_delta_fld]
++                                                + 3.*a_prime_over_a*(cs2-ca2)*y[pv->index_pt_theta_fld]/k2);
++          dy[pv->index_pt_theta_fld] += -ide_Qr*(1.+cs2)*y[pv->index_pt_theta_fld]/(1.+w_fld);
++        }
+       }
+       else {
+         dy[pv->index_pt_Gamma_fld] = ppw->Gamma_prime_fld; /* Gamma variable of PPF formalism */
