@@ -209,7 +209,7 @@ if not QUICK:
     zc = om ** (-1 / 3) - 1
     check(M, "z_cross mean", "0.480", np.average(zc, weights=w))
     check(M, "z_cross quantile 0.16", "0.473", q(zc, 0.16)); check(M, "z_cross quantile 0.84", "0.486", q(zc, 0.84))
-    m_, e_ = mean_pm(w_depth(0, s, om)); check(M, "w(0) mean", "-0.912", m_); check(M, "w(0) 68% half-width", "0.03", e_)
+    m_, e_ = mean_pm(w_depth(0, s, om)); check(M, "w(0) mean", "-0.912", m_); check(M, "w(0) 68% half-width", "0.033", e_)
     w15 = w_depth(1.5, s, om)
     check(M, "w(1.5) mean", "-1.49", np.average(w15, weights=w))
     check(M, "w(1.5) quantile 0.16", "-1.68", q(w15, 0.16)); check(M, "w(1.5) quantile 0.84", "-1.30", q(w15, 0.84))
@@ -220,6 +220,34 @@ if not QUICK:
                              (r, "projected ratio r = wa/(1+w0)", "-4.19", "0.04")]:
         lo, hi = np.quantile(v, [0.16, 0.84])
         check(M, f"{label} mean", pm, v.mean()); check(M, f"{label} 68% half-width", pe, (hi - lo) / 2)
+
+    # full parameter table and prior check (Sec. 5.4, v2.1)
+    P = "I. Full parameter table and prior check (Sec. 5.4)"
+    lc = minimum("planck_runs/class/desdovekie_lcdm.minimum.txt")
+    lc["S8"] = lc["sigma8"] * np.sqrt(lc["Omega_m"] / 0.3)
+    for p, pm, ps, plc, psh in [("omega_b", "0.02235", "0.00013", "0.02244", "-0.7"), ("omega_cdm", "0.1200", "0.0008", "0.1186", "+1.8"),
+                                ("n_s", "0.9647", "0.0034", "0.9679", "-0.9"), ("logA", "3.038", "0.014", "3.044", "-0.4"),
+                                ("tau_reio", "0.0515", "0.0069", "0.0553", "-0.5"), ("H0", "68.05", "0.31", "67.98", "+0.2"),
+                                ("Omega_m", "0.3088", "0.0042", "0.3066", "+0.5"), ("sigma8", "0.820", "0.006", "0.807", "+2.2"),
+                                ("S8", "0.832", "0.009", "0.816", "+1.7"), ("rs_drag", "147.11", "0.20", "147.39", "-1.3")]:
+        m_, sd = mean_pm(X[:, ix[p]])                          # mean and 68% half-width, as in the main MCMC table
+        check(P, f"{p}: posterior mean", pm, m_); check(P, f"{p}: 68% half-width", ps, sd)
+        check(P, f"{p}: LCDM best fit", plc, lc[p]); check(P, f"{p}: shift in half-widths", psh, (m_ - lc[p]) / sd, "{:+.2f}")
+    corr = lambda u, v: np.average((u - np.average(u, weights=w)) * (v - np.average(v, weights=w)), weights=w) / \
+        np.sqrt(np.average((u - np.average(u, weights=w)) ** 2, weights=w) * np.average((v - np.average(v, weights=w)) ** 2, weights=w))
+    for p, pc in [("omega_cdm", "+0.58"), ("Omega_m", "+0.57"), ("H0", "-0.53"), ("S8", "+0.50")]:
+        check(P, f"corr(a*, {p})", pc, corr(a, X[:, ix[p]]), "{:+.3f}")
+    wa_ = np.where(a <= 0.5, w / np.maximum(a, 1e-6), 0.0)
+    oa = np.argsort(a); ca = np.cumsum(wa_[oa]) / wa_.sum()
+    check(P, "flat-a* prior: a* mean", "0.332", np.average(a, weights=wa_))
+    for qq, p in zip([0.16, 0.84, 0.025, 0.975], ["0.262", "0.404", "0.18", "0.46"]):
+        check(P, f"flat-a* prior: a* quantile {qq}", p, np.interp(qq, ca, a[oa]))
+    check(P, "flat-a* prior: P(a*^2 < 0.01), percent", "0.18", 100 * np.average(s < 0.01, weights=wa_), "{:.3f}")
+    check(P, "flat-a* prior: P(a* <= 0.462), percent", "97", 100 * np.average(a <= 0.462, weights=wa_), "{:.2f}")
+    for p in ("Omega_m", "H0", "S8"):
+        v = X[:, ix[p]]; m0 = np.average(v, weights=w); sd = np.sqrt(np.average((v - m0) ** 2, weights=w))
+        shift = abs(np.average(v, weights=wa_) - m0) / sd
+        results.append((P, f"flat-a* prior: |shift of {p}| < 0.2 sd", "< 0.2", f"{shift:.3f}", shift < 0.2))
 
     # DESI DR2 Results IV comparison (Sec. 5.4)
     D = "F. DESI DR2 Results IV comparison (Sec. 5.4)"
@@ -255,6 +283,93 @@ for key, label, pchi, pzc, pw0 in [("Flat LCDM", "LCDM chi2", "1401.35", None, "
     if pzc:
         check(G, f"{label}: z_cross", pzc, float(c[7]), "{:.3f}")
     check(G, f"{label}: w(0)", pw0, float(c[8]), "{:.3f}")
+
+# ---------------------------------------------------------------- H. DESI per-bin breakdown (Sec. 5.3)
+H = "H. DESI DR2 per-bin breakdown, DES-Dovekie (Sec. 5.3)"
+txt = open("planck_runs/bao_bins_desdovekie.txt").read().splitlines()
+bao = [l for l in txt if l.strip().startswith("bao.desi_dr2")][0].split("|")
+check(H, "DESI chi2, depth - linear (Cobaya likelihood)", "-1.03", float(bao[6]), "{:+.2f}")
+start = next(i for i, l in enumerate(txt) if l.startswith("DESI DR2 per bin"))
+bins = [l.split("|") for l in txt[start + 2:start + 9]]
+for b, paper in zip(bins, ["-0.08", "-0.11", "-1.96", "+0.10", "-0.33", "+0.16", "+1.20"]):
+    check(H, f"z = {b[0].split()[0]}: depth - linear", paper, float(b[4]), "{:+.2f}")
+per_bin = np.array([[float(c.split("(")[0]) for c in b[1:4]] for b in bins]).sum(axis=0)
+cobaya = np.array([float(c) for c in bao[1:4]])
+check(H, "sum of bins minus Cobaya DESI chi2, max |difference| over 3 models", "0.0", np.max(np.abs(per_bin - cobaya)), "{:.3f}")
+
+# ---------------------------------------------------------------- J. one-parameter models (Sec. 5.3, Table oneparam)
+J = "J. Constant w and thawing vs the depth law (Sec. 5.3)"
+fp = lambda sn, m: f"{C1}/{sn}_{m}.minimum.txt"
+for sn, pw, pt in [("desdovekie", "+1.46", "+4.35"), ("pantheonplus", "+1.19", "+3.20"), ("union3", "+0.63", "+4.01")]:
+    check(J, f"{sn:12s} full Planck: constant w, Delta chi2 vs LCDM", pw, lcdm[sn] - chi2(fp(sn, "wcdm")), "{:+.2f}")
+    check(J, f"{sn:12s} full Planck: thawing, Delta chi2 vs LCDM", pt, lcdm[sn] - chi2(fp(sn, "thaw")), "{:+.2f}")
+nw, nt = minimum(fp("none", "wcdm")), minimum(fp("none", "thaw"))
+check(J, "no SNe: constant-w fit stops above the LCDM minimum by", "0.67", nw["chi2"] - lcdm["none"], "{:.3f}")
+check(J, "no SNe: thawing fit stops above the LCDM minimum by", "0.34", nt["chi2"] - lcdm["none"], "{:.3f}")
+check(J, "no SNe: constant-w best fit w", "-0.996", nw["w0_fld"], "{:.4f}")
+check(J, "no SNe: thawing best fit w0", "-0.976", nt["w0_fld"], "{:.4f}")
+gw = [lcdm[sn] - chi2(fp(sn, "wcdm")) for sn in ("desdovekie", "pantheonplus", "union3")]
+gt = [lcdm[sn] - chi2(fp(sn, "thaw")) for sn in ("desdovekie", "pantheonplus", "union3")]
+check(J, "constant w with SNe: smallest gain (text +0.6 to +1.5)", "0.6", min(gw), "{:.2f}")
+check(J, "constant w with SNe: largest gain", "1.5", max(gw), "{:.2f}")
+check(J, "thawing with SNe: smallest gain (text +3.2 to +4.3)", "3.2", min(gt), "{:.2f}")
+check(J, "thawing with SNe: largest gain", "4.3", max(gt), "{:.2f}")
+cmb = lambda sn, m: minimum(fp(sn, m))["chi2__CMB"] - minimum(fp(sn, "lcdm"))["chi2__CMB"]
+for m, lo, hi in [("wcdm", "1.2", "2.1"), ("thaw", "2.4", "4.2")]:
+    d = [cmb(sn, m) for sn in ("desdovekie", "pantheonplus", "union3")]
+    check(J, f"{m}: Planck chi2 worse than LCDM, smallest", lo, min(d), "{:+.2f}")
+    check(J, f"{m}: Planck chi2 worse than LCDM, largest", hi, max(d), "{:+.2f}")
+for sn in ("desdovekie", "pantheonplus", "union3"):
+    v, l = minimum(fp(sn, "vtx")), minimum(fp(sn, "lcdm"))
+    worst = max(v[k] - l[k] for k in ("chi2__BAO", "chi2__SN", "chi2__CMB"))
+    check(J, f"{sn:12s} depth law improves DESI, SNe and Planck (1 = all three improve)", "1", float(worst < 0), "{:.0f}")
+dd = [lcdm[sn] - chi2(path(sn, "vtx")) - lcdm[sn] + chi2(fp(sn, m))
+      for sn in ("desdovekie", "pantheonplus", "union3") for m in ("wcdm", "thaw")] + [lcdm["none"] - chi2(path("none", "vtx"))]
+check(J, "depth-law gain beyond constant w / thawing, smallest (text 7--11)", "7", min(dd), "{:.2f}")
+check(J, "depth-law gain beyond constant w / thawing, largest", "11", max(dd), "{:.2f}")
+nest = open("planck_runs/class/nested_check.txt").read()
+for sn in ("none", "desdovekie"):
+    blk = nest.split(f"{sn}:")[1].split("\n\n")[0]
+    v = {l.split()[0]: float(l.split("chi2 =")[1]) for l in blk.splitlines()[1:4]}
+    for m in ("wcdm", "thaw"):
+        check(J, f"{sn:12s} {m} at the LCDM best fit with w = -1 minus LCDM (nested check)", "0.000", v[m] - v["lcdm"], "{:+.4f}")
+Jc = "J. Compressed one-parameter fits (Sec. 5.3)"
+blocks = open("planck_runs/one_param_compressed.txt").read().split("\n\n")
+comp = {}
+for b in blocks:
+    lines = b.strip().splitlines()
+    if lines and lines[0] in ("DES-Dovekie", "Pantheon+", "Union3", "No SNe"):
+        comp[lines[0]] = {l.split("|")[0].strip(): float(l.split("|")[2]) for l in lines[2:]}
+for ds, vals in [("DES-Dovekie", ("+6.82", "+0.58", "+2.24")), ("Pantheon+", ("+5.95", "+0.31", "+1.53")),
+                 ("Union3", ("+7.19", "+0.39", "+2.72")), ("No SNe", ("+3.83", "+0.64", "0.00"))]:
+    for name, p in zip(("v2 depth law", "wCDM (constant w)", "thawing, wa = -1.58(1+w0)"), vals):
+        check(Jc, f"{ds:12s} {name}", p, comp[ds][name], "{:+.2f}")
+for ds, p in [("DES-Dovekie", "+7.82"), ("Pantheon+", "+5.50"), ("Union3", "+10.92"), ("No SNe", "+5.73")]:
+    check(Jc, f"{ds:12s} w0waCDM (quoted in Sec. 5.6)", p, comp[ds]["w0waCDM (2 params)"], "{:+.2f}")
+check(Jc, "combinations where compressed w0waCDM beats the depth law", "3",
+      sum(comp[d]["w0waCDM (2 params)"] > comp[d]["v2 depth law"] for d in comp), "{:d}")
+Je = "J. Evidence vs constant w, thawing, w0waCDM in two boxes (Sec. 5.6)"
+for sn, (pw, pt, ptight) in {"desdovekie": ("+6.47", "+3.20", "+3.04"), "pantheonplus": ("+6.27", "+2.87", "+3.66"),
+                             "union3": ("+7.10", "+3.06", "+1.08"), "none": ("+4.71", "+3.05", "+1.89")}.items():
+    Z = lambda m: lnZ[(sn, m)]
+    check(Je, f"{sn:12s} ln B depth vs constant w", pw, Z("depth") - Z("wcdm"), "{:+.3f}")
+    check(Je, f"{sn:12s} ln B depth vs thawing", pt, Z("depth") - Z("thaw"), "{:+.3f}")
+    check(Je, f"{sn:12s} ln B depth vs w0waCDM, tight box", ptight, Z("depth") - Z("w0wa_tight"), "{:+.3f}")
+sns = ("desdovekie", "pantheonplus", "union3", "none")
+lin_t = [lnZ[(sn, "vortex")] - lnZ[(sn, "w0wa_tight")] for sn in sns]
+lin_w = [lnZ[(sn, "vortex")] - lnZ[(sn, "w0wa")] for sn in sns]
+check(Je, "linear law vs w0waCDM, tight box: smallest", "0.42", min(lin_t), "{:+.3f}")
+check(Je, "linear law vs w0waCDM, tight box: largest", "3.40", max(lin_t), "{:+.3f}")
+check(Je, "linear law vs w0waCDM, DESI box: smallest", "2.75", min(lin_w), "{:+.3f}")
+check(Je, "linear law vs w0waCDM, DESI box: largest", "5.46", max(lin_w), "{:+.3f}")
+EV = {}
+for f in glob.glob("evidence_runs/*.txt"):
+    for line in open(f):
+        m = re.match(r"EVIDENCE (\S+) (\S+) lnZ = \S+ .*chi2_min = (\S+)\)", line)
+        if m:
+            EV[(m[1], m[2])] = float(m[3])
+lower = sum(EV[(sn, "w0wa")] < EV[(sn, "depth")] for sn in sns)
+check(Je, "combinations where w0waCDM reaches a lower chi2 than the depth law", "3", lower, "{:d}")
 
 # ---------------------------------------------------------------- report
 width = max(len(r[1]) for r in results)

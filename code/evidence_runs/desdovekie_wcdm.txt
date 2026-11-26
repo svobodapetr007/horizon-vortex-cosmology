@@ -1,0 +1,1 @@
+EVIDENCE desdovekie wcdm lnZ = -846.885 +/- 0.192  max lnL = -826.093  (chi2_min = 1652.19)  ncall = 271793

@@ -24,12 +24,16 @@ It crosses w = −1 exactly where Ωₘ(1+z)³ = 1 (z ≈ 0.48), integrates in c
 
 Full Planck 2018 (plik-lite TTTEEE, low-ℓ TT/EE, lensing) + DESI DR2 BAO + SNe Ia, Cobaya with a patched CLASS v3.4.2:
 
-| Data | Δχ² vs ΛCDM, depth law (1 parameter) | Δχ² vs ΛCDM, v1 linear law (1 parameter) | best-fit a\*² |
-|---|---|---|---|
-| + DES-Dovekie | **+12.47** | +11.62 | 0.114 |
-| + Pantheon+ | **+10.83** | +9.51 | 0.115 |
-| + Union3 | **+11.75** | +10.30 | 0.115 |
-| no SNe (Planck + DESI) | **+7.18** | +5.81 | 0.119 |
+Δχ² against ΛCDM; every model has one parameter beyond ΛCDM:
+
+| Data | depth law | v1 linear law | constant w | thawing | best-fit a\*² (depth) |
+|---|---|---|---|---|---|
+| + DES-Dovekie | **+12.47** | +11.62 | +1.46 | +4.35 | 0.114 |
+| + Pantheon+ | **+10.83** | +9.51 | +1.19 | +3.20 | 0.115 |
+| + Union3 | **+11.75** | +10.30 | +0.63 | +4.01 | 0.115 |
+| no SNe (Planck + DESI) | **+7.18** | +5.81 | ≈ 0 | ≈ 0 | 0.119 |
+
+Thawing is calibrated thawing quintessence, wₐ = −1.58(1 + w₀) with w₀ ≥ −1.
 
 - **MCMC (Planck + DESI DR2 + DES-Dovekie):** six chains, 156,800 samples, every chain past R−1 < 0.02.
   - a\* = 0.349 [0.280, 0.418]; Ωₘ = 0.3088 ± 0.0042; H₀ = 68.05 ± 0.31; S₈ = 0.832 ± 0.009.
@@ -38,7 +42,8 @@ Full Planck 2018 (plik-lite TTTEEE, low-ℓ TT/EE, lensing) + DESI DR2 BAO + SNe
 - **Free threshold:** in 1 + w = s[k − Ωₘ(1+z)³], k = 1 is allowed by all samples, at 1.1σ (Dovekie), 1.0σ (Pantheon+) and 1.8σ (Union3). All three lean towards k ≈ 1.3–1.45. Whether k = 1 holds is a test for DESI DR3 and Euclid.
 - **Bayesian evidence** (compressed likelihood, dynesty):
   - depth law vs ΛCDM: ln B = +1.28 to +2.79;
-  - depth law vs w₀wₐCDM: ln B = +3.34 to +5.73;
+  - depth law vs constant w: ln B = +4.71 to +7.10; vs thawing: +2.87 to +3.20;
+  - depth law vs w₀wₐCDM: ln B = +1.08 to +3.66 in a tight prior box (w₀ ∈ (−1.5, −0.5), wₐ ∈ (−2, 1)), +3.34 to +5.73 in DESI's wider box;
   - depth law vs v1 linear law: |ln B| < 1, statistically tied.
 
 <p align="center">
@@ -49,7 +54,7 @@ Full Planck 2018 (plik-lite TTTEEE, low-ℓ TT/EE, lensing) + DESI DR2 BAO + SNe
 
 ## Check the numbers in one minute
 
-No data download, no CLASS build and no likelihood runs are needed. The script reads the logged outputs in `code/` and compares 162 numbers with the values printed in the paper:
+No data download, no CLASS build and no likelihood runs are needed. The script reads the logged outputs in `code/` and compares 286 numbers with the values printed in the paper:
 
 ```sh
 git clone https://github.com/svobodapetr007/horizon-vortex-cosmology.git
@@ -60,12 +65,13 @@ python check_results.py          # about a minute; --quick skips the MCMC part
 
 It covers:
 - the depth-law algebra and trapping bounds;
-- every full-Planck Δχ² and the v1 CAMB cross-check;
+- every full-Planck Δχ², including constant w and thawing, and the v1 CAMB cross-check;
 - the three k profiles;
-- the 16 evidence ratios;
-- the MCMC posterior and its derived predictions, recomputed from the six chains;
+- the 28 evidence ratios;
+- the MCMC posterior, its derived predictions, the full parameter table and the prior check, recomputed from the six chains;
 - the DESI contour distance;
-- the compressed-fit table.
+- the compressed-fit tables;
+- the DESI per-bin breakdown.
 
 ## Reproduce from scratch
 
@@ -75,7 +81,7 @@ It covers:
 | 1 | Depth law vs linear law vs ΛCDM on Pantheon+ + DESI DR2 + R_CMB (`standalone_depth_law.py`, printed in the paper) | numpy, scipy; downloads Pantheon+ | seconds |
 | 2 | Compressed fits, Variant 2, free-k, w₀wₐ correlation (§5.2, §5.4) | `requirements.txt`, `fetch_data.sh` | minutes |
 | 3 | Full-Planck minimizations and k profiles (§5.3, §5.5) | patched CLASS (`class_patch/`), Cobaya likelihoods | 1–2 days on 4–6 cores |
-| 4 | Nested-sampling evidence (§5.6) | as level 2 | hours (20 runs, 2 in parallel) |
+| 4 | Nested-sampling evidence (§5.6) | as level 2 | hours (32 runs, 2 in parallel) |
 | 5 | Full-Planck MCMC (§5.4) | as level 3 | ~6 days on 6 cores |
 
 Step-by-step instructions, and a table mapping every paper section to its script and output file, are in [`code/README.md`](code/README.md).
@@ -98,9 +104,9 @@ code/
 
 ## Citation
 
-Please cite the Zenodo record. The DOI below always resolves to the latest version. Version-specific DOIs: v2.0 [10.5281/zenodo.24535664](https://doi.org/10.5281/zenodo.24535664), v1.0 [10.5281/zenodo.24246984](https://doi.org/10.5281/zenodo.24246984).
+Please cite the Zenodo record. The DOI below always opens the latest version, and the record page lists all earlier versions.
 
-> Svoboda, P. (2026). *The 4D-to-3D Horizon Vortex Cosmology* (Version 2). Zenodo. https://doi.org/10.5281/zenodo.24246983
+> Svoboda, P. (2026). *The 4D-to-3D Horizon Vortex Cosmology* (Version 2.1). Zenodo. https://doi.org/10.5281/zenodo.24246983
 
 GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff).
 

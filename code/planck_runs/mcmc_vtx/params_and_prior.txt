@@ -1,0 +1,36 @@
+Depth-law MCMC, Planck 2018 + DESI DR2 + DES-Dovekie: 6 chains, 109760 samples after burn-in
+
+1. Parameters: posterior (flat prior in a*^2, as run) vs best fits on the same data
+     parameter |      mean       sd |          68% interval | depth best |  LCDM best | (mean - LCDM)/sd
+         astar |   0.34932  0.06965 | [  0.28047,   0.41847] |    0.33707 |        nan | 
+         vtx_s |   0.12687  0.04852 | [  0.07866,   0.17512] |    0.11362 |        nan | 
+       omega_b |   0.02235  0.00013 | [  0.02222,   0.02248] |    0.02238 |    0.02244 | -0.70
+     omega_cdm |   0.12001  0.00077 | [  0.11924,   0.12078] |    0.11976 |    0.11861 | +1.82
+           n_s |   0.96471  0.00341 | [  0.96137,   0.96809] |    0.96666 |    0.96788 | -0.93
+          logA |   3.03796  0.01406 | [  3.02427,   3.05162] |    3.04322 |    3.04398 | -0.43
+      tau_reio |   0.05151  0.00696 | [  0.04467,   0.05839] |    0.05499 |    0.05525 | -0.54
+            H0 |  68.05427  0.31383 | [ 67.74059,  68.37025] |   68.19157 |   67.98186 | +0.23
+       Omega_m |   0.30881  0.00425 | [  0.30456,   0.31303] |    0.30705 |    0.30659 | +0.52
+        sigma8 |   0.81992  0.00602 | [  0.81400,   0.82582] |    0.82183 |    0.80676 | +2.19
+            S8 |   0.83187  0.00943 | [  0.82244,   0.84125] |    0.83143 |    0.81557 | +1.73
+       rs_drag | 147.11377  0.20649 | [146.90765, 147.31699] |  147.15440 |  147.38744 | -1.33
+      A_planck |   1.00031  0.00250 | [  0.99782,   1.00282] |    1.00001 |    1.00130 | -0.40
+  (logA = ln(10^10 A_s); rs_drag = r_d in Mpc; A_planck = Planck calibration nuisance)
+
+2. Correlation coefficient of a* with each parameter (weighted)
+  corr(a*,   Omega_m) = +0.57
+  corr(a*,        H0) = -0.53
+  corr(a*,        S8) = +0.50
+  corr(a*,    sigma8) = +0.24
+  corr(a*, omega_cdm) = +0.58
+  corr(a*,   omega_b) = -0.27
+  corr(a*,       n_s) = -0.32
+  corr(a*,      logA) = -0.19
+  corr(a*,  tau_reio) = -0.25
+  corr(a*,   rs_drag) = -0.39
+
+3. Prior check: flat in a*^2 (as run) vs flat in a* (reweighted by 1/a*, cut at a* <= 0.5 as in the evidence runs)
+  fraction of samples with a* > 0.5 (dropped by the cut): 0.0124
+  effective sample size after reweighting: 83041 (as run: 89728)
+   flat in a*^2: a* = 0.349 [0.280, 0.418] (95%: [0.207, 0.483]),  P(s < 0.01) = 0.0004,  P(a* <= 0.462) = 0.950,  Om = 0.3088,  H0 = 68.05,  S8 = 0.8319
+     flat in a*: a* = 0.332 [0.262, 0.404] (95%: [0.183, 0.463]),  P(s < 0.01) = 0.0018,  P(a* <= 0.462) = 0.974,  Om = 0.3082,  H0 = 68.09,  S8 = 0.8307

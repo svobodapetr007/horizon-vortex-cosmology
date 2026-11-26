@@ -1,0 +1,1 @@
+EVIDENCE union3 wcdm lnZ = -44.006 +/- 0.192  max lnL = -23.145  (chi2_min = 46.29)  ncall = 272667

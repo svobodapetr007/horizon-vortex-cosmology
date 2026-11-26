@@ -1,0 +1,1 @@
+EVIDENCE desdovekie w0wa_tight lnZ = -843.464 +/- 0.190  max lnL = -822.543  (chi2_min = 1645.09)  ncall = 283419

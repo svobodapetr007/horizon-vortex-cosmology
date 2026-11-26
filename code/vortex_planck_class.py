@@ -4,6 +4,9 @@ Full Planck 2018 + DESI DR2 + SN fits with the MODIFIED CLASS v3.4.2 (class_patc
   vortex  : vortex law as a PPF fluid, w0 = -1 + (1-Om) a*^2, wa = -3 a*^2
   vtxk    : depth law with free ratio k, 1 + w = s (k - Om a^-3)
   vtx     : depth law w = -1 + s (1 - Om a^-3) (CLASS fluid VTX, smooth cap 1+w >= -3)
+  wcdm    : constant w (one extra parameter; PPF fluid)                                  (v2.1, Section 5.3)
+  thaw    : calibrated thawing quintessence, CPL with wa = -1.58 (1 + w0), w0 >= -1      (v2.1, Section 5.3)
+            (de Putter & Linder 2008; one extra parameter; PPF fluid)
   ide     : cdm -> fld conversion, rate ide_Gamma * H0 * SFRD-shape, non-phantom fluid
             w(a) = w0_fld + wa_fld (1-a) with w0_fld > -1 and 1 + w0_fld + wa_fld = dw > 0
             (exploratory, not used in the v2 paper)
@@ -37,6 +40,12 @@ def params(model):
         om = f"(omega_b + omega_cdm + {OMNU_H2})/(H0/100)**2"
         p["w0_fld"] = {"value": f"lambda omega_b, omega_cdm, H0, astar: -1 + (1 - {om})*astar**2", "derived": True}
         p["wa_fld"] = {"value": "lambda astar: -3*astar**2", "derived": True}
+    if model == "wcdm":
+        p["w0_fld"] = {"prior": {"min": -3.0, "max": 0.0}, "ref": {"dist": "norm", "loc": -0.97, "scale": 0.02}, "proposal": 0.02}
+        p["wa_fld"] = 0.0
+    if model == "thaw":
+        p["w0_fld"] = {"prior": {"min": -1.0, "max": -0.3}, "ref": {"dist": "norm", "loc": -0.93, "scale": 0.02}, "proposal": 0.02}
+        p["wa_fld"] = {"value": "lambda w0_fld: -1.58*(1 + w0_fld)", "derived": True}
     if model in ("vtx", "vtxk"):
         # depth law: 1 + w = s (1 - Om a^-3), i.e. T(a)/R_H = rho_m(a)/rho_c0 (s = a*^2)
         p["vtx_s"] = {"prior": {"min": 0.0, "max": 0.5}, "ref": {"dist": "norm", "loc": 0.11, "scale": 0.01}, "proposal": 0.01}
@@ -64,7 +73,7 @@ def info_for(sn, model):
         likes[f"sn.{sn}"] = None
     extra = {"N_ur": 2.0328, "N_ncdm": 1, "m_ncdm": 0.06}
     if model != "lcdm":
-        extra.update({"Omega_Lambda": 0, "cs2_fld": 1, "use_ppf": "yes" if model in ("vortex", "vtx", "vtxk") else "no"})
+        extra.update({"Omega_Lambda": 0, "cs2_fld": 1, "use_ppf": "yes" if model in ("vortex", "vtx", "vtxk", "wcdm", "thaw") else "no"})
     if model in ("vtx", "vtxk"):
         extra.update({"fluid_equation_of_state": "VTX", "tol_background_integration": 1e-13})
     return {"theory": {"classy": {"extra_args": extra}}, "likelihood": likes,
@@ -86,7 +95,18 @@ if __name__ == "__main__":
     if gamma_fixed is not None:
         info["params"]["ide_Gamma"] = gamma_fixed
         tag = f"_G{gamma_fixed:.3f}"
-    info["sampler"] = {"minimize": {"method": "bobyqa", "best_of": 2, "seed": 3}}
+    best_of = 2
+    if model in ("wcdm", "thaw"):
+        # Both models contain LCDM (w = -1), so start every restart from the LCDM best fit on the same data:
+        # the minimum can then not end above LCDM. Started from the generic reference point, BOBYQA stopped
+        # up to 1.2 in chi2 above LCDM for wCDM.
+        lc_file = f"planck_runs/class/{sn}_lcdm.minimum.txt" if sn != "none" else "planck_runs/class_v2/none_lcdm.minimum.txt"
+        lines = open(lc_file).read().splitlines()
+        bf = dict(zip(lines[0].lstrip("#").split(), map(float, lines[1].split())))
+        for k in ("logA", "n_s", "H0", "omega_b", "omega_cdm", "tau_reio"):
+            info["params"][k] = dict(info["params"][k], ref={"dist": "norm", "loc": bf[k], "scale": info["params"][k]["proposal"] / 10})
+        best_of = 4
+    info["sampler"] = {"minimize": {"method": "bobyqa", "best_of": best_of, "seed": 3}}
     info["output"] = f"planck_runs/class/{sn}_{model}{tag}"
     info["force"] = True
     t = time.time(); run(info)

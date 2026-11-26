@@ -1,0 +1,1 @@
+EVIDENCE union3 thaw lnZ = -39.963 +/- 0.178  max lnL = -21.951  (chi2_min = 43.90)  ncall = 238096

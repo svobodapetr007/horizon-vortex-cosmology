@@ -1,0 +1,8 @@
+none: LCDM best fit from planck_runs/class_v2/none_lcdm.minimum.txt, logged chi2 = 1027.2489
+  lcdm  at the LCDM best fit              : chi2 = 1027.2367
+  wcdm  at the LCDM best fit with w0 = -1 : chi2 = 1027.2367
+  thaw  at the LCDM best fit with w0 = -1 : chi2 = 1027.2367
+desdovekie: LCDM best fit from planck_runs/class/desdovekie_lcdm.minimum.txt, logged chi2 = 2663.0235
+  lcdm  at the LCDM best fit              : chi2 = 2663.0229
+  wcdm  at the LCDM best fit with w0 = -1 : chi2 = 2663.0229
+  thaw  at the LCDM best fit with w0 = -1 : chi2 = 2663.0229

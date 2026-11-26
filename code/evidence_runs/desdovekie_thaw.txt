@@ -1,0 +1,1 @@
+EVIDENCE desdovekie thaw lnZ = -843.621 +/- 0.180  max lnL = -825.300  (chi2_min = 1650.60)  ncall = 241742

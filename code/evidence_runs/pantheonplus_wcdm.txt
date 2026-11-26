@@ -1,0 +1,3 @@
+[Disk Check] Free space available: 39,132.4 MB (Required: ~51 MB)
+  -> Loading pre-parsed Pantheon+ matrix from fast .npz cache...
+EVIDENCE pantheonplus wcdm lnZ = -724.485 +/- 0.192  max lnL = -703.639  (chi2_min = 1407.28)  ncall = 272222

@@ -4,7 +4,7 @@ Everything behind the numbers in paper v2. Section numbers refer to the v2 paper
 Run every command from this directory (`code/`): the scripts use relative paths and import each other.
 
 **Quickest check:** `python check_results.py` (about a minute, needs only numpy, scipy and sympy). It recomputes
-162 numbers printed in the paper from the logged outputs below and reports PASS or FAIL for each.
+286 numbers printed in the paper from the logged outputs below and reports PASS or FAIL for each.
 
 ## 1. Environment
 
@@ -65,14 +65,18 @@ See [`class_patch/README.md`](class_patch/README.md) for what the patch changes 
 | 5.2, 8.2 | Standalone depth law vs linear law vs ΛCDM (printed in the paper) | `standalone_depth_law.py` | expected output in its docstring |
 | 5.3 | Full-Planck fits: ΛCDM, linear law, depth law, per SN sample | `vortex_planck_class.py` (`run_class_vtx.sh`) | `planck_runs/class/<sn>_{lcdm,vortex,vtx}.*` |
 | 5.3 | No SNe, linear law without SNe, depth law + Ω_k | `vortex_v2_final_tests.py` (`run_v2_final_tests.sh`) | `planck_runs/class_v2/none_*`, `desdovekie_vtx_omk.*` |
+| 5.3 | Constant w and thawing quintessence: compressed fits | `vortex_one_param.py` | `planck_runs/one_param_compressed.txt` |
+| 5.3 | Constant w and thawing quintessence: full-Planck fits | `vortex_planck_class.py` (`run_class_oneparam.sh`) | `planck_runs/class/<sn>_{wcdm,thaw}.*` |
+| 5.3 | Both models reproduce ΛCDM at w = −1 (nested check) | `vortex_nested_check.py none desdovekie` | `planck_runs/class/nested_check.txt` |
 | 5.3 | Per-likelihood and per-DESI-bin χ² breakdown | `vortex_bao_bins.py` | `planck_runs/bao_bins_desdovekie.txt` |
 | 5.3 | v1 CAMB cross-check | `vortex_planck_full.py` (`run_planck_all.sh`) | `planck_runs/<sn>_{lcdm,vortex,w0wa}.*` |
 | 5.4 | Full-Planck MCMC of the depth law (6 chains) | `vortex_mcmc_class.py` (`run_mcmc_vtx.sh`) | `planck_runs/mcmc_vtx/` |
 | 5.4 | Posterior summary and derived predictions | `vortex_mcmc_vtx_summary.py` | `planck_runs/mcmc_vtx/summary.txt` |
+| 5.4 | Full parameter table, a\* correlations, prior reweighting | `vortex_mcmc_vtx_params.py` | `planck_runs/mcmc_vtx/params_and_prior.txt` |
 | 5.4 | w₀–wₐ correlation for the DESI DR2 Results IV comparison | `vortex_desi_w0wa_corr.py` | `planck_runs/desi_w0wa_corr.txt` |
 | 5.5 | Free-k fits (single runs) | `vortex_planck_class.py` (`run_class_vtxk.sh`) | `planck_runs/class/<sn>_vtxk.*` |
 | 5.5 | Profiles χ²(k), 8 values of k × 3 SN samples | `vortex_v2_final_tests.py` (`run_v2_final_tests.sh`) | `planck_runs/class_v2/<sn>_vtxk_k*.*` |
-| 5.6 | Bayesian evidence (5 models × 4 data combinations) | `vortex_evidence.py` (`run_evidence_all.sh`) | `evidence_runs/<sn>_<model>.txt` |
+| 5.6 | Bayesian evidence (8 models × 4 data combinations) | `vortex_evidence.py` (`run_evidence_all.sh`, `run_evidence_v21.sh`) | `evidence_runs/<sn>_<model>.txt` |
 | 6.1 | Trapping bounds of the three depth readings, 5D Myers-Perry check, compressed free-k | `vortex_depth_geometry.py` | `planck_runs/depth_geometry.txt` |
 | 6.1 | Infall-clock consistency test | `vortex_v2_final_tests.py --test infall` | `planck_runs/class_v2/infall.txt` |
 | 6.2 | SymPy audits of the 4D Berger-sphere and 5D Myers-Perry interiors | `vortex_metric_check.py`, `vortex_5d_myers_perry.py` | printed |
@@ -90,7 +94,10 @@ See [`class_patch/README.md`](class_patch/README.md) for what the patch changes 
 | `vtxk` | depth law with free threshold k |
 | `depth` | depth law, used in the evidence runs |
 | `strict` | v1 law with a\* inside the linear-reading trapping bound |
-| `w0wa` | w₀wₐCDM |
+| `w0wa` | w₀wₐCDM, DESI prior box |
+| `w0wa_tight` | w₀wₐCDM, w₀ ∈ (−1.5, −0.5), wₐ ∈ (−2, 1) (evidence only) |
+| `wcdm` | constant w |
+| `thaw` | thawing quintessence, wₐ = −1.58(1 + w₀), w₀ ≥ −1 |
 
 ### Scripts kept from v1
 
@@ -110,6 +117,7 @@ These files are unchanged from the v1 release, so the section numbers in their c
 | `run_class_vtx.sh` + `run_class_vtxk.sh` + `run_v2_final_tests.sh` (12 + 27 fits) | 1–2 days on 4–6 cores |
 | `run_mcmc_vtx.sh` | ~6 days on 6 cores (each chain stops itself at R−1 < 0.02 and can be resumed) |
 | `run_evidence_all.sh` | 200,000–300,000 likelihood calls per run; hours in total |
+| `run_class_oneparam.sh` | ~1 h per fit (8 fits, best of 4 from the ΛCDM best fit) |
 
 Both kinds of runner call `python`; set `PYTHON=/path/to/python` to use another interpreter, and `JOBS=n` to change
 the parallelism of the CLASS runners.
@@ -126,7 +134,7 @@ the parallelism of the CLASS runners.
 | `evidence_runs/*.txt` | one line per run: `EVIDENCE <sn> <model> lnZ = ... +/- ...` |
 | `planck_runs/*.txt` | text outputs of the compressed analyses (see the table in Section 4) |
 
-Nested-sampling dead points were not saved; `run_evidence_all.sh` regenerates them.
+Nested-sampling dead points were not saved; `run_evidence_all.sh` and `run_evidence_v21.sh` regenerate them.
 
 ## 7. Notes
 
@@ -138,4 +146,8 @@ Nested-sampling dead points were not saved; `run_evidence_all.sh` regenerates th
 - **Two classy builds.** The fits were run with two builds of the same patched source. The `vtx` fits and MCMC used a
   build made before `vtx_k` was added, which is identical to k = 1. The `vtxk` fits and profiles used the later build.
   `class_patch/` contains the final source, which reproduces both.
+- **DESI DR2 covariance.** The compressed scripts use the published Table IV errors and correlations (written into
+  the scripts, e.g. `vortex_pantheon.py` and `standalone_depth_law.py`). The full-Planck runs and `vortex_bao_bins.py` use DESI's
+  released covariance, as packaged for Cobaya, whose errors are up to 6% larger. Switching the compressed fits to
+  the released covariance shifts their Δχ² by about 0.1.
 - **Floating point.** The last digit can differ across platforms and minimizer starting points.

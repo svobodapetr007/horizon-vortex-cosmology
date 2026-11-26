@@ -1,0 +1,1 @@
+EVIDENCE none w0wa_tight lnZ = -26.615 +/- 0.185  max lnL = -6.881  (chi2_min = 13.76)  ncall = 268245

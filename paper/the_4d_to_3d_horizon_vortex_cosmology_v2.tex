@@ -7,6 +7,7 @@
 \else
   \usepackage[T1]{fontenc}         % pdfLaTeX (e.g. arXiv): the same Noto Sans
   \usepackage[sfdefault]{noto}
+  \renewcommand{\ttdefault}{lmtt}  % code font: Latin Modern Mono, as under LuaLaTeX
 \fi
 \usepackage[english]{babel}
 \usepackage{amsmath, amssymb}
@@ -25,7 +26,7 @@
     linkcolor=accentblue,
     citecolor=accentblue,
     urlcolor=accentblue,
-    pdftitle={The 4D-to-3D Horizon Vortex Cosmology (Version 2)},
+    pdftitle={The 4D-to-3D Horizon Vortex Cosmology (Version 2.1)},
     pdfauthor={Petr Svoboda}
 }
 
@@ -37,7 +38,7 @@
 \large Version 2: A One-Parameter Depth Law for Dynamical Dark Energy,\\
 Full-Planck Verification, and Constraints on the Geometric Interpretation}
 \author{\textbf{Petr Svoboda}}
-\date{November 25, 2026\\[0.2em]\small (Version 2; supersedes v1, Zenodo DOI: \href{https://doi.org/10.5281/zenodo.24246984}{10.5281/zenodo.24246984})}
+\date{November 26, 2026\\[0.2em]\small (Version 2.1; all versions: Zenodo DOI \href{https://doi.org/10.5281/zenodo.24246983}{10.5281/zenodo.24246983})}
 
 % Layout: let long monospace file names break after underscores, allow extra inter-word stretch
 % instead of overfull lines, and set table text columns ragged-right.
@@ -52,7 +53,7 @@ Full-Planck Verification, and Constraints on the Geometric Interpretation}
 
 \begin{abstract}
 \noindent
-DESI DR2, CMB, and Type Ia supernova data favor evolving dark energy ($2.8\sigma\text{--}4.2\sigma$) weakening at low redshift ($w_0 > -1$) after a phantom phase ($w < -1$). In Version 2 of the \textbf{4D-to-3D Horizon Vortex Cosmology}, the primary result is a one-parameter \textbf{depth law}, $w_{\text{depth}}(z) = -1 + a_*^2\bigl[1 - \Omega_m(1+z)^3\bigr]$, obtained by applying the quadratic partition $(T/R_H)^2 = \Omega_m(1+z)^3$ at every epoch. It integrates analytically, peaks at $z_{\text{cross}} = \Omega_m^{-1/3} - 1 \approx 0.48$, and decays super-exponentially at $z \gtrsim 3$. Symbolic and numerical analysis shows that the v1 linear ansatz ($w_a/(1+w_0) = -3/(1-\Omega_m)$) lacked a source for its factor of $3$ and arises instead as the CPL projection ($r = -4.19 \pm 0.04$) of the depth law over $0 < z < 2.5$. In full-Planck 2018 + DESI DR2 fits (\texttt{CLASS v3.4.2}), the depth law improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +12.47$ (DES-Dovekie; MCMC best $+12.84$), $+10.83$ (Pantheon+), $+11.75$ (Union3), and $+7.18$ (no SNe), outperforming v1 on all four datasets. Full-Planck Dovekie MCMC yields $a_* = 0.349\,[0.280, 0.418]$, $\Omega_m = 0.3088 \pm 0.0042$, $H_0 = 68.05 \pm 0.31\text{ km s}^{-1}\text{Mpc}^{-1}$, and $S_8 = 0.832 \pm 0.009$ ($95\%$ inside $a_* \le 0.462$). Freeing the crossing threshold ($k$) shows $k = 1$ is consistent across all samples ($0.4\sigma\text{--}1.8\sigma$). Compressed Bayesian evidence ties both laws ($|\ln B| < 1$), favoring the depth law weakly over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79$) and moderately to strongly over $w_0w_a\text{CDM}$ ($\ln B = +3.34$ to $+5.73$). Documented no-go constraints on metric squashing, curvature, infalling-light CMB models, and field realizations leave a first-principles derivation open.
+DESI DR2, CMB, and Type Ia supernova data favor evolving dark energy ($2.8\sigma\text{--}4.2\sigma$) weakening at low redshift ($w_0 > -1$) after a phantom phase ($w < -1$). In Version 2 of the \textbf{4D-to-3D Horizon Vortex Cosmology}, the primary result is a one-parameter \textbf{depth law}, $w_{\text{depth}}(z) = -1 + a_*^2\bigl[1 - \Omega_m(1+z)^3\bigr]$, obtained by applying the quadratic partition $(T/R_H)^2 = \Omega_m(1+z)^3$ at every epoch. It integrates analytically, peaks at $z_{\text{cross}} = \Omega_m^{-1/3} - 1 \approx 0.48$, and decays super-exponentially at $z \gtrsim 3$. Symbolic and numerical analysis shows that the v1 linear ansatz ($w_a/(1+w_0) = -3/(1-\Omega_m)$) lacked a source for its factor of $3$ and arises instead as the CPL projection ($r = -4.19 \pm 0.04$) of the depth law over $0 < z < 2.5$. In full-Planck 2018 + DESI DR2 fits (\texttt{CLASS v3.4.2}), the depth law improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +12.47$ (DES-Dovekie; MCMC best $+12.84$), $+10.83$ (Pantheon+), $+11.75$ (Union3), and $+7.18$ (no SNe), outperforming v1 on all four datasets. Full-Planck Dovekie MCMC yields $a_* = 0.349\,[0.280, 0.418]$, $\Omega_m = 0.3088 \pm 0.0042$, $H_0 = 68.05 \pm 0.31\text{ km s}^{-1}\text{Mpc}^{-1}$, and $S_8 = 0.832 \pm 0.009$ ($95\%$ inside $a_* \le 0.462$). Freeing the crossing threshold ($k$) shows $k = 1$ is consistent across all samples ($0.4\sigma\text{--}1.8\sigma$). Compressed Bayesian evidence ties both laws ($|\ln B| < 1$), favoring the depth law weakly over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79$), moderately to strongly over constant-$w$ and thawing dark energy ($\ln B = +2.87$ to $+7.10$; in full Planck these one-parameter models gain only $\Delta\chi^2 \le +4.35$), and weakly to moderately over $w_0w_a\text{CDM}$ ($\ln B = +1.08$ to $+3.66$ in a prior box tighter than DESI's; $+3.34$ to $+5.73$ in DESI's box). Documented no-go constraints on metric squashing, curvature, infalling-light CMB models, and field realizations leave a first-principles derivation open.
 \end{abstract}
 
 \tableofcontents
@@ -83,6 +84,8 @@ which integrates analytically via the continuity equation to:
 \end{equation}
 Equation~\eqref{eq:w_depth_intro} eliminates the hand-inserted factor of $3$ in v1, satisfies the quadratic horizon trapping bound across $95\%$ of its full-Planck posterior ($a_* = 0.349$ vs.\ $a_* \le 0.462$), beats the v1 linear law in full-Planck $\chi^2$ across all four dataset combinations (including $\Delta\chi^2 = +7.18$ vs.\ $+5.81$ with Planck + DESI alone), remains consistent with Union3 in its free-$k$ generalization ($1.8\sigma$; see \S \ref{sec:free_ratio}), and explains why the v1 linear law worked---as the CPL projection of Eq.~\eqref{eq:w_depth_intro} over $0 < z < 2.5$.
 
+\paragraph{Version 2.1.} This edition corrects and extends v2.0. One headline claim is weakened: the evidence against $w_0w_a\text{CDM}$ partly reflected DESI's wide prior box, and with a tighter box it drops from $\ln B = +3.34$--$5.73$ to $+1.08$--$3.66$ (\S \ref{sec:evidence}). New are a comparison with constant-$w$ and thawing dark energy in full Planck and in the evidence (\S\S \ref{sec:planck_full}, \ref{sec:evidence}), the full parameter table of the depth-law MCMC, and a check of the $a_*$ results under the prior of the evidence runs (\S \ref{sec:mcmc_depth}). The $\Omega_m$ values quoted for the same-data $\Lambda\text{CDM}$ fits are corrected (\S\S \ref{sec:planck_full}, \ref{sec:mcmc_depth}). The per-bin DESI breakdown in \S \ref{sec:planck_full} is now evaluated with DESI's released covariance, so its bins add up to the Cobaya value. The baseline neutrino and PPF settings, the effect of the high-$z$ safeguard on $H(z)$, and the size of the depth-vs.-linear gain relative to minimizer scatter are now stated explicitly. The $w(0)$ uncertainty and one reference are corrected.
+
 \subsection*{Summary of Empirical Findings and Geometric Constraints}
 
 All cosmological fits assume standard early-universe recombination physics ($z_*$, the sound horizon $r_d$, and linear perturbation evolution in \texttt{CLASS v3.4.2} \cite{Lesgourgues2011,Blas2011} and \texttt{CAMB} \cite{Lewis2000} using the Parameterized Post-Friedmann [PPF] framework \cite{Fang2008}). Exploratory cross-domain tests on illustrative binned arrays from early prototyping remain documented separately in Appendix~\ref{app:illustrative}.
@@ -94,16 +97,18 @@ All cosmological fits assume standard early-universe recombination physics ($z_*
 \toprule
 Test / Audit Domain & Key Findings in Version 2 \\
 \midrule
-Full Planck 2018 + DESI DR2 + SNe (\texttt{CLASS v3.4.2}, \S \ref{sec:planck_full}) & With one parameter ($a_*$), the depth law improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +12.47$ (MCMC best $+12.84$) with DES-Dovekie, $+10.83$ with Pantheon+, $+11.75$ with Union3, and $+7.18$ ($\approx 2.7\sigma$) with Planck + DESI alone (no SNe), at universal $a_*^2 = 0.114\text{--}0.119$. It beats the v1 linear law by $0.9\text{--}1.5$ in $\chi^2$ across all four combinations (including $+7.18$ vs.\ $+5.81$ without SNe); \texttt{CLASS} reproduces v1 \texttt{CAMB} linear fits to $\pm 0.2$. Freeing $\Omega_k$ gives $\Omega_k = +0.00007$ and shifts $\Delta\chi^2$ by $0.3$. \\
+Full Planck 2018 + DESI DR2 + SNe (\texttt{CLASS v3.4.2}, \S \ref{sec:planck_full}) & With one parameter ($a_*$), the depth law improves over $\Lambda\text{CDM}$ by $\Delta\chi^2 = +12.47$ (MCMC best $+12.84$) with DES-Dovekie, $+10.83$ with Pantheon+, $+11.75$ with Union3, and $+7.18$ ($\approx 2.7\sigma$) with Planck + DESI alone (no SNe), at universal $a_*^2 = 0.114\text{--}0.119$. It beats the v1 linear law by $0.9\text{--}1.5$ in $\chi^2$ (about twice the minimizer scatter) across all four combinations (including $+7.18$ vs.\ $+5.81$ without SNe); \texttt{CLASS} reproduces v1 \texttt{CAMB} linear fits to $\pm 0.2$. Freeing $\Omega_k$ gives $\Omega_k = +0.00007$ and shifts $\Delta\chi^2$ by $0.3$. On the same data, the standard one-parameter models gain far less: constant $w$ $+0.6$ to $+1.5$ and thawing quintessence $+3.2$ to $+4.3$ with SNe, and nothing without them (Table~\ref{tab:oneparam}). \\
 \addlinespace
 Free-Ratio Lock Test $k = 1$ \& Profile (\S \ref{sec:free_ratio}) & Generalizing to $1+w = s[k - \Omega_m(1+z)^3]$ shows $k = 1$ is consistent across all datasets: full-Planck 1D profiles $\chi^2(k)$ place the minimum at $k = 1.30$ ($\Delta\chi^2 = +13.59$, $k = 1$ at $1.1\sigma$) for Dovekie, $k = 1.30$ ($+11.95$, $1.0\sigma$) for Pantheon+, and $k = 1.45$ ($+15.11$, $1.8\sigma$) for Union3, while all three disfavor $k < 0.9$ and the no-SNe minimizer run sits at $0.4\sigma$ (\S \ref{sec:free_ratio}). Thus $k = 1$ is allowed by current data and stands as a prediction for DESI DR3 / Euclid. \\
 \addlinespace
-Bayesian Evidence (\texttt{dynesty}, \S \ref{sec:evidence}) & On compressed Planck priors + DESI + CC + SNe ($a_* \sim U(0, 0.5)$), the depth and linear laws are statistically tied ($|\ln B| < 1$). The depth law is weakly favored over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79 \pm 0.24$; linear law $+0.74$ to $+2.38$) and moderately to strongly favored over $w_0w_a\text{CDM}$ ($\ln B = +3.34$ to $+5.73 \pm 0.26$). The case for adopting the depth law in v2 is therefore theoretical rather than Bayesian evidence alone. \\
+Bayesian Evidence (\texttt{dynesty}, \S \ref{sec:evidence}) & On compressed Planck priors + DESI + CC + SNe ($a_* \sim U(0, 0.5)$), the depth and linear laws are statistically tied ($|\ln B| < 1$). The depth law is weakly favored over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79 \pm 0.24$; linear law $+0.74$ to $+2.38$), moderately to strongly favored over constant $w$ ($+4.71$ to $+7.10$) and thawing quintessence ($+2.87$ to $+3.20$), and weakly to moderately favored over $w_0w_a\text{CDM}$ ($+1.08$ to $+3.66 \pm 0.26$ in a tight prior box; $+3.34$ to $+5.73$ in DESI's wider box). The case for adopting the depth law in v2 is therefore theoretical rather than Bayesian evidence alone. \\
 \addlinespace
 Geometric \& Field-Theoretic Constraints (\S \ref{sec:geometry_constraints}) & Documented no-go constraints rule out: literal $S^3$ radius $= T$ ($\Omega_k \approx -6$), conformal rescaling ($\Omega_k \approx -0.27$), metric frame-dragging anisotropy ($\mathcal{O}(a_*^2) \gg 10^{-5}$), comoving infalling exterior light as the CMB ($z_{\max} = 1/\sqrt{2a_*} \approx 1.22$), the v1 infall clock ($R_H$ inconsistency), bounded $\Omega_m(z)$ variants, pure/NEC-obeying $SU(2)$ condensates, Amendola coupled quintessence, and Planck-lensing-excluded matter-to-DE conversion. The empirical law is therefore adopted under the cosmic-time reading, with a dynamical 3-brane + ghost-free braided $SU(2)$ sector as the leading open theoretical pathway. \\
 \bottomrule
 \end{tabularx}
+\caption{Summary of the main tests in Version 2.}
 \end{table}
+\FloatBarrier
 
 % ==============================================================================
 \section{The Six Foundational Axioms}
@@ -237,7 +242,7 @@ Integrating the exact relativistic continuity equation $d\ln\rho_{\text{DE}}/d\l
 \paragraph{Physical and Asymptotic Properties of the Depth Law:}
 \begin{itemize}
     \item \textbf{Phantom crossing and density peak:} $w_{\text{depth}}(z) = -1$ occurs identically where $\Omega_m(1+z)^3 = 1$, i.e., at $z_{\text{cross}} = \Omega_m^{-1/3} - 1 \approx 0.477\text{--}0.480$ (Fig.~\ref{fig:wz}). At this exact redshift, $\rho_{\text{DE}}(z)$ attains its global maximum ($1.056 \times \rho_{\text{DE},0}$ for $a_*^2 = 0.114$, $\Omega_m = 0.31$).
-    \item \textbf{High-redshift super-exponential cutoff:} For $z > z_{\text{cross}}$, the negative cubic exponential suppresses dark energy rapidly: the dark-energy fraction drops to $\Omega_{\text{DE}} = 0.216$ at $z = 1$, $0.046$ at $z = 2$, $0.006$ at $z = 3$, and $\sim 10^{-5}$ at $z = 5$. Consequently, although the uncapped depth law becomes strongly phantom at high redshift ($w(2.5) = -2.40$ at the best-fit $a_*^2 = 0.114$, $\Omega_m = 0.31$, or $-2.56$ at the MCMC mean $a_*^2 = 0.127$), it carries negligible energy density and does not disturb recombination ($z_* \approx 1090$). In \texttt{CLASS}, a smooth numerical safeguard $w = -1 + 3\tanh(x/3)$ (with $x = a_*^2[1 - \Omega_m(1+z)^3]$) caps $1 + w$ at $-3$ (giving $w \approx -2.31$ at $z = 2.5$); this regulator only alters $w$ above $z \approx 2$ (where $\Omega_{\text{DE}} < 5\%$) and does not affect cosmological observables. A fundamental field theory would need to supply a physical high-$z$ regulator.
+    \item \textbf{High-redshift super-exponential cutoff:} For $z > z_{\text{cross}}$, the negative cubic exponential suppresses dark energy rapidly: the dark-energy fraction drops to $\Omega_{\text{DE}} = 0.216$ at $z = 1$, $0.046$ at $z = 2$, $0.006$ at $z = 3$, and $\sim 10^{-5}$ at $z = 5$. Consequently, although the uncapped depth law becomes strongly phantom at high redshift ($w(2.5) = -2.40$ at the best-fit $a_*^2 = 0.114$, $\Omega_m = 0.31$, or $-2.56$ at the MCMC mean $a_*^2 = 0.127$), it carries negligible energy density and does not disturb recombination ($z_* \approx 1090$). In \texttt{CLASS}, a smooth numerical safeguard $w = -1 + 3\tanh(x/3)$ (with $x = a_*^2[1 - \Omega_m(1+z)^3]$) caps $1 + w$ at $-3$ (giving $w \approx -2.31$ at $z = 2.5$); this regulator only alters $w$ above $z \approx 2$ (where $\Omega_{\text{DE}} < 5\%$), and its largest effect on the expansion rate is $|\Delta H/H| = 3.6\times 10^{-4}$ at $z \approx 2.9$ ($2.8\times 10^{-4}$ at the DESI Ly$\alpha$ redshift $z = 2.33$), well below current BAO precision. A fundamental field theory would need to supply a physical high-$z$ regulator.
     \item \textbf{Future evolution ($a > 1$):} As $a \to \infty$, $\Omega_m a^{-3} \to 0$, so (at the best fit $a_*^2 = 0.114$) $w_{\text{depth}} \to -1 + a_*^2 \approx -0.886$, $\rho_{\text{DE}} \propto a^{-3a_*^2} \approx a^{-0.34}$, and the deceleration parameter approaches $q \to -0.83$. The depth law therefore predicts \textbf{permanent, weakening acceleration}---neither a Big Rip nor a future contraction turnaround. In the quadratic coordinate reading, $T$ reaches $R_-$ in the future at $a \approx 1.33$, but Eq.~\eqref{eq:w_depth} passes through $a = 1.33$ without changing; any inner-horizon turnaround would require an additional braking term switching on near $R_-$.
 \end{itemize}
 
@@ -314,12 +319,12 @@ Promoting $T$ to a quantum clock Hilbert space $\mathcal{H}_T$ with $\hat{P}_T =
 All quantitative fits assume standard early-universe recombination physics and use verified public datasets (evaluated one supernova compilation at a time):
 \begin{enumerate}
     \item \textbf{Type Ia Supernovae:} \textbf{Pantheon+SH0ES} (1,580 Hubble-flow SNe, $z_{\text{HD}} > 0.01$, non-calibrators, full stat+sys covariance with exact analytical marginalization over $M$) \cite{Scolnic2022,Brout2022}; \textbf{DES-Dovekie} (1,820 SNe, 2025 recalibration of DES-SN5YR with updated inverse stat+sys covariance) \cite{DESDovekie2025}; \textbf{Original DES-SN5YR} (1,829 SNe, used only for v1 comparison) \cite{DES2024}; and \textbf{Union3} (22 binned distance moduli with full covariance) \cite{Rubin2023}.
-    \item \textbf{DESI DR2 BAO (13 observables):} Official Table IV measurements \cite{DESI2025} across 7 redshift bins ($z = 0.295$ to $2.330$), including isotropic $D_V/r_d$ and 6 anisotropic $(D_M/r_d, D_H/r_d)$ pairs with cross-correlations $r_{\text{MH}}$.
+    \item \textbf{DESI DR2 BAO (13 observables):} Official Table IV measurements \cite{DESI2025} across 7 redshift bins ($z = 0.295$ to $2.330$), including isotropic $D_V/r_d$ and 6 anisotropic $(D_M/r_d, D_H/r_d)$ pairs with cross-correlations $r_{\text{MH}}$. The compressed analyses (Stages 1--2) use the Table IV errors and correlations; the full-Planck runs (Stage 3) use DESI's released likelihood covariance, as packaged for Cobaya, whose errors are up to $6\%$ larger (most at $z = 0.934$). Refitting the compressed depth, linear and $\Lambda\text{CDM}$ models with the released covariance shifts their $\Delta\chi^2$ by $\approx 0.1$ and leaves the depth-vs.-linear difference unchanged.
     \item \textbf{Cosmic Microwave Background (three stages):}
     \begin{itemize}
         \item \emph{Stage 1 (\S \ref{sec:rad_test}):} Radiation-corrected Planck 2018 shift parameter $R_{\text{CMB}} = 1.7502 \pm 0.0046$ at $z_* = 1089.80$ \cite{Chen2019}.
         \item \emph{Stage 2 (\S \ref{sec:evidence}):} Planck 2018 $3\times 3$ compressed distance priors $(R, \ell_A, \Omega_b h^2)$ \cite{Chen2019} plus 15 cosmic chronometers with full systematic covariance \cite{Moresco2012,Moresco2015,Moresco2016,Moresco2020}.
-        \item \emph{Stage 3 (\S\S \ref{sec:planck_full}--\ref{sec:free_ratio}):} Full Planck 2018 likelihood \cite{Planck2020Likelihood,Planck2020,Planck2020Lensing} (low-$\ell$ TT/EE, high-$\ell$ \texttt{plik-lite} TTTEEE, and lensing; without chronometers) evaluated inside Cobaya \cite{Torrado2021} using a modified \texttt{CLASS v3.4.2} \cite{Lesgourgues2011,Blas2011} (implementing the \texttt{VTX} PPF fluid with parameters \texttt{vtx\_s} $= a_*^2$ and \texttt{vtx\_k} $= k$) and cross-checked against \texttt{CAMB} \cite{Lewis2000,Fang2008}.
+        \item \emph{Stage 3 (\S\S \ref{sec:planck_full}--\ref{sec:free_ratio}):} Full Planck 2018 likelihood \cite{Planck2020Likelihood,Planck2020,Planck2020Lensing} (low-$\ell$ TT/EE, high-$\ell$ \texttt{plik-lite} TTTEEE, and lensing; without chronometers) evaluated inside Cobaya \cite{Torrado2021} using a modified \texttt{CLASS v3.4.2} \cite{Lesgourgues2011,Blas2011} (implementing the \texttt{VTX} PPF fluid with parameters \texttt{vtx\_s} $= a_*^2$ and \texttt{vtx\_k} $= k$) and cross-checked against \texttt{CAMB} \cite{Lewis2000,Fang2008}. Both codes use the same baseline: one massive neutrino eigenstate with fixed $\sum m_\nu = 0.06$~eV ($N_{\text{eff}} = 3.044$; in \texttt{CLASS}, \texttt{N\_ur} $= 2.0328$), and dark-energy perturbations in the PPF framework with $c_s^2 = 1$ and the codes' default PPF transition settings.
     \end{itemize}
 \end{enumerate}
 
@@ -352,6 +357,7 @@ Variant 2, $\Omega_{\text{crit}} = 0.60$ & $1$ & $+5.20$ & $-3.20$ & $0.516$ & $
 Variant 2, free $\Omega_{\text{crit}} = 0.54$ & $2$ & $+6.15$ & $-2.15$ & $0.391$ & $-0.879$ & $-1.25$ \\
 \bottomrule
 \end{tabularx}
+\caption{Stage-1 compressed fits (Pantheon+ + DESI DR2 + $R_{\text{CMB}}$): depth law, linear law, $w_0w_a\text{CDM}$ and the bounded Variant 2.}
 \end{table}
 
 \textbf{Findings:} The 1-parameter depth law achieves the best $\Delta\chi^2$ ($+6.33$) and $\Delta\text{AIC}$ ($-4.33$) of every model tested, outperforming both 2-parameter $w_0w_a\text{CDM}$ ($+5.80$) and 2-parameter bounded Variant 2 ($+6.15$). Profiling $\chi^2$ over $\Omega_{\text{crit}}$ in Variant 2 peaks near $\Omega_{\text{crit}} \approx 0.55$ ($\Delta\chi^2 = +6.1$) and degrades steeply on both sides ($+1.8$ at $0.40$; $+1.6$ at $0.90$), while a natural geometric anchor at the narrowest light-cone point ($\Omega_{\text{crit}} \approx 0.41$) fits poorly ($\Delta\chi^2 \approx +2$). Unlike the cubic depth law, $\Omega_m(z)$ saturates toward $1$ above $z \sim 1$; empirically, Variant 2 fails to match the plain depth law even with $\Omega_{\text{crit}}$ free, introduces an unmotivated constant, and addresses a high-$z$ divergence that carries negligible energy density in the depth law. We therefore adopt the plain depth law for all full-Planck tests below.
@@ -377,17 +383,43 @@ Replacing compressed priors with the full Planck 2018 likelihood (low-$\ell$ TT/
 \end{tabularx}
 \\[0.3em]
 \raggedright\scriptsize $^\dagger$The DES-Dovekie MCMC chain reaches a best point of $\Delta\chi^2 = +12.84$. $^\star$From full 1D \texttt{CLASS} profiles $\chi^2(k)$ (\S \ref{sec:free_ratio}); unconstrained BOBYQA \cite{Powell2009} runs stopped early along the flat likelihood valley (at $+12.78$ for Dovekie, $+11.38$ for Pantheon+, and $+13.04$ for Union3). $^\mathsection$Single unconstrained BOBYQA run (no SNe).
+\caption{Full Planck 2018 + DESI DR2 fits in modified \texttt{CLASS v3.4.2}: $\Delta\chi^2$ relative to $\Lambda\text{CDM}$ on the same data.}
 \end{table}
 
 \textbf{Key Full-Planck Findings:}
 \begin{itemize}
-    \item \textbf{Universal improvement over v1:} The depth law beats the v1 linear law in every dataset by $+0.85$ to $+1.45$ in $\chi^2$ (including $+1.37$ without supernovae) with the same single extra parameter, and converges to a consistent vortex amplitude $a_*^2 = 0.114\text{--}0.119$ ($a_* = 0.338\text{--}0.345$) across all four combinations.
+    \item \textbf{Universal improvement over v1:} The depth law beats the v1 linear law in every dataset by $+0.85$ to $+1.45$ in $\chi^2$ (including $+1.37$ without supernovae) with the same single extra parameter, and converges to a consistent vortex amplitude $a_*^2 = 0.114\text{--}0.119$ ($a_* = 0.338\text{--}0.345$) across all four combinations. Each of these margins is only about twice the scatter of BOBYQA minima between restarts ($\approx 0.3\text{--}0.7$ in $\chi^2$), so no single one is significant on its own. What makes the gain meaningful is that it has the same sign in all four combinations and traces to two specific DESI bins (below); the Bayesian evidence (\S \ref{sec:evidence}) treats the two laws as tied.
     \item \textbf{Preference without supernovae:} Planck 2018 + DESI DR2 alone favor the depth law by $\Delta\chi^2 = +7.18$ ($\approx 2.7\sigma$ for 1 dof), with supernovae adding roughly $+3.7$ to $+5.3$.
     \item \textbf{Free spatial curvature does not absorb the signal:} Allowing $\Omega_k$ to float alongside the depth law on DES-Dovekie yields $\Omega_k = +0.00007$ and shifts $\Delta\chi^2$ by only $0.3$ (consistent with v1 linear-law free-curvature checks where $\Omega_k = +0.0007$ to $+0.0018$ and the vortex model still beat $\Lambda\text{CDM}+\Omega_k$ by $\Delta\chi^2 = 3.7\text{--}7.8$).
 \end{itemize}
 
+\paragraph{Comparison with Standard One-Parameter Models (\texttt{vortex\_one\_param.py}, \texttt{run\_class\_oneparam.sh}):}
+A one-parameter gain over $\Lambda\text{CDM}$ could come from any small departure from $w = -1$ rather than from the depth-law shape. To test this, the same data were fitted with two standard one-parameter models: constant $w$ ($w\text{CDM}$) and calibrated thawing quintessence, $w_a = -1.58\,(1+w_0)$ with $w_0 \ge -1$ \cite{dePutter2008}. In full Planck they gain far less than the depth law (Table~\ref{tab:oneparam}): $+0.6$ to $+1.5$ for constant $w$ and $+3.2$ to $+4.3$ for thawing with supernovae, and nothing without them, against $+7.2$ to $+12.5$ for the depth law. Neither model lets $1+w$ change sign: constant $w$ stays on one side of $-1$ and thawing stays above it. Their gains in DESI and the supernovae therefore come with a worse Planck fit ($+1.2$ to $+2.1$ for constant $w$, $+2.4$ to $+4.2$ for thawing), whereas the depth law, which is phantom above $z_{\text{cross}}$, improves DESI, the supernovae and Planck together in all three supernova combinations. The compressed fits also put the depth law first in every combination. This agrees with the free CPL-slope test of \S \ref{sec:free_ratio}, which disfavors constant $w$ and simple thawing ($|r| \lesssim 2$) at $\sim 3\sigma$.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{X c c c c c c}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Full Planck 2018 + DESI DR2}} & \multicolumn{3}{c}{\textbf{Compressed}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Dataset ($\Delta\chi^2$ vs.\ $\Lambda\text{CDM}$)} & \textbf{Depth law} & \textbf{Constant $w$} & \textbf{Thawing} & \textbf{Depth law} & \textbf{Constant $w$} & \textbf{Thawing} \\
+\midrule
++ DES-Dovekie & $\mathbf{+12.47}$ & $+1.46$ & $+4.35$ & $\mathbf{+6.82}$ & $+0.58$ & $+2.24$ \\
++ Pantheon+ & $\mathbf{+10.83}$ & $+1.19$ & $+3.20$ & $\mathbf{+5.95}$ & $+0.31$ & $+1.53$ \\
++ Union3 & $\mathbf{+11.75}$ & $+0.63$ & $+4.01$ & $\mathbf{+7.19}$ & $+0.39$ & $+2.72$ \\
+No SNe & $\mathbf{+7.18}$ & $0.00^\ddagger$ & $0.00^\ddagger$ & $\mathbf{+3.83}$ & $+0.64$ & $0.00$ \\
+\bottomrule
+\end{tabularx}
+\\[0.3em]
+\raggedright\scriptsize Each model has one parameter beyond $\Lambda\text{CDM}$. Compressed: SNe + DESI DR2 BAO + Planck 2018 distance priors + 15 chronometers, the likelihood of the evidence runs (\S \ref{sec:evidence}). The full-Planck fits of the two standard models start from the $\Lambda\text{CDM}$ best fit and keep the best of four BOBYQA restarts. $^\ddagger$Both fits returned close to $\Lambda\text{CDM}$ ($w = -0.996$; $w_0 = -0.976$) and stopped $0.67$ and $0.34$ above the $\Lambda\text{CDM}$ minimum, within the minimizer scatter. Evaluated at the $\Lambda\text{CDM}$ best fit with $w = -1$, both models reproduce the $\Lambda\text{CDM}$ $\chi^2$ exactly (\texttt{vortex\_nested\_check.py}), so their minimum is no higher; the entries are set to $0.00$, and the fits found no gain beyond the minimizer scatter.
+\caption{The depth law against the two standard one-parameter dark-energy models on the same data.}
+\label{tab:oneparam}
+\end{table}
+
 \paragraph{Where the Preference and Depth-vs.-Linear Gain Come From (\texttt{vortex\_bao\_bins.py}):}
-Breaking down the DES-Dovekie full-Planck $\Delta\chi^2$ by likelihood component shows that the preference over $\Lambda\text{CDM}$ follows the same physical mechanism as DESI's $w_0w_a\text{CDM}$ signal: dynamical dark energy allows $\Omega_m$ to relax from $\sim 0.302$ to $0.307\text{--}0.309$, simultaneously relieving the Planck high-$\ell$--DESI $\Omega_m$ tension while improving BAO and supernova distances. The merit of the depth law over $w_0w_a\text{CDM}$ is therefore its parameter-free shape lock and Bayesian evidence (\S \ref{sec:evidence}), not a larger raw $\Delta\chi^2$.
+Breaking down the DES-Dovekie full-Planck $\Delta\chi^2$ by likelihood component shows that the preference over $\Lambda\text{CDM}$ is spread over DESI BAO ($-6.32$), the supernovae ($-3.41$) and Planck high-$\ell$ ($-2.75$). It comes from the shape of $H(z)$ rather than from a large shift in $\Omega_m$: the same-data best fits move only from $\Omega_m = 0.305\text{--}0.307$ ($\Lambda\text{CDM}$) to $0.307\text{--}0.310$ (depth law) across the three supernova samples ($0.3066 \to 0.3070$ with DES-Dovekie), and from $0.303$ to $0.307$ without supernovae. The merit of the depth law over $w_0w_a\text{CDM}$ is therefore that it reaches a similar fit with one parameter and a fixed shape, not a larger raw $\Delta\chi^2$; the Bayesian evidence (\S \ref{sec:evidence}) favors it only weakly to moderately once the $w_0w_a$ prior box is not unduly wide.
 
 \begin{center}
 \footnotesize
@@ -415,11 +447,12 @@ Nearly the entire advantage of the depth law over the linear law comes from DESI
 \toprule
 \textbf{DESI DR2 Bin $z_{\text{eff}}$} & $0.295$ & $0.510$ & $\mathbf{0.706}$ & $0.934$ & $1.321$ & $1.484$ & $\mathbf{2.330}$ (Ly$\alpha$) \\
 \midrule
-$\Delta\chi^2$ (Depth $-$ Linear) & $-0.08$ & $-0.10$ & $\mathbf{-2.04}$ & $+0.07$ & $-0.36$ & $+0.16$ & $\mathbf{+1.19}$ \\
+$\Delta\chi^2$ (Depth $-$ Linear) & $-0.08$ & $-0.11$ & $\mathbf{-1.96}$ & $+0.10$ & $-0.33$ & $+0.16$ & $\mathbf{+1.20}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}\\[0.3em]
+\scriptsize Each bin is evaluated with its block of DESI's released covariance (the bins are mutually uncorrelated), so the bins add up to the Cobaya DESI value of $-1.03$ up to rounding.
 \end{center}
-At $z = 0.706$, the depth law reduces the $D_H/r_d$ residual from $-1.8\sigma$ to $-1.4\sigma$ ($\Delta\chi^2 = -2.04$). At the Lyman-$\alpha$ bin ($z = 2.330$), the strongly phantom depth law predicts $D_H/r_d$ about $1\%$ higher than the linear law ($\Delta\chi^2 = +1.19$). Cosmic chronometers cannot separate the models ($\chi^2 = 6.2, 6.5, 6.5$). Precision $D_H/r_d$ measurements at $z \approx 0.7$ and $z = 2.33$ in DESI DR3 are therefore the sharpest empirical discriminators between the two laws.
+At $z = 0.706$, the depth law reduces the $D_H/r_d$ residual from $-1.8\sigma$ to $-1.4\sigma$ ($\Delta\chi^2 = -1.96$). At the Lyman-$\alpha$ bin ($z = 2.330$), the strongly phantom depth law predicts $D_H/r_d$ about $1\%$ higher than the linear law ($\Delta\chi^2 = +1.20$). Cosmic chronometers cannot separate the models ($\chi^2 = 6.2, 6.5, 6.5$). Precision $D_H/r_d$ measurements at $z \approx 0.7$ and $z = 2.33$ in DESI DR3 are therefore the sharpest empirical discriminators between the two laws.
 
 \subsection{Full-Planck MCMC Posterior and Weak-Lensing $S_8$ Comparison}
 \label{sec:mcmc_depth}
@@ -441,16 +474,43 @@ $\sigma_8$ & $0.820 \pm 0.006$ & $0.816 \pm 0.006$ \\
 $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ & $0.832 \pm 0.009$ & $0.825 \pm 0.009$ \\
 $P(\Lambda\text{CDM-like})^\dagger$ & $0.0004$ ($a_*^2 < 0.01$, flat $a_*^2$ prior) & $0.001$ ($a_* < 0.05$, flat $a_*$ prior) \\
 Crossing redshift $z_{\text{cross}}$ & $\mathbf{0.480\,[0.473, 0.486]}$ & $0.300 \pm 0.0034$ \\
-$w(0)$ / $w(z = 1.5)$ & $-0.912 \pm 0.03$ / $-1.49\,[-1.68, -1.30]$ & --- \\
+$w(0)$ / $w(z = 1.5)$ & $-0.912 \pm 0.033$ / $-1.49\,[-1.68, -1.30]$ & --- \\
 Projected CPL $(w_0, w_a)$ & $(-0.83 \pm 0.06,\; -0.71 \pm 0.23)$ & --- \\
 Projected CPL ratio $r = w_a/(1+w_0)$ & $\mathbf{-4.19 \pm 0.04}$ & $-4.34$ (locked at $\Omega_m = 0.3088$) \\
 \bottomrule
 \end{tabularx}
 \\[0.3em]
 \raggedright\scriptsize $^\dagger$Not directly comparable across columns: the v2 chain evaluates $a_*^2 < 0.01$ ($a_* < 0.10$) under a flat prior on $a_*^2 \in [0, 0.5]$, whereas the v1 chain evaluated $a_* < 0.05$ under a flat prior on $a_* \in [0, 0.5]$.
+\caption{Full-Planck MCMC posterior of the depth law (Planck 2018 + DESI DR2 + DES-Dovekie) compared with the v1 linear-law \texttt{CAMB} MCMC.}
 \end{table}
 
-The chains sample $s \equiv a_*^2$ uniformly on $[0, 0.5]$ (allowing $a_*$ up to $\sqrt{0.5} \approx 0.71$ rather than imposing a hard cutoff at the horizon-existence limit $a_* = 0.50$). Under this un-truncated prior, the $95\%$ interval on $a_*$ ($[0.21, 0.48]$, upper edge $0.483$; Fig.~\ref{fig:astar}) falls below $0.50$, with $1.2\%$ of the posterior tail extending above $a_* = 0.50$ (where $\Delta(R)$ has no real horizon roots), $95\%$ satisfying the quadratic horizon trapping bound ($a_* \le 0.462$, \S \ref{sec:trapping_readings}), and only $0.04\%$ lying near the $\Lambda\text{CDM}$ limit ($a_*^2 < 0.01$).
+The chains sample $s \equiv a_*^2$ uniformly on $[0, 0.5]$ (allowing $a_*$ up to $\sqrt{0.5} \approx 0.71$ rather than imposing a hard cutoff at the horizon-existence limit $a_* = 0.50$). Under this un-truncated prior, the $95\%$ interval on $a_*$ ($[0.21, 0.48]$, upper edge $0.483$; Fig.~\ref{fig:astar}) falls below $0.50$, with $1.2\%$ of the posterior tail extending above $a_* = 0.50$ (where $\Delta(R)$ has no real horizon roots), $95\%$ satisfying the quadratic horizon trapping bound ($a_* \le 0.462$, \S \ref{sec:trapping_readings}), and only $0.04\%$ lying near the $\Lambda\text{CDM}$ limit ($a_*^2 < 0.01$). The evidence runs (\S \ref{sec:evidence}) instead use a prior flat in $a_*$ on $[0, 0.5]$. Reweighting the chains to that prior (\texttt{vortex\_mcmc\_vtx\_params.py}) gives $a_* = 0.332\,[0.262, 0.404]$ ($95\%$: $[0.18, 0.46]$), $0.18\%$ near the $\Lambda\text{CDM}$ limit and $97\%$ inside the trapping bound, while $\Omega_m$, $H_0$ and $S_8$ move by less than $0.2\sigma$. The $a_*$ results therefore do not hinge on the choice between the two priors.
+
+Table~\ref{tab:mcmc_full} lists the remaining parameters. Relative to the $\Lambda\text{CDM}$ best fit on the same data, the depth-law posterior shifts $\omega_c$ up by $1.8\sigma$, $\sigma_8$ up by $2.2\sigma$ and $r_d$ down by $1.3\sigma$; $\tau_{\text{reio}}$, $\ln(10^{10}A_s)$, $n_s$, $\omega_b$ and $H_0$ stay within $1\sigma$, so the fit is not bought by moving the optical depth or the primordial amplitude. The strongest degeneracies of $a_*$ are with $\omega_c$ ($+0.58$), $\Omega_m$ ($+0.57$), $H_0$ ($-0.53$) and $S_8$ ($+0.50$).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Parameter} & \textbf{Depth law: mean $\pm$ 68\% half-width} & \textbf{$\Lambda\text{CDM}$ best fit} & \textbf{Shift} \\
+\midrule
+$\omega_b$ & $0.02235 \pm 0.00013$ & $0.02244$ & $-0.7\sigma$ \\
+$\omega_c$ & $0.1200 \pm 0.0008$ & $0.1186$ & $+1.8\sigma$ \\
+$n_s$ & $0.9647 \pm 0.0034$ & $0.9679$ & $-0.9\sigma$ \\
+$\ln(10^{10}A_s)$ & $3.038 \pm 0.014$ & $3.044$ & $-0.4\sigma$ \\
+$\tau_{\text{reio}}$ & $0.0515 \pm 0.0069$ & $0.0553$ & $-0.5\sigma$ \\
+$H_0$ [km s$^{-1}$Mpc$^{-1}$] & $68.05 \pm 0.31$ & $67.98$ & $+0.2\sigma$ \\
+$\Omega_m$ & $0.3088 \pm 0.0042$ & $0.3066$ & $+0.5\sigma$ \\
+$\sigma_8$ & $0.820 \pm 0.006$ & $0.807$ & $+2.2\sigma$ \\
+$S_8$ & $0.832 \pm 0.009$ & $0.816$ & $+1.7\sigma$ \\
+$r_d$ [Mpc] & $147.11 \pm 0.20$ & $147.39$ & $-1.3\sigma$ \\
+\bottomrule
+\end{tabular}\\[0.3em]
+\scriptsize Planck 2018 + DESI DR2 + DES-Dovekie. Shift: (posterior mean $-$ $\Lambda\text{CDM}$ best fit) / 68\% half-width. Fixed: $\sum m_\nu = 0.06$~eV.
+\caption{Full parameter set of the depth-law MCMC (\texttt{vortex\_mcmc\_vtx\_params.py}).}
+\label{tab:mcmc_full}
+\end{table}
 
 \begin{figure}[t]
 \centering
@@ -463,7 +523,7 @@ The chains sample $s \equiv a_*^2$ uniformly on $[0, 0.5]$ (allowing $a_*$ up to
 The depth law's projected CPL parameters ($w_0 = -0.83 \pm 0.06$, $w_a = -0.71 \pm 0.23$) lie within $0.3\sigma$ of each value reported by DESI DR2 Results IV \cite{DESI2026} for two-parameter $w_0w_a\text{CDM}$ with DES-Dovekie ($w_0 = -0.821 \pm 0.054$, $w_a = -0.65 \pm 0.20$, measured against DESI's published uncertainties, with the $w_a$ offset at $0.28\sigma$). Fitting $w_0w_a\text{CDM}$ to DESI DR2 BAO + DES-Dovekie + Planck distance priors yields a correlation $\rho(w_0, w_a) \approx -0.90$, placing the depth-law projection at $\Delta\chi^2 \approx 1.1$ relative to DESI's best fit---well inside DESI's $68\%$ contour ($\Delta\chi^2 = 2.30$), a conclusion that holds unless the true correlation is stronger than $-0.95$. Because both analyses share the DESI BAO and DES-Dovekie supernova datasets, this agreement reflects consistency rather than independent confirmation, though it shows that the one-parameter depth law lands directly where DESI's free two-parameter fit does. Since DESI DR2 Results IV uses an updated CMB combination (Planck PR4 + ACT DR6 + SPT-3G) together with DESI Ly$\alpha$ full-shape data rather than the Planck 2018 likelihood used here, refitting the depth law directly on that exact data combination is a priority next step (\S \ref{sec:next_steps}).
 
 \paragraph{Structure Growth ($S_8$) Audit Against Weak-Lensing Surveys:}
-Relative to $\Lambda\text{CDM}$, the depth law has \emph{higher} dark-energy density at every redshift $z < 0.96$ (peaking at $1.056\times\rho_{\text{DE},0}$ at $z = 0.48$), which slows late-time structure growth at fixed background parameters. The slightly elevated posterior $S_8 = 0.832 \pm 0.009$ (matching Planck 2018 $\Lambda\text{CDM}$) therefore arises not from early dark-energy suppression, but from the upward shift in $\Omega_m$ ($0.3088$ vs.\ $\sim 0.302$ in $\Lambda\text{CDM}$) and $\sigma_8$ ($0.820$) driven by the joint Planck + DESI geometric fit. Comparing directly against published cosmic-shear and $3\times 2\text{pt}$ analyses:
+Relative to $\Lambda\text{CDM}$, the depth law has \emph{higher} dark-energy density at every redshift $z < 0.96$ (peaking at $1.056\times\rho_{\text{DE},0}$ at $z = 0.48$), which slows late-time structure growth at fixed background parameters. The slightly elevated posterior $S_8 = 0.832 \pm 0.009$ (matching Planck 2018 $\Lambda\text{CDM}$) therefore does not come from the dark-energy history itself. Relative to the same-data $\Lambda\text{CDM}$ best fit ($S_8 = 0.816$, $\sigma_8 = 0.807$, $\Omega_m = 0.3066$), it comes mainly from a higher $\sigma_8$ ($0.820$), which follows a higher $\omega_c$ ($0.1200$ vs.\ $0.1186$; $\omega_c$ is correlated with $a_*$ at $+0.58$), with a smaller contribution from $\Omega_m$ ($0.3088$). Comparing directly against published cosmic-shear and $3\times 2\text{pt}$ analyses:
 
 \begin{table}[h!]
 \centering
@@ -479,6 +539,7 @@ DES Y3 $3\times 2\text{pt}$ \cite{DESY3_3x2pt} & $0.776 \pm 0.017$ & $+2.9\sigma
 DES Y6 $3\times 2\text{pt}$ \cite{DESY6_3x2pt} & $0.789 \pm 0.012$ & $+2.9\sigma$ & $+2.4\sigma$ \\
 \bottomrule
 \end{tabularx}
+\caption{$S_8$ of the depth-law and linear-law posteriors compared with CMB and weak-lensing measurements.}
 \end{table}
 
 The depth law is fully consistent with KiDS-Legacy ($+0.9\sigma$), moderately higher than HSC Y3 ($+1.7\text{--}2.0\sigma$), and remains in $\sim 2.9\sigma$ tension with DES Y3 and DES Y6 (slightly worse than the linear law's $2.4\text{--}2.5\sigma$).
@@ -508,9 +569,10 @@ No SNe & $1.16^\mathsection$ & $0.4\sigma^\mathsection$ & --- & --- \\
 \end{tabularx}
 \\[0.3em]
 \raggedright\scriptsize $^\star$From full 1D \texttt{CLASS} profiles $\chi^2(k)$; unconstrained BOBYQA \cite{Powell2009} runs stopped short along the flat valley ($k = 1.16$ for Dovekie, $1.17$ for Pantheon+, $1.16$ for Union3). $^\mathsection$From a single unconstrained BOBYQA run.
+\caption{Free crossing threshold $k$: full-Planck profiles and compressed fits.}
 \end{table}
 
-Across the full 1D profiles, freeing $k$ gains $1.1$ (Dovekie), $1.1$ (Pantheon+), and $3.4$ (Union3) in $\chi^2$ (against $\sim 0.3\text{--}0.4$ BOBYQA \cite{Powell2009} minimizer noise), so no sample excludes $k = 1$ at $2\sigma$ and all three disfavor $k < 0.9$. Whereas v1's fixed CPL slope exhibited $2.5\sigma$ tension with Union3 against free $w_0w_a\text{CDM}$, the depth law's separate free-$k$ profile places Union3 at $1.8\sigma$ (consistent with the compressed Union3 interval at $1.4\sigma$). Notably, the free-$k$ improvements over $\Lambda\text{CDM}$ ($+11.95$ Pantheon+, $+13.59$ Dovekie, $+15.11$ Union3) closely track DESI DR2 Results IV's two-parameter $w_0w_a\text{CDM}$ gains and ordering ($+11.5$, $+12.9$, $+15.4$ with Pantheon+, DES-Dovekie, and Union3.1), showing that the generalized depth family captures the same signal as CPL while locking $k = 1$ gives up $1.1\text{--}3.4$ in $\chi^2$. Each profile fixes $k$ at eight values and re-minimizes $s$ and all cosmological and nuisance parameters; for DES-Dovekie:
+Across the full 1D profiles, freeing $k$ gains $1.1$ (Dovekie), $1.1$ (Pantheon+), and $3.4$ (Union3) in $\chi^2$ (against $\approx 0.3\text{--}0.7$ BOBYQA \cite{Powell2009} minimizer scatter), so no sample excludes $k = 1$ at $2\sigma$ and all three disfavor $k < 0.9$. Whereas v1's fixed CPL slope exhibited $2.5\sigma$ tension with Union3 against free $w_0w_a\text{CDM}$, the depth law's separate free-$k$ profile places Union3 at $1.8\sigma$ (consistent with the compressed Union3 interval at $1.4\sigma$). Notably, the free-$k$ improvements over $\Lambda\text{CDM}$ ($+11.95$ Pantheon+, $+13.59$ Dovekie, $+15.11$ Union3) closely track DESI DR2 Results IV's two-parameter $w_0w_a\text{CDM}$ gains and ordering ($+11.5$, $+12.9$, $+15.4$ with Pantheon+, DES-Dovekie, and Union3.1), showing that the generalized depth family captures the same signal as CPL while locking $k = 1$ gives up $1.1\text{--}3.4$ in $\chi^2$. Each profile fixes $k$ at eight values and re-minimizes $s$ and all cosmological and nuisance parameters; for DES-Dovekie:
 \begin{center}
 \footnotesize
 \begin{tabular}{l c c c c c c c c}
@@ -526,7 +588,7 @@ The DES-Dovekie profile (Fig.~\ref{fig:kprofile}) is asymmetric and non-Gaussian
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_kprofile.pdf}
-\caption{Full-Planck profile $\Delta\chi^2(k)$ for the free-threshold family $1 + w = s\,[k - \Omega_m(1+z)^3]$, with $s$ and all cosmological and nuisance parameters re-minimized at each fixed $k$ (Planck 2018 + DESI DR2 + each SN sample). The depth-law lock $k = 1$ lies $\Delta\chi^2 = 1.11$ (DES-Dovekie), $1.07$ (Pantheon+), and $3.36$ (Union3) above the profile minima at $k = 1.30$, $1.30$, and $1.45$. All three samples disfavor $k < 0.9$ and stay flat up to $k = 1.6$, where $s$ decreases to compensate. Open symbols: single unconstrained BOBYQA fits, which stop short of the profile minima along the flat valley; point-to-point scatter (e.g.\ Pantheon+ at $k = 0.95$) reflects minimizer noise of $\approx 0.4\text{--}0.7$ in $\chi^2$.}
+\caption{Full-Planck profile $\Delta\chi^2(k)$ for the free-threshold family $1 + w = s\,[k - \Omega_m(1+z)^3]$, with $s$ and all cosmological and nuisance parameters re-minimized at each fixed $k$ (Planck 2018 + DESI DR2 + each SN sample). The depth-law lock $k = 1$ lies $\Delta\chi^2 = 1.11$ (DES-Dovekie), $1.07$ (Pantheon+), and $3.36$ (Union3) above the profile minima at $k = 1.30$, $1.30$, and $1.45$. All three samples disfavor $k < 0.9$ and stay flat up to $k = 1.6$, where $s$ decreases to compensate. Open symbols: single unconstrained BOBYQA fits, which stop short of the profile minima along the flat valley; point-to-point scatter (e.g.\ Pantheon+ at $k = 0.95$) reflects minimizer scatter of $\approx 0.3\text{--}0.7$ in $\chi^2$.}
 \label{fig:kprofile}
 \end{figure}
 
@@ -539,7 +601,24 @@ The DES-Dovekie profile (Fig.~\ref{fig:kprofile}) is asymmetric and non-Gaussian
 \subsection{Bayesian Evidence (Nested Sampling via \texttt{dynesty})}
 \label{sec:evidence}
 
-Bayesian marginal likelihoods ($\ln Z$) were computed via nested sampling (\texttt{dynesty} \cite{Speagle2020}, 500 live points; \texttt{vortex\_evidence.py}) on the compressed-CMB likelihood (SNe + DESI DR2 BAO + Planck 2018 $3\times 3$ priors + 15 cosmic chronometers) with identical flat priors $a_* \sim U(0, 0.5)$ for both the linear and depth laws, and DESI priors $w_0 \in (-3, 1)$, $w_a \in (-3, 2)$ for $w_0w_a\text{CDM}$. Uncertainties on $\ln B$ are $\approx \pm 0.24$ ($\pm 0.26$ against $w_0w_a\text{CDM}$).
+Bayesian marginal likelihoods ($\ln Z$) were computed via nested sampling (\texttt{dynesty} \cite{Speagle2020}, 500 live points; \texttt{vortex\_evidence.py}) on the compressed-CMB likelihood (SNe + DESI DR2 BAO + Planck 2018 $3\times 3$ priors + 15 cosmic chronometers) with identical flat priors $a_* \sim U(0, 0.5)$ for both the linear and depth laws. The standard extensions use the DESI priors $w \in (-3, 1)$ for constant $w$ and $w_0 \in (-3, 1)$, $w_a \in (-3, 2)$ (with $w_0 + w_a < 0$) for $w_0w_a\text{CDM}$; thawing uses $w_0 \in (-1, -1/3)$, the accelerating range. Since $\ln B$ against a model with a wide prior box partly measures the size of that box, $w_0w_a\text{CDM}$ was also run in a tighter box, $w_0 \in (-1.5, -0.5)$, $w_a \in (-2, 1)$, which still contains the DESI DR2 posterior but has about one fifth of the area. Uncertainties on $\ln B$ are $\approx \pm 0.24$ ($\pm 0.25$--$0.26$ against the standard extensions).
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{Data (Compressed Planck Priors + DESI + CC)} & \textbf{$\ln B$ Linear vs.\ $\Lambda\text{CDM}$} & \textbf{$\ln B$ Depth vs.\ $\Lambda\text{CDM}$} & \textbf{$\ln B$ Depth vs.\ Linear} \\
+\midrule
++ DES-Dovekie & $+2.38$ & $+2.26$ & $-0.13$ \\
++ Pantheon+ & $+1.84$ & $+2.11$ & $+0.27$ \\
++ Union3 & $+2.13$ & $+2.79$ & $+0.66$ \\
+No SNe & $+0.74$ & $+1.28$ & $+0.54$ \\
+\bottomrule
+\end{tabularx}
+\caption{Compressed Bayesian evidence: depth law, linear law and $\Lambda\text{CDM}$.}
+\end{table}
 
 \begin{table}[h!]
 \centering
@@ -547,17 +626,20 @@ Bayesian marginal likelihoods ($\ln Z$) were computed via nested sampling (\text
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{X c c c c}
 \toprule
-\textbf{Data (Compressed Planck Priors + DESI + CC)} & \textbf{$\ln B$ Linear vs.\ $\Lambda\text{CDM}$} & \textbf{$\ln B$ Depth vs.\ $\Lambda\text{CDM}$} & \textbf{$\ln B$ Depth vs.\ Linear} & \textbf{$\ln B$ Depth vs.\ $w_0w_a$} \\
+\textbf{$\ln B$, depth law vs.\ \dots} & \textbf{Constant $w$} & \textbf{Thawing} & \textbf{$w_0w_a$, tight box} & \textbf{$w_0w_a$, DESI box} \\
 \midrule
-+ DES-Dovekie & $+2.38$ & $+2.26$ & $-0.13$ & $\mathbf{+5.01}$ \\
-+ Pantheon+ & $+1.84$ & $+2.11$ & $+0.27$ & $\mathbf{+5.73}$ \\
-+ Union3 & $+2.13$ & $+2.79$ & $+0.66$ & $\mathbf{+3.41}$ \\
-No SNe & $+0.74$ & $+1.28$ & $+0.54$ & $\mathbf{+3.34}$ \\
++ DES-Dovekie & $+6.47$ & $+3.20$ & $+3.04$ & $+5.01$ \\
++ Pantheon+ & $+6.27$ & $+2.87$ & $+3.66$ & $+5.73$ \\
++ Union3 & $+7.10$ & $+3.06$ & $+1.08$ & $+3.41$ \\
+No SNe & $+4.71$ & $+3.05$ & $+1.89$ & $+3.34$ \\
 \bottomrule
 \end{tabularx}
+\\[0.3em]
+\raggedright\scriptsize Same compressed likelihood as the table above. Priors: constant $w \in (-3, 1)$; thawing $w_0 \in (-1, -1/3)$; tight box $w_0 \in (-1.5, -0.5)$, $w_a \in (-2, 1)$; DESI box $w_0 \in (-3, 1)$, $w_a \in (-3, 2)$.
+\caption{Compressed Bayesian evidence of the depth law against constant $w$, thawing quintessence and $w_0w_a\text{CDM}$ in two prior boxes.}
 \end{table}
 
-\textbf{Interpretation:} The depth law and linear law are \textbf{statistically indistinguishable} in current Bayesian evidence ($|\ln B| < 1$ everywhere, with the depth law slightly ahead in three of four combinations). The depth law shows weak-to-moderate support over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79$; linear law $+0.74$ to $+2.38$) and moderate-to-strong support over 2-parameter $w_0w_a\text{CDM}$ ($\ln B = +3.34$ to $+5.73$; linear law $+2.75$ to $+5.46$, because the wide $(w_0, w_a)$ prior box incurs an Occam penalty). Consequently, the case for promoting the depth law in v2 is \textbf{theoretical rather than statistical}: it removes the ad-hoc factor of $3$, satisfies the quadratic trapping bound comfortably, and aligns with every supernova sample including Union3.
+\textbf{Interpretation:} The depth law and linear law are \textbf{statistically indistinguishable} in current Bayesian evidence ($|\ln B| < 1$ everywhere, with the depth law slightly ahead in three of four combinations). The depth law shows weak-to-moderate support over $\Lambda\text{CDM}$ ($\ln B = +1.28$ to $+2.79$; linear law $+0.74$ to $+2.38$). Against the standard one-parameter extensions it is moderately to strongly favored: $\ln B = +4.71$ to $+7.10$ over constant $w$ and $+2.87$ to $+3.20$ over thawing. Part of the margin over constant $w$ is its wide prior: a box of width 1 instead of 4 would raise its evidence by about $\ln 4 \approx 1.4$, which still leaves the depth law ahead by $\approx 3$--$6$. Against 2-parameter $w_0w_a\text{CDM}$ the support depends on the prior box: $\ln B = +3.34$ to $+5.73$ with the DESI box (linear law $+2.75$ to $+5.46$), but only $+1.08$ to $+3.66$ with the tighter box (linear law $+0.42$ to $+3.40$), which is weak to moderate support. Much of the advantage over $w_0w_a\text{CDM}$ is therefore an Occam penalty on its prior volume rather than a better fit: with its extra parameter, $w_0w_a\text{CDM}$ reaches a lower $\chi^2$ than the depth law in three of the four combinations (compressed $\Delta\chi^2$ vs.\ $\Lambda\text{CDM}$: $+7.82$, $+5.50$, $+10.92$ and $+5.73$ for DES-Dovekie, Pantheon+, Union3 and no SNe, against $+6.82$, $+5.95$, $+7.19$ and $+3.83$ for the depth law; \texttt{vortex\_one\_param.py}). Consequently, the case for promoting the depth law in v2 is \textbf{theoretical rather than statistical}: it removes the ad-hoc factor of $3$, satisfies the quadratic trapping bound comfortably, and aligns with every supernova sample including Union3.
 
 % ==============================================================================
 \section{Geometric Audit and Constraints on the Geometric Interpretation}
@@ -584,6 +666,7 @@ Linear: $T/R_H = \Omega_m(1+z)^3$ & $0.309$ & \textbf{No} (past $R_-$) & $a_* \l
 $R_+$-normalised: $(T/R_+)^2 = \Omega_m(1+z)^3$ & $0.515$ & Yes & $a_* \le 0.425$ & $0.86$ & $0.479$ & $0.557$ \\
 \bottomrule
 \end{tabularx}
+\caption{Trapping bounds on $a_*$ for the three readings of the depth coordinate.}
 \end{table}
 
 We adopt the \textbf{quadratic reading}, where $\Delta(T_0) \le 0$ imposes:
@@ -653,15 +736,16 @@ Analytic checks show that embedding our universe as a dynamical 3-brane inside t
 \toprule
 Component & Status After Version 2 Audit \\
 \midrule
-1-Parameter Depth Law $w(z) = -1 + a_*^2[1 - \Omega_m(1+z)^3]$ & \textbf{Primary empirical result.} Beats $\Lambda\text{CDM}$ by $\Delta\chi^2 = +10.83$ to $+12.84$ with SNe and $+7.18$ without SNe in full Planck (\texttt{CLASS}), beats the v1 linear law across all four dataset combinations (including $+7.18$ vs.\ $+5.81$ without SNe), requires no ad-hoc factor of $3$, satisfies the quadratic trapping bound across $95\%$ of the posterior ($a_* = 0.349 \le 0.462$), and is unaffected by free $\Omega_k$. \\
+1-Parameter Depth Law $w(z) = -1 + a_*^2[1 - \Omega_m(1+z)^3]$ & \textbf{Primary empirical result.} Beats $\Lambda\text{CDM}$ by $\Delta\chi^2 = +10.83$ to $+12.84$ with SNe and $+7.18$ without SNe in full Planck (\texttt{CLASS}), beats the v1 linear law across all four dataset combinations (including $+7.18$ vs.\ $+5.81$ without SNe), requires no ad-hoc factor of $3$, satisfies the quadratic trapping bound across $95\%$ of the posterior ($a_* = 0.349 \le 0.462$), is unaffected by free $\Omega_k$, and gains $7$--$11$ more in $\chi^2$ than constant-$w$ or thawing dark energy. \\
 \addlinespace
-Crossing Lock ($k = 1$) \& Bayesian Evidence & \textbf{Consistent with all samples; prediction for DR3.} Full-Planck 1D profiles place $k = 1$ at $1.1\sigma$ (Dovekie), $1.0\sigma$ (Pantheon+), and $1.8\sigma$ (Union3), with all three disfavoring $k < 0.9$ and the no-SNe minimizer run at $0.4\sigma$ (see \S \ref{sec:free_ratio} for the comparison with v1's separate Union3 CPL-slope test). Statistically tied with the linear law in compressed \texttt{dynesty} evidence ($|\ln B| < 1$), while moderately to strongly favored over $w_0w_a\text{CDM}$ ($\ln B = +3.34$ to $+5.73$). \\
+Crossing Lock ($k = 1$) \& Bayesian Evidence & \textbf{Consistent with all samples; prediction for DR3.} Full-Planck 1D profiles place $k = 1$ at $1.1\sigma$ (Dovekie), $1.0\sigma$ (Pantheon+), and $1.8\sigma$ (Union3), with all three disfavoring $k < 0.9$ and the no-SNe minimizer run at $0.4\sigma$ (see \S \ref{sec:free_ratio} for the comparison with v1's separate Union3 CPL-slope test). Statistically tied with the linear law in compressed \texttt{dynesty} evidence ($|\ln B| < 1$), moderately to strongly favored over constant $w$ and thawing ($\ln B = +2.87$ to $+7.10$), and weakly to moderately over $w_0w_a\text{CDM}$ ($+1.08$ to $+3.66$ in a tight prior box). \\
 \addlinespace
 Geometric \& Field-Theoretic Derivation (\S \ref{sec:geometry_constraints}) & \textbf{Unsolved, not disproved; strongly constrained.} Metric rotation, literal $S^3$ radius $= T$, comoving infall CMB, v1 infall clock, bounded $\Omega_m(z)$, pure/NEC $SU(2)$ actions, Amendola coupling, and matter conversion are ruled out. A dynamical 3-brane carrying a braided $SU(2)$ condensate remains the open theoretical target. \\
 \addlinespace
 Axioms 4--6 \& Secondary Ans\"atze & \textbf{Qualitative / Untested on public catalogs.} Recombination physics is standard in all fits; spin and SMBH formulas (Appendix~\ref{app:illustrative}) remain untested on unbinned catalogs. \\
 \bottomrule
 \end{tabularx}
+\caption{Status of each component of the framework after the Version 2 audit.}
 \end{table}
 
 \subsection{Open Limitations}
@@ -683,7 +767,7 @@ Six explicit limitations remain in Version 2 and must be kept in view:
 Because the depth law has only one free parameter and locks its crossing threshold to $\Omega_m$, it makes sharp, falsifiable predictions for upcoming Stage-IV surveys (DESI DR3, Euclid, Rubin LSST):
 \begin{itemize}
     \item \textbf{True phantom crossing (equivalent to $k = 1$):} $z_{\text{cross}} = \mathbf{0.480\,[0.473, 0.486]}$ (sharply separated from the v1 linear law's $z_{\text{cross}} = 0.300 \pm 0.0034$).
-    \item \textbf{Equation of state values:} $w(0) = -0.912 \pm 0.03$ and $w(z = 1.5) = \mathbf{-1.49\,[-1.68, -1.30]}$.
+    \item \textbf{Equation of state values:} $w(0) = -0.912 \pm 0.033$ and $w(z = 1.5) = \mathbf{-1.49\,[-1.68, -1.30]}$.
     \item \textbf{Projected CPL parameters:} $w_0 = -0.83 \pm 0.06$, $w_a = -0.71 \pm 0.23$, with projected ratio $r = w_a/(1+w_0) = \mathbf{-4.19 \pm 0.04}$ (separable from the linear law's $-4.34$ at $\Omega_m = 0.3088$).
     \item \textbf{BAO $D_H/r_d$ discriminators:} Improved fit at $z \approx 0.706$ paired with a $\sim 1\%$ higher $D_H/r_d$ prediction at $z = 2.330$ relative to the linear law.
     \item \textbf{Crossing threshold lock:} $k = 1$ (versus the current $1.0\sigma\text{--}1.8\sigma$ lean toward $k \approx 1.30\text{--}1.45$, which would correspond to $z_{\text{cross}} \approx 0.61\text{--}0.67$).
@@ -705,7 +789,7 @@ Because the depth law has only one free parameter and locks its crossing thresho
 \subsection{Analysis Script Index and Reproducibility Notes}
 \label{sec:script_index}
 
-All numerical results in this manuscript were generated by the v1 and v2 Python verification scripts and modified \texttt{CLASS v3.4.2} source patches (\texttt{VTX} fluid with \texttt{vtx\_s}, \texttt{vtx\_k}) indexed below. The scripts, shell runners, pinned dependencies (\texttt{requirements.txt}), Cobaya YAML files, data checksums, the \texttt{CLASS} patch, and the logged minimizer outputs, MCMC chains and evidence results are public at \url{https://github.com/svobodapetr007/horizon-vortex-cosmology} (release \texttt{v2.0}, archived on Zenodo). The script \texttt{check\_results.py} recomputes the headline numbers of this paper from those logged outputs in about a minute, without data downloads or a \texttt{CLASS} build.
+All numerical results in this manuscript were generated by the v1 and v2 Python verification scripts and modified \texttt{CLASS v3.4.2} source patches (\texttt{VTX} fluid with \texttt{vtx\_s}, \texttt{vtx\_k}) indexed below. The scripts, shell runners, pinned dependencies (\texttt{requirements.txt}), Cobaya YAML files, data checksums, the \texttt{CLASS} patch, and the logged minimizer outputs, MCMC chains and evidence results are public at \url{https://github.com/svobodapetr007/horizon-vortex-cosmology} (release \texttt{v2.1}, archived on Zenodo). The script \texttt{check\_results.py} recomputes the headline numbers of this paper from those logged outputs in about a minute, without data downloads or a \texttt{CLASS} build.
 
 \begin{table}[H]
 \centering
@@ -720,7 +804,9 @@ All numerical results in this manuscript were generated by the v1 and v2 Python 
 \texttt{vortex\_v2\_final\_tests.py}, \texttt{run\_v2\_final\_tests.sh} & \S\S \ref{sec:planck_full}, \ref{sec:free_ratio}, \ref{sec:trapping_readings} & Full-Planck no-SNe fits, depth law + $\Omega_k$, 1D profiles $\chi^2(k)$ across Dovekie, Pantheon+, and Union3, and infall-clock audit. \\
 \texttt{vortex\_mcmc\_class.py}, \texttt{run\_mcmc\_vtx.sh}, \texttt{vortex\_mcmc\_vtx\_summary.py} & \S \ref{sec:mcmc_depth} & Full-Planck 6-chain MCMC sampling and posterior summary for the depth law (DES-Dovekie). \\
 \texttt{vortex\_bao\_bins.py} & \S\S \ref{sec:expansion_law}, \ref{sec:planck_full} & Per-likelihood and per-DESI-bin $\chi^2$ breakdown and future ($a > 1$) evolution. \\
-\texttt{vortex\_evidence.py <sn> depth} & \S \ref{sec:evidence} & \texttt{dynesty} nested-sampling Bayesian evidence ($\ln B$) comparing depth law, linear law, $\Lambda\text{CDM}$, and $w_0w_a\text{CDM}$. \\
+\texttt{vortex\_evidence.py <sn> depth} & \S \ref{sec:evidence} & \texttt{dynesty} nested-sampling Bayesian evidence ($\ln B$) comparing depth law, linear law, $\Lambda\text{CDM}$, constant $w$, thawing, and $w_0w_a\text{CDM}$ (two prior boxes). \\
+\texttt{vortex\_one\_param.py}, \texttt{run\_class\_oneparam.sh}, \texttt{vortex\_nested\_check.py} & \S \ref{sec:planck_full} & Constant-$w$ and thawing models: compressed fits, full-Planck fits through \texttt{vortex\_planck\_class.py}, and the check that both reproduce $\Lambda\text{CDM}$ at $w = -1$. \\
+\texttt{vortex\_mcmc\_vtx\_params.py} & \S \ref{sec:mcmc_depth} & Full parameter table, $a_*$ correlations and prior reweighting of the depth-law MCMC. \\
 \texttt{vortex\_depth\_geometry.py} & \S\S \ref{sec:trapping_readings}--\ref{sec:nogo_constraints} & Three trapping-bound readings, 5D Myers-Perry \texttt{SymPy} Eddington-Finkelstein check, infall redshift ceiling $z_{\max}$, and compressed free-$k$ test. \\
 \texttt{vortex\_metric\_check.py}, \texttt{vortex\_5d\_myers\_perry.py} & \S \ref{sec:audit_4d_5d} & \texttt{SymPy} Einstein-tensor audits of the 4D Berger-sphere and 5D Myers-Perry interiors. \\
 \texttt{vortex\_rescaled\_torsion\_test.py}, \texttt{vortex\_su2\_audit.py} & \S \ref{sec:nogo_constraints} & Tests of $(T_0/R_H)^2 = \Omega_m$, $a^{-6}$ axial torsion, and isotropic Maurer-Cartan $SU(2)$ condensates. \\
@@ -732,6 +818,7 @@ All numerical results in this manuscript were generated by the v1 and v2 Python 
 \texttt{vortex\_model.py}, \texttt{vortex\_unified.py}, \texttt{vortex\_pantheon.py} & App.~\ref{app:illustrative} & Early prototyping scripts on illustrative binned arrays prior to public-catalog expansion fits. \\
 \bottomrule
 \end{tabularx}
+\caption{Scripts and artifacts behind the results (\texttt{code/} directory of the repository).}
 \end{table}
 
 \FloatBarrier
@@ -1035,7 +1122,7 @@ DES Collaboration (T.~M.~C.~Abbott et al.), ``The Dark Energy Survey: Cosmology 
 B.~Popovic et al.\ (DES Collaboration), ``The Dark Energy Survey Supernova Program: A Reanalysis of Cosmology Results and Evidence for Evolving Dark Energy with an Updated Type Ia Supernova Calibration,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{548} (2026) stag632, \texttt{doi:10.1093/mnras/stag632}, \texttt{arXiv:2511.07517 [astro-ph.CO]}.
 
 \bibitem{Rubin2023}
-D.~Rubin et al., ``Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework,'' \emph{Astrophys.\ J.} (2025), \texttt{doi:10.3847/1538-4357/adc0a5}, \texttt{arXiv:2311.12098 [astro-ph.CO]}.
+D.~Rubin et al., ``Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework,'' \emph{Astrophys.\ J.} \textbf{986} (2025) 231, \texttt{doi:10.3847/1538-4357/adc0a5}, \texttt{arXiv:2311.12098 [astro-ph.CO]}.
 
 \bibitem{Planck2020Likelihood}
 Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A5, \texttt{arXiv:1907.12875 [astro-ph.CO]}.
@@ -1057,6 +1144,9 @@ A.~Gelman and D.~B.~Rubin, ``Inference from Iterative Simulation Using Multiple 
 
 \bibitem{Powell2009}
 M.~J.~D.~Powell, ``The BOBYQA algorithm for bound constrained optimization without derivatives,'' Technical Report DAMTP 2009/NA06, University of Cambridge (2009).
+
+\bibitem{dePutter2008}
+R.~de~Putter and E.~V.~Linder, ``Calibrating Dark Energy,'' \emph{JCAP} \textbf{10} (2008) 042, \texttt{arXiv:0808.0189 [astro-ph]}.
 
 \bibitem{Vikman2005}
 A.~Vikman, ``Can dark energy evolve to the phantom?'' \emph{Phys.\ Rev.\ D} \textbf{71} (2005) 023515, \texttt{arXiv:astro-ph/0407107}.

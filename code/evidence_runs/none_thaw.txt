@@ -1,0 +1,1 @@
+EVIDENCE none thaw lnZ = -27.773 +/- 0.177  max lnL = -9.686  (chi2_min = 19.37)  ncall = 238995

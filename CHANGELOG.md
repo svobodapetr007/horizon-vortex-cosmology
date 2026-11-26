@@ -1,5 +1,29 @@
 # Changelog
 
+## v2.1 (November 2026)
+
+Corrections and additions to v2.0. One headline claim is weakened: the evidence against w₀wₐCDM (see below).
+
+### Paper
+- **DESI per-bin breakdown (§5.3).** The bins are now evaluated with DESI's released covariance, the same files Cobaya's DESI likelihood uses, so they add up to the Cobaya value (−1.03). v2.0 used the published Table IV errors and correlations, which are up to 6% smaller (most at z = 0.934); its bins added up to −1.17. New values: z = 0.706 −1.96 (was −2.04), Lyα +1.20 (was +1.19), small changes elsewhere.
+- **DESI covariance in the compressed fits (§5.1).** The compressed analyses keep the Table IV values. The paper now says so and gives the effect of switching: Δχ² shifts by about 0.1, and the depth-vs-linear difference is unchanged.
+- **Baseline settings stated (§5.1).** Σmν = 0.06 eV in one massive eigenstate, N_eff = 3.044, PPF dark-energy perturbations with c_s² = 1.
+- **High-z safeguard (§4.3).** "Does not affect cosmological observables" is replaced by its measured effect: |ΔH/H| ≤ 3.6×10⁻⁴.
+- **Minimizer scatter (§5.3, §5.5, Fig. 3).** One value throughout (≈ 0.3–0.7 in χ²). §5.3 now says that each depth-vs-linear margin (0.85–1.45) is only about twice that scatter.
+- **w(0)** = −0.912 ± 0.033 (was ± 0.03), §5.4 and §7.3.
+- **Union3 reference:** ApJ 986 (2025) 231.
+- **Layout:** Table 1 no longer splits Axiom 1. Every table now has a caption and a number (v2.0 numbered only some).
+- **Ωm of the same-data ΛCDM fits (§5.3, §5.4).** v2.0 quoted Ωm ≈ 0.302 for ΛCDM, taken from the v1 CAMB minima. The CLASS ΛCDM fits on the same data give 0.305–0.307, so the depth law shifts Ωm only slightly. The S8 paragraph now attributes the S8 difference mainly to σ8 (through ω_c).
+- **New: constant w and thawing quintessence (§5.3, new table).** Both one-parameter models gain far less than the depth law: full Planck Δχ² = +0.6 to +1.5 (constant w) and +3.2 to +4.3 (thawing) with SNe, ≈ 0 without, against +7.2 to +12.5. Without SNe both standard fits stopped slightly above ΛCDM; evaluated at the ΛCDM best fit with w = −1 they reproduce the ΛCDM χ² exactly, so their gain is given as 0.00. §5.6 now prints the compressed w₀wₐCDM Δχ² behind "lower χ² in three of four combinations". Evidence: ln B (depth vs constant w) = +4.71 to +7.10, (depth vs thawing) = +2.87 to +3.20.
+- **New: w₀wₐCDM evidence in a tighter prior box (§5.6).** With w₀ ∈ (−1.5, −0.5), wₐ ∈ (−2, 1), ln B (depth vs w₀wₐ) = +1.08 to +3.66, down from +3.34 to +5.73 in DESI's box. The abstract, the summary tables and §5.6 now say "weakly to moderately" instead of "moderately to strongly".
+- **New: full parameter table of the depth-law MCMC (§5.4)** with shifts from the same-data ΛCDM best fit, and the a\* posterior reweighted to the flat-a\* prior of the evidence runs (a\* = 0.332 instead of 0.349; Ωm, H0, S8 move < 0.2σ).
+
+### Code
+- `vortex_bao_bins.py` reads DESI's released mean vector and covariance; `planck_runs/bao_bins_desdovekie.txt` is regenerated. Only the per-bin table changes.
+- New: `vortex_one_param.py` (constant w and thawing in the compressed likelihood), `run_class_oneparam.sh` (8 full-Planck fits, started from the ΛCDM best fit, best of 4), `run_evidence_v21.sh` (12 evidence runs), `vortex_nested_check.py` (constant w and thawing at w = −1 reproduce ΛCDM), `vortex_mcmc_vtx_params.py` (parameter table and prior check).
+- `vortex_planck_class.py` and `vortex_evidence.py` gain the models `wcdm`, `thaw` and (evidence only) `w0wa_tight`.
+- `check_results.py` now has 286 checks: the w(0) error at the new precision, the DESI per-bin breakdown, the parameter table and prior check, and the one-parameter fits and evidence.
+
 ## v2.0 (November 2026)
 
 ### Paper

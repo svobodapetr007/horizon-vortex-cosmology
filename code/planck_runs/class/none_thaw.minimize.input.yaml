@@ -1,0 +1,94 @@
+theory:
+  classy:
+    extra_args:
+      N_ur: 2.0328
+      N_ncdm: 1
+      m_ncdm: 0.06
+      Omega_Lambda: 0
+      cs2_fld: 1
+      use_ppf: 'yes'
+likelihood:
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE: null
+  planck_2018_highl_plik.TTTEEE_lite_native: null
+  planck_2018_lensing.native: null
+  bao.desi_dr2.desi_bao_all: null
+params:
+  logA:
+    prior:
+      min: 2.5
+      max: 3.5
+    ref:
+      dist: norm
+      loc: 3.0427085
+      scale: 0.001
+    proposal: 0.01
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  n_s:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.9699926
+      scale: 0.0004
+    proposal: 0.004
+  H0:
+    prior:
+      min: 55
+      max: 85
+    ref:
+      dist: norm
+      loc: 68.259844
+      scale: 0.05
+    proposal: 0.5
+  omega_b:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.022465005
+      scale: 1.0e-05
+    proposal: 0.0001
+  omega_cdm:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.11787887
+      scale: 0.0001
+    proposal: 0.001
+  tau_reio:
+    prior:
+      min: 0.01
+      max: 0.12
+    ref:
+      dist: norm
+      loc: 0.054922695
+      scale: 0.0005
+    proposal: 0.005
+  sigma8: null
+  rs_drag: null
+  w0_fld:
+    prior:
+      min: -1.0
+      max: -0.3
+    ref:
+      dist: norm
+      loc: -0.93
+      scale: 0.02
+    proposal: 0.02
+  wa_fld:
+    value: 'lambda w0_fld: -1.58*(1 + w0_fld)'
+    derived: true
+sampler:
+  minimize:
+    method: bobyqa
+    best_of: 4
+    seed: 3
+packages_path: cobaya_packages
+output: none_thaw

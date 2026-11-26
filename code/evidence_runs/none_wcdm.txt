@@ -1,0 +1,1 @@
+EVIDENCE none wcdm lnZ = -29.430 +/- 0.188  max lnL = -9.381  (chi2_min = 18.76)  ncall = 262530

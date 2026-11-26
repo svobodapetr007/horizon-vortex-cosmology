@@ -1,0 +1,39 @@
+Compressed likelihood: SNe + DESI DR2 BAO (Table IV) + Planck 2018 distance priors + 15 chronometers
+Delta chi2 = chi2(LCDM) - chi2(model); positive favours the model.
+
+DES-Dovekie
+                         model |      chi2 |   dchi2 |     Om | extra parameters
+                          LCDM |   1652.72 |   +0.00 | 0.3105 | 
+                 v1 linear law |   1645.73 |   +6.99 | 0.3147 | a* = 0.455
+                  v2 depth law |   1645.90 |   +6.82 | 0.3135 | a* = 0.329, w0(z=0) = -0.926
+             wCDM (constant w) |   1652.14 |   +0.58 | 0.3121 | w = -0.982
+     thawing, wa = -1.58(1+w0) |   1650.48 |   +2.24 | 0.3141 | w0 = -0.944, wa = -0.089
+            w0waCDM (2 params) |   1644.89 |   +7.82 | 0.3166 | w0 = -0.838, wa = -0.606
+
+Pantheon+
+                         model |      chi2 |   dchi2 |     Om | extra parameters
+                          LCDM |   1407.48 |   +0.00 | 0.3099 | 
+                 v1 linear law |   1402.49 |   +4.99 | 0.3132 | a* = 0.406
+                  v2 depth law |   1401.52 |   +5.95 | 0.3129 | a* = 0.313, w0(z=0) = -0.932
+             wCDM (constant w) |   1407.17 |   +0.31 | 0.3113 | w = -0.986
+     thawing, wa = -1.58(1+w0) |   1405.95 |   +1.53 | 0.3135 | w0 = -0.951, wa = -0.078
+            w0waCDM (2 params) |   1401.98 |   +5.50 | 0.3151 | w0 = -0.869, wa = -0.489
+
+Union3
+                         model |      chi2 |   dchi2 |     Om | extra parameters
+                          LCDM |     46.56 |   +0.00 | 0.3099 | 
+                 v1 linear law |     39.94 |   +6.62 | 0.3166 | a* = 0.487
+                  v2 depth law |     39.37 |   +7.19 | 0.3167 | a* = 0.379, w0(z=0) = -0.902
+             wCDM (constant w) |     46.17 |   +0.39 | 0.3124 | w = -0.981
+     thawing, wa = -1.58(1+w0) |     43.84 |   +2.72 | 0.3188 | w0 = -0.909, wa = -0.144
+            w0waCDM (2 params) |     35.63 |  +10.92 | 0.3293 | w0 = -0.707, wa = -0.949
+
+No SNe
+                         model |      chi2 |   dchi2 |     Om | extra parameters
+                          LCDM |     19.31 |   +0.00 | 0.3073 | 
+                 v1 linear law |     16.20 |   +3.10 | 0.3126 | a* = 0.406
+                  v2 depth law |     15.48 |   +3.83 | 0.3117 | a* = 0.294, w0(z=0) = -0.941
+             wCDM (constant w) |     18.67 |   +0.64 | 0.3024 | w = -1.032
+     thawing, wa = -1.58(1+w0) |     19.31 |   -0.00 | 0.3073 | w0 = -1.000, wa = -0.000
+            w0waCDM (2 params) |     13.58 |   +5.73 | 0.3464 | w0 = -0.532, wa = -1.419
+

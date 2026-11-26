@@ -8,7 +8,6 @@ import sys
 import numpy as np
 from cobaya.model import get_model
 import vortex_planck_class as vpc
-import vortex_pantheon as vp
 import vortex_full_tests as ft
 
 C = 299792.458
@@ -20,6 +19,11 @@ def best(model):
     lines = open(f"planck_runs/class/{sn}_{model}.minimum.txt").read().splitlines()
     return dict(zip(lines[0].lstrip("#").split(), map(float, lines[1].split())))
 
+
+DESI_DIR = f"{vpc.PACKAGES}/data/bao_data/desi_bao_dr2"
+DESI_MEAN = [(float(z), float(v), q) for z, v, q in
+             (l.split() for l in open(f"{DESI_DIR}/desi_gaussian_bao_ALL_GCcomb_mean.txt") if not l.startswith("#"))]
+DESI_COV = np.loadtxt(f"{DESI_DIR}/desi_gaussian_bao_ALL_GCcomb_cov.txt")
 
 zc, Hc, Pc = ft.load_cc()
 rows, cc_rows, like_rows = {}, {}, {}
@@ -33,14 +37,20 @@ for key, label in MODELS.items():
     rd = cl.rs_drag()
     DM = lambda z: (1 + z) * cl.angular_distance(z)
     DH = lambda z: 1 / cl.Hubble(z)
+    # Per-bin chi^2 with DESI's released mean vector and covariance (the same files Cobaya's bao.desi_dr2 uses),
+    # so the seven bins add up to the Cobaya DESI chi^2. The bins are uncorrelated with each other.
+    theory = {"DV_over_rs": lambda z: (z * DM(z)**2 * DH(z))**(1 / 3) / rd,
+              "DM_over_rs": lambda z: DM(z) / rd, "DH_over_rs": lambda z: DH(z) / rd}
+    resid = np.array([v - theory[q](z) for z, v, q in DESI_MEAN])
     out = []
-    zi, dvo, dve = vp.DESI_DR2_ISO
-    zi = float(np.atleast_1d(zi)[0]); dvo = float(np.atleast_1d(dvo)[0]); dve = float(np.atleast_1d(dve)[0])
-    dv = (zi * DM(zi)**2 * DH(zi))**(1 / 3) / rd
-    out.append((zi, "DV", ((dvo - dv) / dve)**2, (dvo - dv) / dve, np.nan))
-    for za, dmo, dme, dho, dhe, r in vp.DESI_DR2_ANISO:
-        rm, rh = (dmo - DM(za) / rd) / dme, (dho - DH(za) / rd) / dhe
-        out.append((za, "DM,DH", (rm**2 + rh**2 - 2 * r * rm * rh) / (1 - r**2), rm, rh))
+    for z in sorted({z for z, _, _ in DESI_MEAN}):
+        idx = [i for i, (zz, _, _) in enumerate(DESI_MEAN) if zz == z]
+        d, B = resid[idx], DESI_COV[np.ix_(idx, idx)]
+        pull = {DESI_MEAN[i][2]: resid[i] / np.sqrt(DESI_COV[i, i]) for i in idx}
+        if len(idx) == 1:
+            out.append((z, "DV", float(d @ np.linalg.solve(B, d)), pull["DV_over_rs"], np.nan))
+        else:
+            out.append((z, "DM,DH", float(d @ np.linalg.solve(B, d)), pull["DM_over_rs"], pull["DH_over_rs"]))
     rows[key] = out
     d = Hc - cl.Hubble(zc) * C if np.ndim(zc) == 0 else Hc - np.array([cl.Hubble(z) * C for z in zc])
     cc_rows[key] = (d * (Pc @ d), d @ Pc @ d)

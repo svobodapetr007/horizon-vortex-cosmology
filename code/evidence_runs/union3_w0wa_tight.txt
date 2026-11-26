@@ -1,0 +1,1 @@
+EVIDENCE union3 w0wa_tight lnZ = -37.990 +/- 0.186  max lnL = -17.888  (chi2_min = 35.78)  ncall = 272787
