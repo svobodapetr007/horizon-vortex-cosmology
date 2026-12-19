@@ -1,5 +1,28 @@
 # Changelog
 
+## v3.0 (December 2026)
+
+A new paper built on v2, now led by its observational title: *A One-Parameter Bounded Phantom-Crossing Dark-Energy Law Confronted with Planck PR4, ACT DR6 Lensing, DESI DR2 and DES-Dovekie* (series subtitle: The 4D-to-3D Horizon Vortex Cosmology, Version 3).
+
+### Paper
+- **New law: the rational (bounded) depth law.** w = −1 + 2a\*²(1 − u)/(1 + u) with u = Ωₘ(1+z)³. It has the same crossing and crossing slope as the v2 depth law, is bounded at all redshifts and needs no numerical cap. The paper states that this form was chosen after the v2 analysis and discusses the consequence for the evidence (a heuristic trials correction is given).
+- **New data stack:** Planck PR4 CamSpec TTTEEE, Planck 2018 low-ℓ TT/EE, ACT DR6 + Planck PR4 lensing, DESI DR2, DES-Dovekie (replacing Planck 2018 Plik).
+- **Four like-for-like MCMC analyses:** ΛCDM, w₀wₐCDM, the rational law with PPF perturbations, and a covariant kinetic-braiding (Horndeski G₃) completion in hi_class. All are converged to the inter-chain noise floor and replay-validated.
+- **Bayesian evidence** (bias-corrected Gaussian, cross-checked with k-NN estimators):
+  - rational law vs ΛCDM: ln B = +5.54;
+  - vs w₀wₐCDM: +5.18;
+  - w₀wₐCDM vs ΛCDM: +0.36.
+  A prior-sensitivity table shows the least favourable case at +3.8 against w₀wₐCDM.
+- **Braided sector:** CMB lensing versus an approximate unWISE galaxy-ISW comparison, and a scan in braiding strength.
+- **Speculative v1/v2 material** (axioms, black-hole paradoxes, galaxy-spin and JWST ansätze) is not repeated. The geometry is summarised as motivation, with its no-go results.
+
+### Code (`code/v3/`)
+- Chain driver, hi_class bridge, convergence floor, replay validation, evidence estimators with a synthetic test, the code-offset study, the β scan and galaxy-ISW scripts, and the figure script.
+- `vortex_check_v3.py` recomputes 92 numbers quoted in the paper from the final samples and checks them against the LaTeX source.
+- In git: Cobaya configs of all 16 chains, covariance matrices, final posterior samples (gzipped), all analysis reports, unified diffs for CLASS and hi_class, and the dated research log.
+- Release assets (GitHub v3.0 Release and Zenodo): the raw chains, and the patched CLASS and hi_class source trees.
+- Nothing in `code/` outside `code/v3/` changed, apart from a pointer at the top of `code/README.md`.
+
 ## v2.1 (November 2026)
 
 Corrections and additions to v2.0. One headline claim is weakened: the evidence against w₀wₐCDM (see below).

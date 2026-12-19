@@ -1,0 +1,32 @@
+[output] Output to be read-from/written-into folder 'planck_runs/pr4act', with prefix 'desdovekie_hilcdm'
+[classy] `classy` module loaded successfully from /Users/petrsvoboda/Vortex_theory/vortex_cosmology_test/.venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/Users/petrsvoboda/Vortex_theory/vortex_cosmology_test/.venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[minimize] *WARNING* This run has been SEEDED with seed 3
+[minimize] Initializing
+[minimize] Run 1/2 will start from random initial point:
+[minimize] {'logA': np.float64(3.044506438904361), 'n_s': np.float64(0.9679045298065867), 'H0': np.float64(67.96247642333667), 'omega_b': np.float64(0.022456630322808445), 'omega_cdm': np.float64(0.11876438103436229), 'tau_reio': np.float64(0.05519790555911532), 'A_planck': np.float64(1.0011292805069056), 'amp_143': np.float64(9.841186820399331), 'amp_217': np.float64(20.743919058263977), 'amp_143x217': np.float64(10.77958793705966), 'n_143': np.float64(1.11122134487374), 'n_217': np.float64(1.3401168623308786), 'n_143x217': np.float64(0.9504799836655757), 'calTE': np.float64(0.9974488647276003), 'calEE': np.float64(1.0032946959256046)}
+[minimize] Run 2/2 will start from random initial point:
+[minimize] {'logA': np.float64(3.0442015195416707), 'n_s': np.float64(0.967523094848978), 'H0': np.float64(68.06143624684948), 'omega_b': np.float64(0.022434838317659606), 'omega_cdm': np.float64(0.11852244988796762), 'tau_reio': np.float64(0.05544879255041641), 'A_planck': np.float64(0.9958189146537121), 'amp_143': np.float64(8.563751053149911), 'amp_217': np.float64(18.928361644529073), 'amp_143x217': np.float64(10.898369995696095), 'n_143': np.float64(1.1718461689503084), 'n_217': np.float64(0.8898698411473805), 'n_143x217': np.float64(1.3434974602915428), 'calTE': np.float64(0.9892572265632881), 'calEE': np.float64(0.9998281468821001)}
+[prior] *WARNING* There are unbounded parameters (['calTE', 'A_planck', 'calEE']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+[minimize] Starting run 1/2
+[minimize] Run 1/2 converged.
+[minimize] Starting run 2/2
+[minimize] Run 2/2 converged.
+[minimize] Finished successfully!
+[minimize] *WARNING* Big spread in minima: [6323.557619052637, 6321.606228997824]
+[minimize] -log(posterior) minimized to 6321.61
+[minimize] Parameter values at minimum:
+   weight  minuslogpost      logA       n_s        H0   omega_b  omega_cdm  tau_reio  A_planck    amp_143    amp_217  amp_143x217     n_143     n_217  n_143x217    calTE     calEE           A_s    sigma8     rs_drag  chi2__BAO     chi2__CMB     chi2__SN  minuslogprior  minuslogprior__0          chi2  chi2__planck_2018_lowl.TT  chi2__planck_2018_lowl.EE  chi2__planck_NPIPE_highl_CamSpec.TTTEEE  chi2__act_dr6_lenslike.ACTDR6LensLike  chi2__bao.desi_dr2.desi_bao_all  chi2__sn.desdovekie
+0     1.0   6321.606229  3.037859  0.963301  67.98514  0.022399   0.118369  0.058746  0.995811  19.828671  12.634756    10.010953  1.091532  1.246749    1.45118  0.99703  0.997114  2.086054e-09  0.802147  147.498299  15.776721  10969.824723  1634.036957      -2.869218         -2.869218  12648.950894                  23.736047                  397.12595                             10548.962725                              29.312494                        15.776721          1634.036957
+[minimize] Full set of minima:
+{'0': (6323.557619052637, True), '1': (6321.606228997824, True)}
+RESULT pr4act hilcdm: chi2 = 12648.951

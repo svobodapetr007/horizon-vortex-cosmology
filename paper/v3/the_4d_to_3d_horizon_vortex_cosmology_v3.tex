@@ -1,0 +1,600 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[sfdefault]{noto}
+  \renewcommand{\ttdefault}{lmtt}
+\fi
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{hyperref}
+
+\graphicspath{{figures_v3/}}
+
+\definecolor{accentblue}{RGB}{20, 60, 130}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    citecolor=accentblue,
+    urlcolor=accentblue,
+    pdftitle={A One-Parameter Bounded Phantom-Crossing Dark-Energy Law Confronted with Planck PR4, ACT DR6 Lensing, DESI DR2 and DES-Dovekie},
+    pdfauthor={Petr Svoboda}
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\LCDM}{\Lambda\text{CDM}}
+\newcommand{\wowa}{w_0w_a\text{CDM}}
+
+\title{{\Large\textbf{A One-Parameter Bounded Phantom-Crossing Dark-Energy Law\\
+Confronted with Planck PR4, ACT DR6 Lensing,\\
+DESI DR2 and DES-Dovekie}\par}\vspace{0.5em}
+\large The 4D-to-3D Horizon Vortex Cosmology, Version 3}
+\author{\textbf{Petr Svoboda}}
+\date{December 18, 2026\\[0.2em]\small (all versions: Zenodo DOI \href{https://doi.org/10.5281/zenodo.24246983}{10.5281/zenodo.24246983})}
+
+\begin{document}
+
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+\noindent
+We test a one-parameter dark-energy law, $w(z) = -1 + 2a_*^2\,[1-\Omega_m(1+z)^3]/[1+\Omega_m(1+z)^3]$, against Planck PR4 CamSpec high-$\ell$ TTTEEE, Planck 2018 low-$\ell$ TT and EE, the joint ACT DR6 + Planck PR4 lensing likelihood, DESI DR2 BAO, and DES-Dovekie supernovae. The law is the bounded (rational) completion of the Version 2 depth law. It crosses $w=-1$ where $\Omega_m(1+z)^3 = 1$, so the crossing redshift is fixed by $\Omega_m$ alone, and $w$ stays between $-1-2a_*^2$ and $-1+2a_*^2$ at all times. Its single parameter has a physically fixed prior range, $a_*^2 \in [0, 1/4]$, set by horizon existence in the equal-spin five-dimensional Myers--Perry geometry that motivates it. We run four converged, replay-validated MCMC analyses on the identical likelihood stack: $\LCDM$, $\wowa$, the rational law with parametrized post-Friedmann (PPF) perturbations, and a covariant kinetic-gravity-braiding completion in \texttt{hi\_class}. The rational law gives $a_*^2 = 0.151 \pm 0.042$ and improves the posterior-mean $\chi^2$ (including the Planck calibration priors) by $12.1$ over $\LCDM$, comparable to $\wowa$ ($11.6$) with one parameter fewer. Its phantom crossing sits at $z_c = 0.470 \pm 0.007$, against $z_c = 0.36^{+0.08}_{-0.06}$ for $\wowa$. The Bayesian evidence, computed with a bias-corrected Gaussian estimator and cross-checked with $k$-nearest-neighbour estimators, gives $\ln B = +5.5 \pm 0.3$ for the rational law over $\LCDM$ and $+5.2$ over $\wowa$; $\wowa$ itself is inconclusive ($\ln B = +0.4 \pm 0.4$). The braided completion reaches $\ln B = +7.3$. Its gain comes from the braided perturbation sector and is spread over low-$\ell$ TT and EE, CamSpec and lensing; it also predicts a suppressed galaxy-ISW signal, which unWISE mildly disfavours relative to $\LCDM$ (by $\sim$1--1.5$\sigma$). Under the least favourable standard prior choices the preference over $\wowa$ drops to $\ln B \approx +3.8$ (moderate). The functional form was chosen after the Version 2 analysis, and we discuss what that means for the evidence. The geometric interpretation remains motivation, not derivation: we summarize the no-go results that constrain it.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+\hrule
+\bigskip
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+DESI DR2 baryon acoustic oscillations \cite{DESI2025}, combined with the CMB and Type~Ia supernovae, prefer a dark-energy equation of state that is phantom ($w<-1$) at $z \gtrsim 0.5$ and above $-1$ today. In the conventional two-parameter description, $w(a) = w_0 + w_a(1-a)$ \cite{Chevallier2001,Linder2003}, the preference with the recalibrated DES-Dovekie supernova sample is about $3.2\sigma$ (DESI DR2 + CMB + DES-Dovekie, $w_0 = -0.803 \pm 0.054$, $w_a = -0.72 \pm 0.21$ \cite{DESDovekie2025}). The Bayesian evidence tells a different story: Ong, Yallup and Handley \cite{Ong2025,Ong2026} find $\ln B(\wowa\ \text{vs}\ \LCDM) = -0.30 \pm 0.19$ for DESI DR2 + CamSpec (with Planck 2018 lensing) + DES-Dovekie. The fit improves, but two free parameters in a wide prior box cost about as much as they gain.
+
+This raises a simple question: is there a \emph{more predictive} description of the same expansion history, with fewer parameters and a physically fixed prior, that keeps the fit and wins the evidence? In this paper we test one such law. It has one parameter, $a_*^2$, and a crossing redshift locked to the matter density. We confront it, its covariant kinetic-braiding completion, $\LCDM$ and $\wowa$ with an identical likelihood stack and an identical evidence pipeline.
+
+\paragraph{Origin and status.} The law descends from the \emph{4D-to-3D Horizon Vortex Cosmology} (Versions 1--2), which identified the dark-energy evolution with the depth of an observer inside the trapping region of a spinning higher-dimensional horizon. Version 2 replaced the v1 linear ansatz with a \emph{depth law}, $1+w = a_*^2[1-\Omega_m(1+z)^3]$, and showed that it fits full-Planck 2018 + DESI DR2 + supernova data better than $\LCDM$. It also documented a series of no-go results that rule out the simplest geometric readings (\S\ref{sec:geometry}). Version 3 makes three changes:
+\begin{enumerate}
+\item It adopts the \textbf{rational (bounded) depth law}, Eq.~\eqref{eq:wrat}. This keeps the v2 crossing and crossing slope but stays bounded at high redshift, so the numerical cap needed in v2 is gone.
+\item It moves to a \textbf{CMB stack without the Plik lensing anomaly}: Planck PR4 (NPIPE) CamSpec \cite{Rosenberg2022,PlanckNPIPE2020} and the joint ACT DR6 + Planck PR4 lensing likelihood \cite{Madhavacheril2024,Qu2024,Carron2022}, replacing Planck 2018 Plik.
+\item It reports \textbf{like-for-like MCMC posteriors and evidences} for four models, each converged to the inter-chain noise floor and validated by an independent replay.
+\end{enumerate}
+The speculative material of Versions 1--2 (the six axioms, the black-hole paradoxes, the galaxy-spin and JWST ans\"atze) is not repeated here. It remains available in the earlier versions under the same Zenodo concept DOI.
+
+\paragraph{Summary of results.}
+\begin{itemize}
+\item The rational law with PPF perturbations gives $a_*^2 = 0.151 \pm 0.042$ ($a_* = 0.385$, $68\%$: $0.330$--$0.440$). It improves the mean $\chi^2 + $ calibration-prior penalty by $12.1$ over $\LCDM$, about as much as $\wowa$ ($11.6$). The gain is spread over BAO, supernovae, CamSpec and lensing (Table~\ref{tab:chi2}).
+\item Its phantom crossing is at $z_c = 0.470 \pm 0.007$, roughly ten times tighter than, and about $1.3\sigma$ later than, the $\wowa$ crossing $z_c = 0.36^{+0.08}_{-0.06}$ (Fig.~\ref{fig:wz}).
+\item The evidence is $\ln B = +5.54$ over $\LCDM$ (method spread $-0.23/+0.27$) and $+5.18$ over $\wowa$, which is ``strong'' on the Trotta scale \cite{Trotta2008}. With the least favourable standard priors, the preference over $\wowa$ is $+3.8$, ``moderate'' (Table~\ref{tab:prior}).
+\item Our $\wowa$ evidence, $\ln B = +0.36$ ($-0.5/+0.3$), is inconclusive and consistent with Ong et al.'s $-0.30 \pm 0.19$ on a similar data set.
+\item The braided completion reaches $\ln B = +7.34$. Its extra fit is spread over low-$\ell$ TT, low-$\ell$ EE, CamSpec and lensing: the braided growth lets the posterior lower $A_s$ and $\tau$ while keeping the CMB lensing fit (\S\ref{sec:isw}). At fixed parameters, the lensing improvement is already complete at a braiding strength just above the stability edge. It also suppresses the galaxy-ISW amplitude at $z \gtrsim 1$, which unWISE mildly disfavours relative to $\LCDM$. That ISW cost, $\Delta\ln B \approx -1.1$ at our pre-registered braiding strength, is an external approximation (\S\ref{sec:isw}).
+\item The three dynamical models lower $H_0$ by $0.7$--$1.0\,\text{km\,s}^{-1}\text{Mpc}^{-1}$ and raise $S_8$ by $0.011$--$0.014$ relative to $\LCDM$. They do not ease the Hubble tension.
+\end{itemize}
+
+% ==============================================================================
+\section{The Model}
+\label{sec:model}
+
+\subsection{Geometric motivation (summary)}
+\label{sec:geometry}
+
+The framework starts from the five-dimensional equal-spin Myers--Perry black hole \cite{Myers1986,Kunduri2006}. Its radial horizon function is
+\begin{equation}
+\label{eq:delta}
+\Delta(R) = R^4 - R_H^2 R^2 + a_*^2 R_H^4, \qquad R_\pm^2 = \frac{R_H^2}{2}\Bigl[1 \pm \sqrt{1-4a_*^2}\Bigr],
+\end{equation}
+with gravitational radius $R_H$ and dimensionless spin $a_*$. Horizons exist only for $a_* \le 1/2$. Version 2 identified the observer's depth with the matter density through the quadratic partition $(T/R_H)^2 = \Omega_m(1+z)^3$. In that reading the present observer is inside the trapping region $R_- < T_0 < R_+$ if and only if $a_* \le \sqrt{\Omega_m(1-\Omega_m)} \approx 0.462$ (for $\Omega_m \approx 0.31$), and $w = -1$ is crossed at $T = R_H$, i.e.\ at $\Omega_m(1+z)^3 = 1$.
+
+Two facts from this geometry are used below:
+\begin{enumerate}
+\item The \textbf{prior range} $a_*^2 \in [0, 1/4]$ is the horizon-existence condition. It was fixed before any of the chains reported here were run.
+\item The \textbf{trapping bound} $a_* \le 0.462$ is reported as a posterior probability, not imposed.
+\end{enumerate}
+
+The geometric picture is a motivation, not a derivation. Versions 1--2 and the work since then established the following constraints (details in the v2 paper and the repository notes):
+\begin{itemize}
+\item \textbf{Squashing.} As a vacuum metric parameter, $a_*$ squashes the $S^3$ by $\gtrsim a_*^2 \approx 0.15$, four orders of magnitude above CMB isotropy. So $a_*$ cannot be both a metric squashing parameter and the dark-energy amplitude.
+\item \textbf{Infalling-light CMB.} For comoving infall in the Myers--Perry interior the redshift is bounded, $z_{\max} = 1/\sqrt{2a_*} \approx 1.1$ at the fitted $a_* = 0.385$. The CMB cannot be exterior light that fell in. The depth law must therefore be read as a statement about cosmic \emph{time} on an ordinary FLRW background.
+\item \textbf{Brane history.} If our universe is a 3-brane in the 5D bulk and its radius tracks the scale factor, CMB isotropy requires the bulk horizon to be tiny compared with the Hubble scale ($r_H \lesssim 250$\,pc for flatness $|\Omega_k| < 0.002$). Then $T/R_H$ cannot be the brane's distance from the bulk horizon: the density reading is forced. The same argument requires equal spins, since unequal spins source shear that grows as $(1+z)^4$.
+\item \textbf{Coincidence.} The unity lock, $\Omega_m(1+z)^3 = 1$ at the crossing, amounts to a fixed density scale $\rho_* = \rho_{c,0}$. Without a derivation this is a why-now coincidence, not an explanation.
+\item \textbf{Field realizations.} Curvature identifications, axial torsion, NEC-obeying $SU(2)$ condensates and coupled quintessence were tested and do not reproduce the law. A minimally coupled scalar cannot cross $w=-1$ \cite{Vikman2005}; kinetic gravity braiding can \cite{Deffayet2010}, which is why we test it (\S\ref{sec:braiding}).
+\end{itemize}
+
+We therefore treat the law below as a phenomenological, one-parameter description whose parameter range and crossing condition come from the geometry, and whose physical origin is open.
+
+\subsection{The rational depth law}
+\label{sec:law}
+
+With $u(z) \equiv \Omega_m(1+z)^3 = (T/R_H)^2$, the rational depth law is
+\begin{equation}
+\label{eq:wrat}
+w(z) = -1 + 2a_*^2\,\frac{1-u}{1+u} = -1 - 2a_*^2 \tanh\!\Bigl(\ln\frac{T}{R_H}\Bigr) = -1 + 2a_*^2 \tanh\!\Bigl[\tfrac{3}{2}(N - N_c)\Bigr],
+\end{equation}
+where $N = \ln a$ and $N_c = \tfrac13\ln\Omega_m$. In e-fold time it is a tanh step of fixed position and fixed width ($\Delta N = 2/3$); only its amplitude is free. The continuity equation integrates in closed form:
+\begin{equation}
+\label{eq:rhorat}
+\frac{\rho_{\rm DE}(z)}{\rho_{\rm DE,0}} = \left[\frac{u\,(1+\Omega_m)^2}{\Omega_m\,(1+u)^2}\right]^{2a_*^2}.
+\end{equation}
+Its properties:
+\begin{itemize}
+\item \textbf{Locked crossing.} $w = -1$ exactly at $u = 1$, i.e.\ $z_c = \Omega_m^{-1/3} - 1$. With the chain's $\Omega_m$ this is $z_c = 0.470 \pm 0.007$. The dark-energy density peaks there, at $\rho_{\rm DE}(z_c) = (1.100 \pm 0.028)\,\rho_{\rm DE,0}$.
+\item \textbf{Bounded.} $w$ lies between $-1 - 2a_*^2$ (as $z \to \infty$; $-1.30 \pm 0.08$ at the posterior) and $-1 + 2a_*^2$ (as $a \to \infty$; $-0.70 \pm 0.08$). At high redshift $\rho_{\rm DE} \propto (1+z)^{-6a_*^2}$, so dark energy is negligible at recombination without any cap or regulator.
+\item \textbf{Today.} $w_0 = -1 + 2a_*^2(1-\Omega_m)/(1+\Omega_m) = -0.843 \pm 0.043$.
+\item \textbf{Relation to Version 2.} Near the crossing, $2(1-u)/(1+u) \simeq 1-u$, so Eq.~\eqref{eq:wrat} has the same crossing and the same crossing slope, $dw/du = -a_*^2$, as the v2 law $1 + w = a_*^2(1-u)$. The v2 law grows linearly with $u \propto (1+z)^3$, without bound, and needed a numerical cap above $z \approx 2$; the rational law is its bounded (Pad\'e) completion.
+\item \textbf{Future.} The expansion keeps accelerating, with $w \to -0.70 \pm 0.08$: no Big Rip and no recollapse.
+\end{itemize}
+
+\paragraph{Chronology (important for the evidence).} The v2 law was fixed before the full-Planck tests of Version 2. The rational form was introduced afterwards, on 26 November 2026, after compressed-likelihood comparisons of the v2 law, a two-parameter capped variant and $\wowa$. It was the best-behaved one-parameter variant (Table~\ref{tab:history}). The evidences in \S\ref{sec:evidence} condition on the chosen form and do not include a penalty for that choice. We return to this in \S\ref{sec:lookelsewhere}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c}
+\toprule
+Compressed $\Delta\chi^2$ vs $\LCDM$ & v2 depth law & capped (2 par.) & \textbf{rational} (1 par.) & $\wowa$ (2 par.) \\
+\midrule
+DES-Dovekie & $-6.82$ & $-7.85$ & $-7.31$ & $-7.82$ \\
+Pantheon+ & $-5.95$ & $-6.73$ & $-5.54$ & $-5.50$ \\
+Union3 & $-7.19$ & $-10.46$ & $-10.87$ & $-10.92$ \\
+No SNe & $-3.83$ & $-5.04$ & $-5.17$ & $-5.73$ \\
+\bottomrule
+\end{tabular}
+\caption{The compressed-likelihood comparison (supernovae + DESI DR2 + Planck distance priors + cosmic chronometers) that preceded the choice of the rational form, shown for transparency. Negative $\Delta\chi^2$ means a better fit than $\LCDM$, as in Table~\ref{tab:chi2}. ``Capped'' is the v2 law with a smooth cap, $w = -1 + \Delta\tanh[a_*^2(1-u)/\Delta]$, at $\Delta = 0.3$; that value was read off a scan in which the free best fits were $0.23$--$0.30$, so it counts as a second parameter. All other results in this paper use the full likelihoods of \S\ref{sec:data}.}
+\label{tab:history}
+\end{table}
+
+\subsection{Perturbations: PPF and a covariant braided completion}
+\label{sec:braiding}
+
+Because $w$ crosses $-1$, a minimally coupled fluid or scalar cannot carry the perturbations consistently \cite{Vikman2005}. We consider two treatments:
+\begin{enumerate}
+\item \textbf{PPF.} The parametrized post-Friedmann prescription \cite{Hu2007,Fang2008}, as implemented in \texttt{CLASS}. It is the standard effective treatment used for $\wowa$, and we use it for both $\wowa$ and the rational law, so the comparison between them is like-for-like.
+\item \textbf{Braided.} A covariant Horndeski $G_3$ (kinetic gravity braiding \cite{Deffayet2010}) completion, computed in \texttt{hi\_class} \cite{Zumalacarregui2017}. We use the effective-field-theory $\alpha$-basis \cite{BelliniSawicki2014}, in the \texttt{hi\_class} normalization, with $\alpha_M = \alpha_T = 0$ (no running Planck mass, luminal gravitational waves), $\alpha_K = \Omega_{\rm DE}$, and
+\begin{equation}
+\alpha_B = c\,\Omega_{\rm DE}(z), \qquad c = \beta\,c_{\min}(a_*^2), \qquad c_{\min} = \frac{6a_*^2}{6a_*^2 + 2.5}.
+\end{equation}
+$c_{\min}$ approximates the edge of gradient stability on the rational background; it was checked against \texttt{hi\_class}'s own stability tests, which stayed on in all runs. The perturbations are evolved fully dynamically, without the quasi-static approximation. Our main braided chain uses $\beta = 1.5$, a margin fixed in advance by a pre-registered rule. The rule was: if the PPF chain's $99\%$ upper edge of $a_*^2$ exceeds $0.21$, use a dynamic $c = 1.5\,c_{\min}(a_*^2)$ rather than a fixed $c$. The PPF chain gave $0.239$, so the trigger fired. The derived braiding amplitude is $c = 0.389 \pm 0.078$.
+\end{enumerate}
+The background expansion is identical in the two treatments ($H(z)$ agrees between \texttt{CLASS} and \texttt{hi\_class} to better than $10^{-5}$). They differ only in the growth of perturbations, CMB lensing and the late ISW effect.
+
+% ==============================================================================
+\section{Data and Methods}
+\label{sec:data}
+
+\subsection{Likelihoods}
+
+All four models use the same likelihood stack, through \texttt{Cobaya} \cite{Torrado2021}:
+\begin{itemize}
+\item Planck 2018 low-$\ell$ TT and EE \cite{Planck2020Likelihood};
+\item Planck PR4 (NPIPE) CamSpec high-$\ell$ TTTEEE \cite{Rosenberg2022,PlanckNPIPE2020}, with its foreground and calibration nuisance parameters;
+\item the joint ACT DR6 + Planck PR4 CMB lensing likelihood (\texttt{act\_dr6\_lenslike}, \texttt{actplanck\_baseline}) \cite{Madhavacheril2024,Qu2024,Carron2022}, which includes the cross-covariance between the two reconstructions;
+\item DESI DR2 BAO with the released covariance \cite{DESI2025};
+\item DES-Dovekie Type Ia supernovae \cite{DESDovekie2025}.
+\end{itemize}
+We fix $A_L = 1$. With PR4 CamSpec the Plik preference for $A_L > 1$ largely goes away \cite{Rosenberg2022}; in our earlier Planck 2018 tests that anomaly was the main source of the braided model's high-$\ell$ advantage. The calibration nuisances carry Planck's Gaussian priors, $A_{\rm planck} \sim \mathcal N(1, 0.0025^2)$ and $c_{TE}, c_{EE} \sim \mathcal N(1, 0.01^2)$. Non-linear corrections use HMcode-2020 \cite{Mead2021}, the default in both codes. We assume one massive neutrino with $m_\nu = 0.06$\,eV.
+
+\subsection{Sampling}
+
+We sample $\{\ln(10^{10}A_s), n_s, \omega_b, \omega_{cdm}, \tau, 100\theta_s\}$, the model parameters, and nine CamSpec nuisance parameters. $H_0$ is derived: sampling $H_0$ directly gave $\sim\!4\%$ acceptance along the $\theta_s$ ridge. The model priors are
+\begin{itemize}
+\item rational law: $a_*^2 \sim \mathcal U[0, 0.25]$;
+\item $\wowa$: DESI's box, $w_0 \sim \mathcal U[-3, 1]$, $w_a \sim \mathcal U[-3, 2]$, without a $w_0 + w_a < 0$ cut (area $20$, as in Ong et al.).
+\end{itemize}
+Each model runs four independent Metropolis chains with fast--slow dragging \cite{Lewis2013} and an adaptive proposal. The braided, $\LCDM$ and $\wowa$ runs start their four chains from dispersed points ($2\sigma$ draws, or quantiles of an earlier posterior), so the inter-chain test is meaningful from the start; the PPF run, the first one, started all four at one point. The PPF and $\wowa$ models use the CLASS fluid with PPF (\texttt{CLASS} v3.4.2 \cite{Lesgourgues2011,Blas2011}, with a research option \texttt{vtx\_form = 1} for Eq.~\eqref{eq:wrat}; it matches the analytic $\rho_{\rm DE}$ of Eq.~\eqref{eq:rhorat} to $2\times10^{-7}$). The braided model uses \texttt{hi\_class} with the same background added.
+
+\subsection{Convergence and validation}
+
+We do not rely on Cobaya's single-chain $R-1$. Instead we compute the multivariate inter-chain Gelman--Rubin statistic \cite{GelmanRubin1992,BrooksGelman1998} after $50\%$ burn-in. We compare it with the value expected for \emph{perfectly mixed} chains of the same effective sample size, obtained by simulation. We stopped the $\LCDM$, $\wowa$ and braided runs once their observed $R-1$ lay inside that floor band, at median $n_{\rm eff} \approx 270$--$420$ per chain. The PPF run, the first, was stopped earlier, at median $n_{\rm eff} = 232$; its $R-1$ also lies inside its floor band (Table~\ref{tab:conv}).
+
+After stopping, we recompute 200 thinned samples per model in fresh processes (``replay''). This checks that the stored posterior values are reproducible and that no numerical state leaks between evaluations. Table~\ref{tab:conv} summarizes the results.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{l l c c c c c c}
+\toprule
+ & & Unique & & Run & \multicolumn{3}{c}{Replay of 200 samples} \\
+\cmidrule(lr){6-8}
+Model & Code & samples & $R-1$ (floor) & time & recomputed & mean $\Delta(-\ln P)$ & sd \\
+\midrule
+$\LCDM$ & CLASS & 10\,245 & 0.029 (0.030) & 3.7 d & 200 & $-0.001$ & $0.16$ \\
+$\wowa$ & CLASS + PPF & 20\,919 & 0.018 (0.019) & 7.3 d & 200 & $+0.012$ & $0.15$ \\
+Rational, PPF & CLASS + PPF & 10\,752 & 0.043 (0.035)$^{a}$ & 3.9 d & 199$^{b}$ & $+0.013$ & $0.15$ \\
+Rational, braided & hi\_class & 11\,054 & 0.029 (0.029) & 5.9 d & 200 & $-0.003$ & $0.14$ \\
+\bottomrule
+\end{tabular}
+\caption{Convergence and replay validation. $R-1$ is the multivariate inter-chain statistic over all sampled parameters; the floor is its expected value for perfectly mixed chains at the same $n_{\rm eff}$. In every replay the scatter comes entirely from CamSpec's known numerical noise ($\sigma(\chi^2) \approx 0.3$ per evaluation); no other likelihood changes by more than $0.013$ in the \texttt{CLASS} runs, or $0.04$ in the \texttt{hi\_class} run (low-$\ell$ TT). $^{a}$The PPF chain has fewer effective samples (median $n_{\rm eff} = 232$ per chain), hence its higher floor. Its observed value lies inside the floor's $68\%$ band ($0.028$--$0.045$); the slowest direction is CamSpec's $143\times217$ foreground, and the cosmological block has $R-1 = 0.016$ (floor $0.018$). $^{b}$One sample failed in CLASS's $\theta_s \to H_0$ root finder at its 8-digit rounded input, and converged at $\pm10^{-7}$.}
+\label{tab:conv}
+\end{table}
+
+\paragraph{Numerical robustness.} The PPF chain had three \texttt{CLASS} segmentation faults in about $70\,000$ evaluations. Several runs also had occasional silent process deaths under memory pressure on the 8\,GB test machine. A watchdog resumed each chain from its own samples, with no data loss. We then audited the modified \texttt{CLASS} build with AddressSanitizer and UndefinedBehaviorSanitizer on 380 posterior, proposal-like and prior-boundary points, and with ThreadSanitizer on a subset of 42. We found no memory errors, races or undefined behaviour in the new code; the only reports were stock-\texttt{CLASS} idioms. A rare input-specific fault cannot be excluded, but the replays show no systematic effect on the posteriors.
+
+\subsection{Evidence estimation}
+\label{sec:evidence_method}
+
+The posteriors are close to Gaussian: $2\,\mathrm{Var}(-\ln P) \approx d$ in every chain. Our primary estimator is therefore the multivariate Gaussian (Laplace-type) evidence computed from the samples, with $P \equiv \mathcal{L}\,\pi$ the product of likelihood and prior and $C$ the sample covariance:
+\begin{equation}
+\ln Z = -\langle -\ln P\rangle + \tfrac{d}{2}(1 + \ln 2\pi) + \tfrac12 \ln\det C .
+\end{equation}
+Here $-\ln P$ includes all normalized priors, uniform and Gaussian. We correct the finite-sample bias of $\ln\det C$ by half-split extrapolation: $\ln Z_{\rm corr} = 2\ln Z_{\rm full} - \overline{\ln Z}_{\rm halves}$, with the halves being chains 1+2 and 3+4. The corrections are $0.03$--$0.05$.
+
+We cross-check with the $k$-nearest-neighbour estimator of Heavens et al.\ \cite{Heavens2017}. We implement it directly on the normalized samples with a Mahalanobis metric, in two modes: ``within-chain'' (neighbours from any chain) and ``cross-chain'' (neighbours only from the other half of the chains).
+
+On synthetic Gaussian targets with the same dimension and chain statistics, the Gaussian estimator is unbiased to $\lesssim 0.15$. The $k$-NN estimators carry dimension- and sample-size-dependent biases of up to $\pm0.3$ in $\ln B$, from autocorrelation clumping. We therefore quote the spread of the $k$-NN estimates as a method systematic. Truncation by the $a_*^2 = 0.25$ wall (at $+2.3\sigma$) biases the Gaussian estimator by less than $0.01$.
+
+The Savage--Dickey ratio is not usable: it needs the $a_*^2$ marginal density at zero, $3.6\sigma$ (PPF) and $3.8\sigma$ (braided) below the posterior mean. After burn-in the chains hold only $0.07\%$ (PPF) and $0.003\%$ (braided) of their weight below $a_*^2 = 0.02$, and none below $0.013$.
+
+\paragraph{The \texttt{hi\_class}--\texttt{CLASS} offset.} At identical $\LCDM$ points, \texttt{hi\_class} (in its $\LCDM$ limit) returns $\Delta\chi^2 = -0.404 \pm 0.068$ relative to \texttt{CLASS} (mean over 50 points). The offset is mostly CamSpec ($-0.25$), with lensing $-0.10$ and low-$\ell$ TT $-0.06$. We add $+0.40$ to every braided $\chi^2$ and subtract $0.20$ from the braided $\ln Z$. This assumes the offset is the same in the braided model, which cannot be tested directly.
+
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Parameters}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c}
+\toprule
+ & $\LCDM$ & $\wowa$ & Rational, PPF & Rational, braided ($\beta=1.5$) \\
+\midrule
+$a_*^2$ & -- & -- & $0.151 \pm 0.042$ & $0.149 \pm 0.039$ \\
+$w_0$ & $-1$ & $-0.807 \pm 0.057$ & $-0.843 \pm 0.043^{\dagger}$ & $-0.845 \pm 0.040^{\dagger}$ \\
+$w_a$ & $0$ & $-0.725 \pm 0.226$ & -- & -- \\
+$z_c$ (crossing) & -- & $0.36^{+0.08}_{-0.06}$ & $0.470 \pm 0.007^{\dagger}$ & $0.472 \pm 0.007^{\dagger}$ \\
+$H_0$ [km\,s$^{-1}$Mpc$^{-1}$] & $68.07 \pm 0.27$ & $67.33 \pm 0.54$ & $67.05 \pm 0.38$ & $67.16 \pm 0.34$ \\
+$\Omega_m$ & $0.3042 \pm 0.0035$ & $0.3135 \pm 0.0053$ & $0.3151 \pm 0.0047$ & $0.3135 \pm 0.0042$ \\
+$\omega_{cdm}$ & $0.11794 \pm 0.00060$ & $0.11920 \pm 0.00085$ & $0.11870 \pm 0.00066$ & $0.11846 \pm 0.00063$ \\
+$n_s$ & $0.9683 \pm 0.0033$ & $0.9649 \pm 0.0037$ & $0.9661 \pm 0.0033$ & $0.9665 \pm 0.0033$ \\
+$\ln(10^{10}A_s)$ & $3.053 \pm 0.013$ & $3.041 \pm 0.013$ & $3.044 \pm 0.013$ & $3.033 \pm 0.013$ \\
+$\tau$ & $0.0602 \pm 0.0071$ & $0.0542 \pm 0.0071$ & $0.0558 \pm 0.0070$ & $0.0519 \pm 0.0067$ \\
+$\sigma_8$ & $0.809 \pm 0.005$ & $0.810 \pm 0.008$ & $0.805 \pm 0.005$ & $0.807 \pm 0.005$ \\
+$S_8$ & $0.814 \pm 0.007$ & $0.828 \pm 0.008$ & $0.825 \pm 0.008$ & $0.825 \pm 0.008$ \\
+\bottomrule
+\end{tabular}
+\caption{Posterior means and standard deviations; for the $\wowa$ crossing, the median and $68\%$ interval. $^{\dagger}$Derived from $a_*^2$ and $\Omega_m$ through Eq.~\eqref{eq:wrat}. In the rational law the crossing redshift is fixed by $\Omega_m$; its spread is the spread of $\Omega_m$.}
+\label{tab:params}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_contours.pdf}
+\caption{Marginalized $68\%$ and $95\%$ contours for $H_0$ [km\,s$^{-1}$Mpc$^{-1}$], $\Omega_m$, $S_8$ and $\tau$. Grey dashed: $\LCDM$. Aqua: $\wowa$. Blue: rational law with PPF perturbations. Orange: rational law with kinetic braiding ($\beta = 1.5$). All three dynamical models move the same way relative to $\LCDM$: lower $H_0$, higher $\Omega_m$, higher $S_8$. The braided model prefers a slightly lower $\tau$ and $A_s$, which absorbs about two thirds of its braiding-induced growth boost.}
+\label{fig:contours}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.55\linewidth]{fig_astar.pdf}
+\caption{Marginalized posterior of $a_*^2$ for the PPF (blue) and braided (orange) treatments. The grey band ($a_*^2 > 0.25$) has no horizon and lies outside the prior. The dotted line is the trapping bound $a_* \le 0.462$, which is reported, not imposed: $92\%$ (PPF) and $95\%$ (braided) of the posterior lies inside it. The PPF posterior has a shoulder at $a_*^2 \approx 0.22$--$0.25$.}
+\label{fig:astar}
+\end{figure}
+
+The amplitude is bounded away from zero. For the PPF treatment the posterior mean is $3.6$ standard deviations from $a_*^2 = 0$, and the smallest sampled value is $a_*^2 = 0.013$ (after burn-in). Because $a_*^2 = 0$ ($\LCDM$) sits on the prior boundary, ``sigma'' language is heuristic; the evidence in \S\ref{sec:evidence} is the proper comparison.
+
+The dynamical models do not help the Hubble tension. They lower $H_0$ by $0.7$--$1.0$\,km\,s$^{-1}$Mpc$^{-1}$, the price of a phantom phase at $z \gtrsim 0.5$ given DESI BAO and DES-Dovekie. They raise $S_8$ by $0.011$--$0.014$, to $0.825$--$0.828$. That moves them slightly further from DES Y3, $S_8 = 0.776 \pm 0.017$ \cite{DESY3_3x2pt} ($2.6$--$2.8\sigma$, against $2.1\sigma$ for $\LCDM$), and leaves them within $0.6$--$0.7\sigma$ of KiDS-Legacy, $S_8 = 0.815^{+0.016}_{-0.021}$ \cite{KiDSLegacy2025}.
+
+\subsection{Goodness of fit}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{l c c c}
+\toprule
+Mean $\Delta\chi^2$ vs $\LCDM$ & $\wowa$ & Rational, PPF & Rational, braided$^{*}$ \\
+\midrule
+Planck low-$\ell$ TT & $+0.41$ & $+0.26$ & $-0.89$ \\
+Planck low-$\ell$ EE & $-1.29$ & $-1.07$ & $-1.66$ \\
+CamSpec PR4 TTTEEE & $-2.28$ & $-1.91$ & $-2.50$ \\
+ACT DR6 + PR4 lensing & $-0.63$ & $-0.43$ & $-0.95$ \\
+DESI DR2 BAO & $-3.13$ & $-4.89$ & $-5.05$ \\
+DES-Dovekie SNe & $-4.01$ & $-3.47$ & $-3.74$ \\
+\midrule
+Total $\chi^2$ & $-10.93$ & $-11.50$ & $-14.81$ \\
+Calibration-prior penalty & $-0.70$ & $-0.58$ & $-0.84$ \\
+\textbf{Total $\chi^2$ + penalty} & $\mathbf{-11.63}$ & $\mathbf{-12.08}$ & $\mathbf{-15.65}$ \\
+\midrule
+Best found, $\chi^2$ + penalty (approx.) & $-13.1$ & $-11.4$ & $-16.9$ \\
+Extra parameters & 2 & 1 & 1 (+ fixed $\beta$) \\
+\bottomrule
+\end{tabular}
+\caption{Posterior-mean $\chi^2$ differences relative to $\LCDM$ (reference $\langle\chi^2\rangle = 12647.71$). The penalty is the Gaussian prior on the Planck calibrations. $^{*}$The braided column includes the $+0.40$ \texttt{hi\_class}--\texttt{CLASS} offset, distributed by likelihood as measured. ``Best found'' is the lowest value over the chains and separate minimizer runs; it carries about $\pm1$ of sampling uncertainty. Rows may not add up to the totals by $0.01$--$0.02$ because of rounding.}
+\label{tab:chi2}
+\end{table}
+
+The rational law and $\wowa$ fit about equally well. At the posterior mean the rational law is $0.45$ better, because $\wowa$ pays the expected $\approx\!1$ for its extra constrained parameter. At the best fit $\wowa$ is about $1$--$2$ better. Several estimates of that best-fit gap exist (minimizer, chain minima, mean-based), ranging from $0.5$ to $1.8$, so we do not quote it more precisely. The gain is not driven by one dataset: BAO, supernovae, CamSpec and lensing all contribute. The braided completion gains a further $3.6$ in the mean: $-1.15$ in low-$\ell$ TT, $-0.5$ to $-0.6$ each in low-$\ell$ EE, CamSpec and lensing, $-0.4$ in BAO and supernovae together, and $-0.26$ in the calibration penalty.
+
+\subsection{The equation of state and the crossing redshift}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\linewidth]{fig_wz.pdf}
+\caption{Posterior $68\%$ and $95\%$ bands of $w(z)$ for the rational law (blue, PPF chain) and $\wowa$ (aqua). Grey dashed: $\LCDM$. The markers at the bottom give the $w=-1$ crossing redshifts with $68\%$ intervals. The rational-law interval ($\pm0.007$) is narrower than its marker. The braided chain's $w(z)$ band is not drawn because it is indistinguishable from the PPF band (same background law and nearly the same $a_*^2$ and $\Omega_m$).}
+\label{fig:wz}
+\end{figure}
+
+Figure~\ref{fig:wz} shows the main structural difference between the two descriptions:
+\begin{itemize}
+\item In the rational law the crossing is fixed by $\Omega_m$: $z_c = 0.470 \pm 0.007$. Its band pinches to a narrow neck there.
+\item $\wowa$ crosses at $z_c = 0.36^{+0.08}_{-0.06}$, about $1.3\sigma$ earlier: $10\%$ of its posterior has $z_c \ge 0.470$.
+\item The two agree within $68\%$ below $z \approx 0.3$ and above $z \approx 0.8$. They differ most just above $z \approx 0.4$.
+\item Posterior medians of the curves: $w(0) = -0.842$ (rational) vs $-0.808$ ($\wowa$); $w(1) = -1.131$ vs $-1.166$. The means are in Table~\ref{tab:params}.
+\end{itemize}
+One possible reading is that the data mildly prefer an earlier crossing than the $\Omega_m$ lock allows, and that this is where $\wowa$'s second parameter buys its best-fit edge of $1$--$2$ in $\chi^2$. We have not tested this explanation directly. It does make the crossing redshift the cleanest discriminant between the two: a model-independent reconstruction with DESI's final BAO and Euclid at $z \approx 0.3$--$0.6$ can tell whether the crossing sits near $0.36$ or near $0.47$.
+
+\subsection{Bayesian evidence}
+\label{sec:evidence}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c c c}
+\toprule
+Model & Extra & $\ln B$ vs & $k$-NN & $k$-NN & Method & $\ln B$ vs \\
+ & par. & $\LCDM$ & within & cross & spread & $\wowa$ \\
+\midrule
+$\LCDM$ & 0 & $0$ & -- & -- & -- & $-0.36$ \\
+$\wowa$ (DESI box) & 2 & $+0.36$ & $-0.14$ to $-0.04$ & $+0.66$ to $+0.69$ & $-0.5/+0.3$ & $0$ \\
+Rational, PPF & 1 & $\mathbf{+5.54}$ & $+5.31$ to $+5.34$ & $+5.80$ to $+5.81$ & $-0.23/+0.27$ & $\mathbf{+5.18}$ \\
+Rational, braided$^{*}$ & 1 & $+7.34$ & $+7.26$ to $+7.29$ & $+7.44$ to $+7.49$ & $-0.08/+0.15$ & $+6.97$ \\
+\bottomrule
+\end{tabular}
+\caption{Evidence relative to $\LCDM$ on the identical likelihood stack. The central value is the half-split bias-corrected Gaussian estimate. The $k$-NN columns give the Heavens et al.\ estimator ($k = 2$--$4$) in within-chain and cross-chain mode. $k = 1$ is omitted: on synthetic chains of the same dimension and autocorrelation it was the most biased choice, although Heavens et al.\ recommend it for independent samples. The statistical error (half-split) is about $0.05$. Differences were computed before rounding. $^{*}$Including the $-0.20$ code offset; before the external ISW cost of \S\ref{sec:isw}.}
+\label{tab:evidence}
+\end{table}
+
+Table~\ref{tab:evidence} is the central result:
+\begin{itemize}
+\item \textbf{$\wowa$} gains $\Delta\ln L_{\max} \approx 6.5$ at the best fit and loses about $6.4$ to the Occam factor of a two-parameter box of area $20$. Its net $\ln B = +0.4 \pm 0.4$ is inconclusive ($|\ln B| < 1$). This is consistent with Ong et al.'s $-0.30 \pm 0.19$ \cite{Ong2025,Ong2026}, given the data differences: they use CamSpec on PR3 maps with Planck 2018 lensing, we use PR4 CamSpec with ACT DR6 + PR4 lensing; they use nested sampling, we use MCMC-based estimators. Our $\wowa$ posterior reproduces the published DESI + CMB + DES-Dovekie constraints to $0.1\sigma$, and places $\LCDM$ at $2.97\sigma$ (Gaussian, 2 dof; the published value with the Planck + ACT + SPT CMB combination is $3.2\sigma$).
+\item \textbf{The rational law} gains about the same in fit and pays only $\approx\!0.9$ in Occam factor, because it has a single parameter with a physically fixed range. Its $\ln B = +5.5 \pm 0.3$ over $\LCDM$ and $+5.2$ over $\wowa$ is ``strong'' ($>5$) on the Trotta scale \cite{Trotta2008}.
+\item \textbf{The difference from $\wowa$ is almost entirely Occam.} The rational law is not a better fit than $\wowa$; it is a far more predictive model that fits about as well. Both values were predicted before the $\wowa$ chain was run, from a Laplace estimate of the Occam terms: $\ln B(\wowa) \approx +0.5 \pm 1$ and $\ln B(\text{rational vs } \wowa) \approx +5$.
+\end{itemize}
+
+\subsection{Prior sensitivity}
+\label{sec:prior}
+
+The evidence depends on the priors, so we vary them over the standard alternatives. The $a_*^2$ variations use importance reweighting (relative effective sample size $\ge 0.97$). The $\wowa$ boxes use analytic rescaling, which is valid because the $\wowa$ posterior lies far from every wall: the samples span $w_0 \in [-1.03, -0.59]$, $w_a \in [-1.61, 0.01]$, and $w_0 + w_a \le -0.97$ everywhere.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{l l c}
+\toprule
+Model & Prior & $\ln B$ vs $\LCDM$ \\
+\midrule
+Rational, PPF & flat $a_*^2 \in [0, 0.25]$ (baseline) & $+5.54$ \\
+ & flat $a_*^2$ + trapping cut $a_* \le 0.462$ & $+5.62$ \\
+ & flat $a_* \in [0, 0.5]$ & $+5.14$ \\
+ & flat $a_*$ + trapping cut & $+5.15$ \\
+\midrule
+Rational, braided & flat $a_*^2$ (baseline) & $+7.34$ \\
+ & flat $a_*^2$ + trapping cut & $+7.44$ \\
+ & flat $a_*$ & $+6.93$ \\
+ & flat $a_*$ + trapping cut & $+6.97$ \\
+\midrule
+$\wowa$ & DESI box, $w_0 \in [-3, 1]$, $w_a \in [-3, 2]$ (area 20; baseline) & $+0.36$ \\
+ & DESI box + $w_0 + w_a < 0$ (area 15.5) & $+0.62$ \\
+ & Planck-style, $w_0 \in [-2, 0]$, $w_a \in [-3, 1]$ (area 8) & $+1.28$ \\
+ & Planck-style + $w_0 + w_a < 0$ (area 7.5) & $+1.34$ \\
+\bottomrule
+\end{tabular}
+\caption{Prior sensitivity of the evidence.}
+\label{tab:prior}
+\end{table}
+
+Against $\LCDM$, every choice keeps the rational law above $\ln B = 5$. Against $\wowa$, the least favourable combination (flat $a_*$ for the rational law, the tightest Planck-style box for $\wowa$) gives $5.14 - 1.34 = +3.8$, ``moderate''. Our summary is therefore: \emph{strong under the physically motivated priors, at least moderate under any standard alternative.} Widening the $a_*^2$ prior beyond $0.25$ has no physical meaning, since there is then no horizon. A formal doubling of the prior width would cost $\ln 2 = 0.69$.
+
+\subsection{The braided sector: CMB lensing versus galaxy-ISW}
+\label{sec:isw}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{fig_beta_isw.pdf}
+\caption{(a) Change in $\chi^2$ relative to the PPF treatment, as a function of braiding strength $\beta = c/c_{\min}$, from 25 posterior draws of the $\beta = 1.5$ chain. Cosmological parameters are held fixed, not re-optimized. Violet: ACT DR6 + PR4 lensing (in the likelihood). Green: an approximate unWISE galaxy-ISW $\chi^2$ (external, not in the likelihood). Black: the sum. The lensing gain is complete by $\beta = 1.05$ and flat above it. The weaker lensing gain at $\beta = 1.0$ is most likely numerical: there the minimum scalar sound speed is $c_s^2 \approx 10^{-3}$ at $z \approx 20$, and the per-draw scatter doubles. (b) Galaxy-ISW amplitude relative to $\LCDM$ for the three unWISE samples. Black diamonds: measured amplitudes (Krolewski \& Ferraro \cite{Krolewski2022}, slightly offset in $z$ for visibility). Lines: predictions (bands: $68\%$ over the posterior). The predictions use Gaussian $dN/dz$ stand-ins centred at $z = 0.6, 1.1, 1.5$ (widths $0.25, 0.35, 0.45$), no magnification term and diagonal errors.}
+\label{fig:isw}
+\end{figure}
+
+The braided treatment changes the perturbations but not the background. Its extra fit in the marginalized posterior (Table~\ref{tab:chi2}) is spread out: low-$\ell$ TT $-1.15$, low-$\ell$ EE $-0.59$, CamSpec $-0.59$ and lensing only $-0.52$ relative to PPF. This differs from the fixed-parameter lensing gain of $-2.7$ in Fig.~\ref{fig:isw}(a), and the difference has a simple reading. Fig.~\ref{fig:isw}(a) holds the parameters at the braided posterior, which has lower $\ln(10^{10}A_s)$ ($3.033$ vs $3.044$) and lower $\tau$ ($0.052$ vs $0.056$); there, switching braiding off costs $2.7$ in lensing. In the free fits, the PPF posterior recovers most of that lensing by keeping $A_s$ higher. The braided growth boost instead lets the posterior lower $A_s$ and $\tau$ without losing the lensing fit, and the gain is cashed out mostly in the low-$\ell$ spectra. Braiding also suppresses the late ISW contribution to the large-scale TT power. This is our interpretation of the per-likelihood shifts, not a separate test. Two features of Fig.~\ref{fig:isw} matter for interpreting it:
+\begin{enumerate}
+\item \textbf{The lensing gain saturates.} At fixed parameters (Fig.~\ref{fig:isw}a), relative to PPF, the lensing $\chi^2$ improves by $2.7$ already at $\beta = 1.05$, and stays flat to $0.1$ up to $\beta = 1.5$. The gain comes from the braided perturbation sector itself, not from the size of the braiding.
+\item \textbf{The galaxy-ISW amplitude falls with redshift and with $\beta$.} The unbraided background raises galaxy-ISW slightly at $z \lesssim 1$ (by $1$--$4\%$). Braiding slows the decay of the Weyl potential at $z \gtrsim 0.7$. For the $\beta = 1.5$ chain, in bias-normalized units relative to $\LCDM$:
+\begin{itemize}
+\item at low redshift the suppression is mild: $0.98$, $0.93$, $0.83$ at $z = 0.1$, $0.3$, $0.5$;
+\item in the unWISE-like windows it is larger: $0.80$, $0.58$, $0.45$ at $z = 0.6$, $1.1$, $1.5$;
+\item at $\beta = 1.05$ it becomes $0.97$, $0.80$, $0.63$.
+\end{itemize}
+The correlation keeps its sign in essentially all posterior draws (one tail draw at $a_*^2 = 0.246$ has a mixed-sign cross-spectrum in one bin).
+\end{enumerate}
+
+Against the three unWISE amplitudes \cite{Krolewski2022}, the approximate $\chi^2$ is $0.70$ for $\LCDM$, $0.9$ for PPF, $1.7$ at $\beta = 1.05$ and $3.0$ at $\beta = 1.5$. All are acceptable fits to three points; relative to $\LCDM$ the braided model is disfavoured by $\Delta\chi^2 \approx 1.0$--$2.3$, i.e.\ by $\sim$1--1.5$\sigma$ at most. Folding it in as $\Delta\ln B \approx -\Delta\chi^2/2$:
+\begin{itemize}
+\item PPF: $\approx\!-0.1$;
+\item braided at $\beta = 1.5$: $\approx\!-1.1$; at $\beta \approx 1.05$: $\approx\!-0.5$;
+\item with this and the least favourable priors: PPF $\approx +5.0$ and braided $\approx +5.8$ against $\LCDM$; $\approx +3.7$ and $\approx +4.5$ against the tightest $\wowa$ box.
+\end{itemize}
+These ISW numbers are an external, post-hoc approximation with stand-in redshift distributions. A proper unWISE cross-correlation likelihood with the measured $dN/dz$ is left for future work. So is a braided chain at $\beta \approx 1.05$--$1.1$, which should keep the lensing gain at a smaller ISW cost.
+
+% ==============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the evidence does and does not show}
+\label{sec:lookelsewhere}
+
+The Bayes factor rewards the rational law for predicting, with one bounded parameter, what $\wowa$ fits with two. Three caveats limit how far this goes.
+
+\paragraph{1. The form was chosen after seeing data.} The v2 law and the rational law share the crossing condition and the crossing slope. However, the rational form itself was adopted after compressed fits of several variants (Table~\ref{tab:history}), and Table~\ref{tab:evidence} conditions on that choice. A crude trials correction, $\ln N$ for $N \approx 4$ forms considered (v1 linear, v2 depth, capped, rational), costs $\approx\!1.4$. That would leave the rational law at $\ln B \approx +4.1$ over $\LCDM$ (baseline priors) and $\approx +2.4$ over $\wowa$ in the least favourable case. This correction is heuristic. We state it so that readers can weigh it; we do not claim it is the right penalty. The cleanest remedy is prospective: the crossing redshift and the bound $w \ge -1 - 2a_*^2$ (\S\ref{sec:predictions}) are now fixed in advance.
+
+\paragraph{2. The prior range comes from a picture that is not derived.} The range $a_*^2 \in [0, 1/4]$ is the horizon-existence condition of the motivating geometry. If that geometry is dropped, $a_*^2$ becomes an ordinary amplitude, and its prior range is a choice. The Occam factor then scales with that choice. Nor is the Occam advantage over $\wowa$ unique to Eq.~(\ref{eq:wrat}): other smooth one-parameter laws that cross $w = -1$ near $z \approx 0.45$ (for example, $\wowa$ with $w_a$ tied to $w_0$ so that it crosses there) can fit the background comparably well and, under a comparably narrow prior, would earn a similar Occam factor. What is specific to the rational law is that its crossing redshift follows from $\Omega_m$ rather than being fitted or imposed, that its ceiling $a_*^2 \le 1/4$ comes from the motivating geometry rather than being chosen freely, and that its bounded shape fixes a testable high-redshift floor, $w \ge -1 - 2a_*^2$.
+
+\paragraph{3. The braided evidence rests on a modelling choice and an external approximation.} The family $\alpha_B \propto \Omega_{\rm DE}$, the fixed margin $\beta = 1.5$, and the assumption that the \texttt{hi\_class}--\texttt{CLASS} offset is model-independent are all choices. The ISW cost is approximate. We regard the PPF evidence as the headline and the braided value as indicative.
+
+\subsection{Limitations}
+\begin{itemize}
+\item No first-principles derivation: no Lagrangian is known that produces Eq.~\eqref{eq:wrat}, and the unity lock $\Omega_m(1+z_c)^3 = 1$ is a coincidence without one.
+\item The braided family is one slice of Horndeski space; other $G_3$ profiles or a running Planck mass were not sampled.
+\item The non-linear power spectrum uses HMcode-2020 for every model. For the braided model it is applied to the braided linear spectrum without a modified-gravity calibration, which affects mainly the small-scale lensing power.
+\item Only one supernova sample (DES-Dovekie) is used in the MCMC. Earlier compressed tests with Pantheon+ and Union3 gave the same sign and similar size (Table~\ref{tab:history}).
+\item The neutrino mass is fixed at $0.06$\,eV; letting it vary is not tested.
+\item Growth-rate data ($f\sigma_8$) are not included.
+\end{itemize}
+
+% ==============================================================================
+\section{Predictions and Falsification}
+\label{sec:predictions}
+
+The following predictions are fixed by the posteriors above:
+\begin{enumerate}
+\item \textbf{Locked crossing.} $w = -1$ at $z_c = \Omega_m^{-1/3} - 1 = 0.470 \pm 0.007$. A model-independent reconstruction that finds no crossing, or a crossing incompatible with $z \approx 0.47$ at high significance, falsifies the law.
+\item \textbf{Bounded phantom phase.} $w(z) \ge -1 - 2a_*^2 \approx -1.30 \pm 0.08$ at all redshifts. The dark-energy density peaks at $z_c$, at $1.10\,\rho_{\rm DE,0}$, and falls as $(1+z)^{-6a_*^2}$ above it.
+\item \textbf{Present and future.} $w_0 = -0.84 \pm 0.04$, rising towards $-1 + 2a_*^2 = -0.70 \pm 0.08$: permanent but weakening acceleration.
+\item \textbf{Braided completion only.} Galaxy-ISW suppression growing with redshift. Relative to $\LCDM$, about $0.8$ at $z = 1.1$ and $0.6$ at $z = 1.5$ for the smallest stable braiding margin ($\beta = 1.05$), and $0.58$ and $0.45$ at $\beta = 1.5$. Near-$\LCDM$ values at $z \lesssim 0.3$. Tomographic galaxy-ISW with DESI and Euclid samples at $z \gtrsim 1$ tests this directly.
+\item \textbf{Growth.} $S_8 = 0.825 \pm 0.008$, higher than in $\LCDM$ ($0.814$) on the same data.
+\end{enumerate}
+
+% ==============================================================================
+\section{Reproducibility}
+\label{sec:repro}
+
+All results come from the companion repository (release tag \texttt{v3.0}). Code, configuration files, patches against the public codes, covariance matrices and analysis reports are in the git tree; the final chains and the full modified source trees are archived with the v3.0 release and its Zenodo record:
+\begin{center}\url{https://github.com/svobodapetr007/horizon-vortex-cosmology}\end{center}
+The main scripts are:
+\begin{itemize}
+\item \texttt{vortex\_pr4act.py} --- likelihood stack and model definitions;
+\item \texttt{vortex\_pr4act\_mcmc.py} --- chain driver;
+\item \texttt{vortex\_hiclass\_cobaya.py} --- \texttt{hi\_class} bridge with dynamic braiding;
+\item \texttt{vortex\_mcmc\_final.py}, \texttt{vortex\_mcmc\_rfloor.py} --- convergence analysis and the perfect-mixing floor;
+\item \texttt{vortex\_mcmc\_replay.py} --- replay validation;
+\item \texttt{vortex\_knn\_evidence.py}, \texttt{vortex\_knn\_synthetic.py} --- evidence estimators and their synthetic test;
+\item \texttt{vortex\_hiclass\_offset\_lcdm.py} --- code offset;
+\item \texttt{vortex\_beta\_scan.py}, \texttt{vortex\_isw\_tg\_posterior.py} --- braiding scan and galaxy-ISW;
+\item \texttt{vortex\_v3\_figures.py} --- all figures;
+\item \texttt{vortex\_check\_v3.py} --- recomputes the 92 numbers quoted in this paper from the chains and checks them against the text.
+\end{itemize}
+The modified \texttt{CLASS} v3.4.2 adds the dark-energy equation of state of Eq.~\eqref{eq:wrat} as a fluid option (\texttt{vtx\_form = 1}), together with research options that are switched off in every run reported here. The modified \texttt{hi\_class} adds the same background (\texttt{expansion\_model = depth}, \texttt{depth\_form\_smg = 1}). A dated research log, also in the git tree, records every test in this paper, including the negative results and the corrections made along the way.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{DESI2025}
+DESI Collaboration (M.~Abdul-Karim et al.), ``DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints,'' \emph{Phys.\ Rev.\ D} \textbf{112} (2025) 083515, \texttt{arXiv:2503.14738 [astro-ph.CO]}.
+
+\bibitem{Chevallier2001}
+M.~Chevallier and D.~Polarski, ``Accelerating Universes with Scaling Dark Matter,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{10} (2001) 213, \texttt{arXiv:gr-qc/0009008}.
+
+\bibitem{Linder2003}
+E.~V.~Linder, ``Exploring the Expansion History of the Universe,'' \emph{Phys.\ Rev.\ Lett.} \textbf{90} (2003) 091301, \texttt{arXiv:astro-ph/0208512}.
+
+\bibitem{DESDovekie2025}
+B.~Popovic et al.\ (DES Collaboration), ``The Dark Energy Survey Supernova Program: A Reanalysis of Cosmology Results and Evidence for Evolving Dark Energy with an Updated Type Ia Supernova Calibration,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{548} (2026) stag632, \texttt{arXiv:2511.07517 [astro-ph.CO]}.
+
+\bibitem{Ong2025}
+D.~D.~Y.~Ong, D.~Yallup, and W.~Handley, ``A Bayesian Perspective on Evidence for Evolving Dark Energy,'' \texttt{arXiv:2511.10631 [astro-ph.CO]} (2025).
+
+\bibitem{Ong2026}
+D.~D.~Y.~Ong, D.~Yallup, and W.~Handley, ``The Bayesian view of DESI DR2 with unimpeded: Evidence and tension in a combined analysis with CMB and supernovae across cosmological models,'' \texttt{arXiv:2603.05472 [astro-ph.CO]} (2026).
+
+\bibitem{Rosenberg2022}
+E.~Rosenberg, S.~Gratton, and G.~Efstathiou, ``CMB power spectra and cosmological parameters from Planck PR4 with CamSpec,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{517} (2022) 4620, \texttt{arXiv:2205.10869 [astro-ph.CO]}.
+
+\bibitem{PlanckNPIPE2020}
+Planck Collaboration (Y.~Akrami et al.), ``Planck intermediate results. LVII. Joint Planck LFI and HFI data processing,'' \emph{Astron.\ Astrophys.} \textbf{643} (2020) A42, \texttt{arXiv:2007.04997 [astro-ph.CO]}.
+
+\bibitem{Madhavacheril2024}
+M.~S.~Madhavacheril et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: DR6 Gravitational Lensing Map and Cosmological Parameters,'' \emph{Astrophys.\ J.} \textbf{962} (2024) 113, \texttt{arXiv:2304.05203 [astro-ph.CO]}.
+
+\bibitem{Qu2024}
+F.~J.~Qu et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: A Measurement of the DR6 CMB Lensing Power Spectrum and Its Implications for Structure Growth,'' \emph{Astrophys.\ J.} \textbf{962} (2024) 112, \texttt{arXiv:2304.05202 [astro-ph.CO]}.
+
+\bibitem{Carron2022}
+J.~Carron, M.~Mirmelstein, and A.~Lewis, ``CMB lensing from Planck PR4 maps,'' \emph{JCAP} \textbf{09} (2022) 039, \texttt{arXiv:2206.07773 [astro-ph.CO]}.
+
+\bibitem{Trotta2008}
+R.~Trotta, ``Bayes in the sky: Bayesian inference and model selection in cosmology,'' \emph{Contemp.\ Phys.} \textbf{49} (2008) 71, \texttt{arXiv:0803.4089 [astro-ph]}.
+
+\bibitem{Myers1986}
+R.~C.~Myers and M.~J.~Perry, ``Black Holes in Higher Dimensional Space-Times,'' \emph{Annals Phys.} \textbf{172} (1986) 304.
+
+\bibitem{Kunduri2006}
+H.~K.~Kunduri, J.~Lucietti, and H.~S.~Reall, ``Gravitational perturbations of higher dimensional rotating black holes: Tensor perturbations,'' \emph{Phys.\ Rev.\ D} \textbf{74} (2006) 084021, \texttt{arXiv:hep-th/0606076}.
+
+\bibitem{Vikman2005}
+A.~Vikman, ``Can dark energy evolve to the phantom?'' \emph{Phys.\ Rev.\ D} \textbf{71} (2005) 023515, \texttt{arXiv:astro-ph/0407107}.
+
+\bibitem{Deffayet2010}
+C.~Deffayet, O.~Pujolas, I.~Sawicki, and A.~Vikman, ``Imperfect Dark Energy from Kinetic Gravity Braiding,'' \emph{JCAP} \textbf{10} (2010) 026, \texttt{arXiv:1008.0048 [hep-th]}.
+
+\bibitem{Hu2007}
+W.~Hu and I.~Sawicki, ``A Parameterized Post-Friedmann Framework for Modified Gravity,'' \emph{Phys.\ Rev.\ D} \textbf{76} (2007) 104043, \texttt{arXiv:0708.1190 [astro-ph]}.
+
+\bibitem{Fang2008}
+W.~Fang, W.~Hu, and A.~Lewis, ``Crossing the Phantom Divide with Parameterized Post-Friedmann Dark Energy,'' \emph{Phys.\ Rev.\ D} \textbf{78} (2008) 087303, \texttt{arXiv:0808.3125 [astro-ph]}.
+
+\bibitem{Zumalacarregui2017}
+M.~Zumalac\'arregui, E.~Bellini, I.~Sawicki, J.~Lesgourgues, and P.~G.~Ferreira, ``\mbox{hi\textunderscore class}: Horndeski in the Cosmic Linear Anisotropy Solving System,'' \emph{JCAP} \textbf{08} (2017) 019, \texttt{arXiv:1605.06102 [astro-ph.CO]}.
+
+\bibitem{BelliniSawicki2014}
+E.~Bellini and I.~Sawicki, ``Maximal freedom at minimum cost: linear large-scale structure in general modifications of gravity,'' \emph{JCAP} \textbf{07} (2014) 050, \texttt{arXiv:1404.3713 [astro-ph.CO]}.
+
+\bibitem{Torrado2021}
+J.~Torrado and A.~Lewis, ``Cobaya: Code for Bayesian Analysis of hierarchical physical models,'' \emph{JCAP} \textbf{05} (2021) 057, \texttt{arXiv:2005.05290 [astro-ph.IM]}.
+
+\bibitem{Planck2020Likelihood}
+Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A5, \texttt{arXiv:1907.12875 [astro-ph.CO]}.
+
+\bibitem{Mead2021}
+A.~Mead, S.~Brieden, T.~Tr\"oster, and C.~Heymans, ``HMcode-2020: improved modelling of non-linear cosmological power spectra with baryonic feedback,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{502} (2021) 1401, \texttt{arXiv:2009.01858 [astro-ph.CO]}.
+
+\bibitem{Lewis2013}
+A.~Lewis, ``Efficient sampling of fast and slow cosmological parameters,'' \emph{Phys.\ Rev.\ D} \textbf{87} (2013) 103529, \texttt{arXiv:1304.4473 [astro-ph.CO]}.
+
+\bibitem{Lesgourgues2011}
+J.~Lesgourgues, ``The Cosmic Linear Anisotropy Solving System (CLASS) I: Overview,'' \texttt{arXiv:1104.2932 [astro-ph.IM]} (2011).
+
+\bibitem{Blas2011}
+D.~Blas, J.~Lesgourgues, and T.~Tram, ``The Cosmic Linear Anisotropy Solving System (CLASS) II: Approximation schemes,'' \emph{JCAP} \textbf{07} (2011) 034, \texttt{arXiv:1104.2933 [astro-ph.CO]}.
+
+\bibitem{GelmanRubin1992}
+A.~Gelman and D.~B.~Rubin, ``Inference from Iterative Simulation Using Multiple Sequences,'' \emph{Statist.\ Sci.} \textbf{7} (1992) 457.
+
+\bibitem{BrooksGelman1998}
+S.~P.~Brooks and A.~Gelman, ``General Methods for Monitoring Convergence of Iterative Simulations,'' \emph{J.\ Comput.\ Graph.\ Stat.} \textbf{7} (1998) 434.
+
+\bibitem{Heavens2017}
+A.~Heavens, Y.~Fantaye, A.~Mootoovaloo, H.~Eggers, Z.~Hosenie, S.~Kroon, and E.~Sellentin, ``Marginal Likelihoods from Monte Carlo Markov Chains,'' \texttt{arXiv:1704.03472 [stat.CO]} (2017).
+
+\bibitem{DESY3_3x2pt}
+DES Collaboration (T.~M.~C.~Abbott et al.), ``Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing,'' \emph{Phys.\ Rev.\ D} \textbf{105} (2022) 023520, \texttt{arXiv:2105.13549 [astro-ph.CO]}.
+
+\bibitem{KiDSLegacy2025}
+A.~H.~Wright et al., ``KiDS-Legacy: Cosmological constraints from cosmic shear with the complete Kilo-Degree Survey,'' \emph{Astron.\ Astrophys.} \textbf{703} (2025) A158, \texttt{arXiv:2503.19441 [astro-ph.CO]}.
+
+\bibitem{Krolewski2022}
+A.~Krolewski and S.~Ferraro, ``The Integrated Sachs Wolfe effect: unWISE and Planck constraints on Dynamical Dark Energy,'' \emph{JCAP} \textbf{04} (2022) 033, \texttt{arXiv:2110.13959 [astro-ph.CO]}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,59 @@
+ratbraid: 4 chains, 50 % burn-in; rows [2766, 2760, 2755, 2773], weight [9796, 10075, 9779, 9623]
+
+1. per-parameter inter-chain R-1 (var of chain means / mean within-chain var):
+   n_217        0.0074
+   n_143x217    0.0071
+   theta_s_100  0.0066
+   A_planck     0.0062
+   calEE        0.0051
+   n_s          0.0046
+   amp_217      0.0045
+   amp_143x217  0.0043
+   calTE        0.0041
+   amp_143      0.0036
+   vtx_s        0.0030
+   n_143        0.0026
+   omega_b      0.0020
+   omega_cdm    0.0019
+   logA         0.0007
+   tau_reio     0.0004
+   multivariate R-1 all sampled   (16): 0.0286   worst direction: tau_reio -1.00, logA +0.92, n_143x217 -0.83, A_planck -0.49, n_143 +0.32
+   multivariate R-1 cosmology     ( 7): 0.0133   worst direction: logA -1.00, tau_reio +0.97, theta_s_100 +0.89, n_s -0.71, omega_b -0.20
+   multivariate R-1 foregrounds   ( 6): 0.0132   worst direction: n_143x217 +1.00, amp_143 +0.52, n_143 -0.48, amp_143x217 -0.38, amp_217 +0.31
+   multivariate R-1 calibrations  ( 3): 0.0098   worst direction: A_planck -1.00, calEE +0.76, calTE +0.29
+
+2. per-chain weighted mean chi2 (and its spread across chains):
+   minuslogpost                                    6304.07    6304.30    6304.48    6304.30   max-min 0.41
+   chi2__BAO                                          9.29       9.30       9.29       9.31   max-min 0.02
+   chi2__CMB                                      10972.13   10972.34   10972.87   10972.53   max-min 0.74
+   chi2__SN                                        1630.78    1630.84    1630.73    1630.69   max-min 0.16
+   chi2                                           12632.15   12632.52   12632.85   12632.47   max-min 0.70
+   chi2__planck_2018_lowl.TT                         21.86      21.86      21.80      21.83   max-min 0.06
+   chi2__planck_2018_lowl.EE                        396.44     396.57     396.56     396.46   max-min 0.14
+   chi2__planck_NPIPE_highl_CamSpec.TTTEEE        10553.84   10553.91   10554.51   10554.23   max-min 0.67
+   chi2__act_dr6_lenslike.ACTDR6LensLike             19.95      20.03      19.96      19.94   max-min 0.09
+   chi2__bao.desi_dr2.desi_bao_all                    9.29       9.30       9.29       9.31   max-min 0.02
+   chi2__sn.desdovekie                             1630.78    1630.84    1630.73    1630.69   max-min 0.16
+
+3. posteriors (combined; mean, 68 %, 95 %, 99 % upper):
+   vtx_s        0.14861  68 %: 0.10930 - 0.18820   95 %: 0.07141 - 0.22524   99 % upper 0.23560
+   H0           67.16305  68 %: 66.81758 - 67.50828   95 %: 66.53418 - 67.85063   99 % upper 67.97833
+   omega_cdm    0.11846  68 %: 0.11782 - 0.11909   95 %: 0.11723 - 0.11966   99 % upper 0.11990
+   omega_b      0.02229  68 %: 0.02217 - 0.02242   95 %: 0.02205 - 0.02254   99 % upper 0.02258
+   logA         3.03302  68 %: 3.02099 - 3.04529   95 %: 3.00838 - 3.05784   99 % upper 3.06265
+   n_s          0.96653  68 %: 0.96321 - 0.96984   95 %: 0.96032 - 0.97282   99 % upper 0.97403
+   tau_reio     0.05188  68 %: 0.04534 - 0.05845   95 %: 0.03870 - 0.06541   99 % upper 0.06788
+   theta_s_100  1.04183  68 %: 1.04161 - 1.04205   95 %: 1.04138 - 1.04228   99 % upper 1.04236
+   sigma8       0.80726  68 %: 0.80256 - 0.81210   95 %: 0.79745 - 0.81685   99 % upper 0.81868
+   rs_drag      147.59379  68 %: 147.39966 - 147.78743   95 %: 147.21777 - 147.95908   99 % upper 148.02883
+   Omega_m      0.31348  68 %: 0.30915 - 0.31775   95 %: 0.30514 - 0.32146   99 % upper 0.32289
+   S8           0.82518  68 %: 0.81762 - 0.83277   95 %: 0.81003 - 0.84010   99 % upper 0.84277
+   a_star       0.38194  68 %: 0.33061 - 0.43382   95 %: 0.26724 - 0.47459   99 % upper 0.48538
+   P(a*^2 < 0.01) = 0.0000
+   P(a*^2 < 0.02) = 0.0000
+   P(a*^2 < 0.05) = 0.0032
+   P(a* > 0.462) = 0.0536;  P(a*^2 > 0.224) [c = 0.35 wall] = 0.0273
+   min a*^2 sampled 0.01377; weight with a*^2 in [0.2375, 0.25]: 0.0073
+   best sample: -lnpost 6297.182 at a*^2 = 0.1513
+
+4. wrote planck_runs/mcmc/ratbraid_final.covmat (16 params) and ratbraid_final_samples.txt (11054 rows)

@@ -1,0 +1,18 @@
+1) Data-driven determinant/finite-sample bias: half-split extrapolation lnZ_corr = 2 lnZ_full - mean(lnZ_halves)
+  lcdm      full -6359.474  halves -6359.587  bias_est -0.113/2 -> full-sample bias -0.113   corrected -6359.361
+  ratppf    full -6353.930  halves -6353.980  bias_est -0.049/2 -> full-sample bias -0.049   corrected -6353.881
+  ratbraid  full -6351.933  halves -6351.979  bias_est -0.046/2 -> full-sample bias -0.046   corrected -6351.887
+  lnB ratppf: raw +5.544  bias-corrected +5.480
+  lnB ratbraid: raw +7.341  bias-corrected +7.274
+
+2) Synthetic truncation: N(0,I_16) with x0 < 2.3 (exact lnZ = ln Phi(2.3) = -0.0108), iid N=40000, 4 seeds
+  seed 0: lnZ_Gauss -0.0035  error +0.0073
+  seed 1: lnZ_Gauss -0.0034  error +0.0074
+  seed 2: lnZ_Gauss -0.0032  error +0.0075
+  seed 3: lnZ_Gauss -0.0029  error +0.0079
+
+3) Savage-Dickey feasibility
+  ratppf: min a*^2 sampled 0.0008; P(a*^2<0.02) 0.00118; P(<0.04) 0.0058; wall at +2.30 sd (Gaussian tail 0.0108)
+     Gaussian-extrapolated Savage-Dickey (marginal N(0.1510,0.0431) at 0): lnB_SD = +5.29  (density at 0 is 3.5 sd out: extrapolation, not a measurement)
+  ratbraid: min a*^2 sampled 0.0024; P(a*^2<0.02) 0.00014; P(<0.04) 0.0015; wall at +2.59 sd (Gaussian tail 0.0048)
+     Gaussian-extrapolated Savage-Dickey (marginal N(0.1485,0.0391) at 0): lnB_SD = +6.26  (density at 0 is 3.8 sd out: extrapolation, not a measurement)

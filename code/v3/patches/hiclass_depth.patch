@@ -1,0 +1,108 @@
+diff --git a/gravity_smg/gravity_models_smg.c b/gravity_smg/gravity_models_smg.c
+index c27707e..cfd08b0 100644
+--- a/gravity_smg/gravity_models_smg.c
++++ b/gravity_smg/gravity_models_smg.c
+@@ -541,6 +541,19 @@ int gravity_models_expansion_properties_smg(
+     class_read_list_of_doubles("expansion_smg",pba->parameters_smg,pba->parameters_size_smg);
+   }
+ 
++  if (strcmp(string1,"depth") == 0) {
++    /* vortex depth law, as the VTX fluid of the patched CLASS:
++       w = -1 + 3 tanh(s (k - Om a^-3) / 3), Om = Omega0_b + Omega0_cdm + Omega0_ncdm_tot;
++       expansion_smg = Omega_smg, s, k */
++    pba->expansion_model_smg = depth;
++    flag2=_TRUE_;
++    pba->parameters_size_smg = 3;
++    pba->rho_evolution_smg=_TRUE_;
++    class_read_list_of_doubles("expansion_smg",pba->parameters_smg,pba->parameters_size_smg);
++    class_read_double("depth_cap_smg",pba->depth_cap_smg);
++    class_read_int("depth_form_smg",pba->depth_form_smg);
++  }
++
+   if (strcmp(string1,"wede") == 0) {
+     //ILSWEDE
+     pba->expansion_model_smg = wede;
+@@ -776,6 +789,16 @@ int gravity_models_get_back_par_smg(
+ 
+   }
+ 
++  else if (pba->expansion_model_smg == depth){
++
++    double s_v = pba->parameters_smg[1], k_v = pba->parameters_smg[2];
++    double Om_v = pba->Omega0_b + pba->Omega0_cdm + pba->Omega0_ncdm_tot;
++    if (pba->depth_form_smg == 1) { double uu = Om_v/(a*a*a); pvecback[pba->index_bg_w_smg] = -1. + 2.*s_v*(k_v - uu)/(k_v + uu); }
++    else pvecback[pba->index_bg_w_smg] = -1. + pba->depth_cap_smg*tanh(s_v*(k_v - Om_v/(a*a*a))/pba->depth_cap_smg);
++    pvecback[pba->index_bg_rho_smg] = pvecback_B[pba->index_bi_rho_smg];
++    pvecback[pba->index_bg_p_smg] = pvecback[pba->index_bg_w_smg] * pvecback[pba->index_bg_rho_smg];
++  }
++
+   else if (pba->expansion_model_smg == wede){
+ 
+     //Doran-Robbers model astro-ph/0601544
+@@ -1193,6 +1216,19 @@ int gravity_models_initial_conditions_smg(
+ 	    double rho_smg_today = Omega_const_smg * pow(pba->H0,2);
+ 	    double integral_smg = 3.*((1.+ wi)*log(1./a) + (wi-wf)*(a-1.));
+ 	    pvecback_integration[pba->index_bi_rho_smg] = rho_smg_today * exp(integral_smg);
++	  }
++		else if (pba->expansion_model_smg == depth) {
++	    /* int_{ln a}^0 3 (1 + w) dln a, Simpson, as in the patched CLASS (VTX) */
++	    double s_v = pba->parameters_smg[1], k_v = pba->parameters_smg[2];
++	    double Om_v = pba->Omega0_b + pba->Omega0_cdm + pba->Omega0_ncdm_tot;
++	    int n, N = 20000;
++	    double u0 = log(a), du = -u0/N, sum = 0.;
++	    for (n = 0; n <= N; n++) {
++	      double uu = Om_v*exp(-3.*(u0 + n*du));
++	      double f = (pba->depth_form_smg == 1) ? 6.*s_v*(k_v - uu)/(k_v + uu) : 3.*pba->depth_cap_smg*tanh(s_v*(k_v - uu)/pba->depth_cap_smg);
++	      sum += ((n == 0 || n == N) ? 1. : ((n % 2) ? 4. : 2.)) * f;
++	    }
++	    pvecback_integration[pba->index_bi_rho_smg] = pba->parameters_smg[0]*pow(pba->H0,2) * exp(sum*du/3.);
+ 	  }
+ 		else {
+ 	  	pvecback_integration[pba->index_bi_rho_smg] = pvecback[pba->index_bg_rho_smg];
+@@ -1319,6 +1355,11 @@ int gravity_models_print_stdout_smg(
+ 	       pba->parameters_smg[0],pba->parameters_smg[1],pba->parameters_smg[2]);
+       break;
+ 
++      case depth:
++        printf("Parameterized model with vortex depth-law expansion \n");
++        printf("-> Omega_smg = %f, s = %f, k = %f \n",pba->parameters_smg[0],pba->parameters_smg[1],pba->parameters_smg[2]);
++      break;
++
+       case wede:    //ILSWEDE
+         printf("Parameterized model with variable EoS + Early DE \n");
+         printf("-> Omega_smg = %f, w = %f, Omega_e = %f \n",pba->parameters_smg[0],pba->parameters_smg[1],pba->parameters_smg[2]);
+diff --git a/gravity_smg/input_smg.c b/gravity_smg/input_smg.c
+index f7fb881..cbcf309 100644
+--- a/gravity_smg/input_smg.c
++++ b/gravity_smg/input_smg.c
+@@ -324,6 +324,8 @@ int input_default_params_smg(
+ 
+   pba->gravity_model_smg = propto_omega; /* gravitational model */
+   pba->expansion_model_smg = lcdm; /*expansion model (only for parameterizations*/
++  pba->depth_cap_smg = 3.;
++  pba->depth_form_smg = 0;
+   pba->Omega0_smg = 0.; /* Scalar field defaults */
+   pba->M2_today_smg = 1.; //*Planck mass today*/
+   pba->M2_tuning_smg = _FALSE_; //* Tune Planck mass?*/
+diff --git a/include/background.h b/include/background.h
+index 564ddb4..49e3a59 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -28,7 +28,7 @@ enum gravity_model {propto_omega, propto_scale,
+ 
+ /** parameterized expansion, only for non-self consistent Horndeski theories (_smg) */
+ 
+-enum expansion_model {lcdm, wowa, wowa_w, wede};
++enum expansion_model {lcdm, wowa, wowa_w, wede, depth};
+ 
+ /** list of possible parametrizations of the varying fundamental constants */
+ 
+@@ -150,6 +150,8 @@ struct background
+   enum gravity_model gravity_model_smg; /** Horndeski model */
+   //   enum gravity_model_subclass gravity_submodel_smg; /** Horndeski model */
+   enum expansion_model expansion_model_smg; /* choice of expansion rate */
++  int depth_form_smg; /* depth law: 0 = tanh-capped (default), 1 = rational w = -1 + 2 s (k - u)/(k + u) */
++  double depth_cap_smg; /* depth law: high-z cap Delta in w = -1 + Delta tanh(x / Delta) (default 3, as the patched CLASS) */
+ 
+   short initial_conditions_set_smg; /* whether IC have been established. For printing and information */
+   short parameters_tuned_smg; /* whether model has been tuned. For doing stability tests, etc... */

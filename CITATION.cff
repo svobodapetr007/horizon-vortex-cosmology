@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "The 4D-to-3D Horizon Vortex Cosmology. Version 2: A One-Parameter Depth Law for Dynamical Dark Energy, Full-Planck Verification, and Constraints on the Geometric Interpretation"
+title: "A One-Parameter Bounded Phantom-Crossing Dark-Energy Law Confronted with Planck PR4, ACT DR6 Lensing, DESI DR2 and DES-Dovekie (The 4D-to-3D Horizon Vortex Cosmology, Version 3)"
 authors:
   - family-names: Svoboda
     given-names: Petr
 type: software
-version: "2.1"
+version: "3.0"
 doi: 10.5281/zenodo.24246983   # concept DOI: resolves to the latest version
-date-released: 2026-11-25
+date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/svobodapetr007/horizon-vortex-cosmology"
 keywords:

@@ -1,0 +1,11 @@
+ISW-lensing proxy C_l^Tphi (l = 2-100) over 100 Chain 2 posterior draws (weighted resampling)
+  a*^2                         mean 0.145  median 0.142  68 %: 0.109-0.180  95 %: 0.084-0.229
+  c                            mean 0.382  median 0.381  68 %: 0.310-0.453  95 %: 0.251-0.532
+  A_braid/PPF (same params)    mean 0.650  median 0.652  68 %: 0.573-0.729  95 %: 0.480-0.786
+  A_braid/LCDM ref             mean 0.614  median 0.621  68 %: 0.535-0.692  95 %: 0.433-0.765
+  A_PPF/LCDM ref               mean 0.946  median 0.944  68 %: 0.924-0.966  95 %: 0.899-0.987
+  band l=2-10 braid/PPF        mean 0.781  median 0.782  68 %: 0.728-0.835  95 %: 0.666-0.873
+  band l=11-30 braid/PPF       mean 0.661  median 0.663  68 %: 0.584-0.741  95 %: 0.490-0.797
+  band l=31-100 braid/PPF      mean 0.590  median 0.593  68 %: 0.503-0.681  95 %: 0.392-0.747
+  sign of braided C_l^Tphi over l = 2-100: +: 100
+  corr(A_braid/LCDM, a*^2) = -0.98

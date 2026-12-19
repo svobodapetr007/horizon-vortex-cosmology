@@ -1,0 +1,32 @@
+[output] Output to be read-from/written-into folder 'planck_runs/pr4act', with prefix 'desdovekie_braid03'
+[classy] `classy` module loaded successfully from /Users/petrsvoboda/Vortex_theory/vortex_cosmology_test/.venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/Users/petrsvoboda/Vortex_theory/vortex_cosmology_test/.venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[minimize] *WARNING* This run has been SEEDED with seed 3
+[minimize] Initializing
+[minimize] Run 1/2 will start from random initial point:
+[minimize] {'logA': np.float64(3.043256538904361), 'n_s': np.float64(0.9662436898065867), 'H0': np.float64(67.93878942333666), 'omega_b': np.float64(0.022491317322808443), 'omega_cdm': np.float64(0.11949173103436228), 'tau_reio': np.float64(0.05443396155911532), 'vtx_s': np.float64(0.11384209025345281), 'A_planck': np.float64(0.9996823736407987), 'amp_143': np.float64(10.743919058263977), 'amp_217': np.float64(20.77958793705966), 'amp_143x217': np.float64(10.5561067243687), 'n_143': np.float64(1.3401168623308786), 'n_217': np.float64(0.9504799836655757), 'n_143x217': np.float64(0.9489772945520061), 'calTE': np.float64(1.0032946959256046), 'calEE': np.float64(1.0021901954167094)}
+[minimize] Run 2/2 will start from random initial point:
+[minimize] {'logA': np.float64(3.0418280621224447), 'n_s': np.float64(0.9668606959747958), 'H0': np.float64(67.92438258829802), 'omega_b': np.float64(0.022467933988796762), 'omega_cdm': np.float64(0.11937217271008328), 'tau_reio': np.float64(0.05344516366342802), 'vtx_s': np.float64(0.11184120105314992), 'A_planck': np.float64(0.9978567232890582), 'amp_143': np.float64(10.898369995696095), 'amp_217': np.float64(20.85923084475154), 'amp_143x217': np.float64(9.449349205736903), 'n_143': np.float64(1.3434974602915428), 'n_217': np.float64(0.7851445312657613), 'n_143x217': np.float64(0.9965629376420013), 'calTE': np.float64(1.017554583054204), 'calEE': np.float64(1.0056406693982303)}
+[prior] *WARNING* There are unbounded parameters (['calEE', 'calTE', 'A_planck']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+[minimize] Starting run 1/2
+[minimize] Run 1/2 converged.
+[minimize] Starting run 2/2
+[minimize] Run 2/2 converged.
+[minimize] Finished successfully!
+[minimize] *WARNING* Big spread in minima: [6306.6124439613295, 6316.286064947382]
+[minimize] -log(posterior) minimized to 6306.61
+[minimize] Parameter values at minimum:
+   weight  minuslogpost      logA       n_s        H0   omega_b  omega_cdm  tau_reio    vtx_s  A_planck    amp_143    amp_217  amp_143x217     n_143     n_217  n_143x217    calTE     calEE           A_s    sigma8     rs_drag  chi2__BAO     chi2__CMB     chi2__SN  minuslogprior  minuslogprior__0          chi2  chi2__planck_2018_lowl.TT  chi2__planck_2018_lowl.EE  chi2__planck_NPIPE_highl_CamSpec.TTTEEE  chi2__act_dr6_lenslike.ACTDR6LensLike  chi2__bao.desi_dr2.desi_bao_all  chi2__sn.desdovekie
+0     1.0   6306.612444  3.037541  0.961725  67.87549  0.022253   0.118795  0.055433  0.12492  0.999564  20.261913  14.822797    11.448901  0.684542  1.006783   0.909536  0.99057  0.995404  2.085391e-09  0.817865  147.546519   8.945125  10963.415017  1630.350143      -4.486799         -4.486799  12622.198486                  22.459292                  396.26791                             10544.687815                                19.4882                         8.945125          1630.350143
+[minimize] Full set of minima:
+{'0': (6306.6124439613295, True), '1': (6316.286064947382, True)}
+RESULT pr4act braid03: chi2 = 12622.198  vtx_s = 0.1249

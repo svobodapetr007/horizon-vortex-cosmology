@@ -1,0 +1,14 @@
+# Versions used to produce the v3 results (Python 3.14.4)
+# vortex_check_v3.py needs only numpy.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+getdist==1.7.7
+cobaya==3.6.2
+act_dr6_lenslike==1.2.1
+Py-BOBYQA==1.5.0
+# Boltzmann codes, built from the patched sources (see patches/README.md)
+#   classy   3.4.2  (CLASS v3.4.2 + class_v3.4.2_vtx_v3.patch)
+#   hiclassy 3.3.4  (hi_class + hiclass_depth.patch)
+Cython==3.3.1
+setuptools==84.2.1

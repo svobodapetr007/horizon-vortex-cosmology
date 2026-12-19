@@ -1,0 +1,13 @@
+  k=4: within -6359.449  median -6362.971  cross -6357.643
+halves ['-6359.048', '-6359.237'] bias 0.041 corrected -6359.061
+w0wa all: N_unique 20919, W 74847, d 17, lnZ_Gauss -6359.102
+  k=1: within -6359.346  median -6367.469  cross -6356.770
+  k=2: within -6359.490  median -6365.800  cross -6357.265
+  k=3: within -6359.477  median -6364.268  cross -6357.497
+  k=4: within -6359.449  median -6362.971  cross -6357.643
+halves ['-6359.048', '-6359.237'] bias 0.041 corrected -6359.061
+lnB(w0wa vs LCDM) Gauss +0.362
+ k=2 within-based -0.139   cross-based +0.685
+ k=3 within-based -0.061   cross-based +0.668
+ k=4 within-based -0.040   cross-based +0.656
+lnB(PPF vs w0wa) +5.180 ; braided vs w0wa +6.974

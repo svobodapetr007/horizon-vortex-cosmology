@@ -1,0 +1,175 @@
+theory:
+  classy:
+    class: !!python/name:vortex_hiclass_cobaya.HiClassy ''
+    extra_args:
+      N_ur: 2.0328
+      N_ncdm: 1
+      m_ncdm: 0.06
+      Omega_Lambda: 0
+      Omega_fld: 0
+      Omega_smg: -1
+      gravity_model: propto_omega
+      expansion_model: depth
+      braid_c: dynamic
+      braid_m: 0.0
+      skip_stability_tests_smg: 'no'
+      method_qs_smg: fully_dynamic
+      pert_initial_conditions_smg: ext_field_attr
+      depth_form_smg: 1
+    speed: 0.1
+likelihood:
+  planck_2018_lowl.TT:
+    speed: 30
+  planck_2018_lowl.EE:
+    speed: 100
+  planck_NPIPE_highl_CamSpec.TTTEEE:
+    speed: 15
+  act_dr6_lenslike.ACTDR6LensLike:
+    variant: actplanck_baseline
+    lens_only: false
+    speed: 2
+  bao.desi_dr2.desi_bao_all:
+    speed: 50
+  sn.desdovekie:
+    speed: 10
+params:
+  logA:
+    prior:
+      min: 2.5
+      max: 3.5
+    ref: 3.0410476
+    proposal: 0.01
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  n_s:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref: 0.96419717
+    proposal: 0.004
+  H0:
+    latex: H_0
+  omega_b:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref: 0.022255101
+    proposal: 0.0001
+  omega_cdm:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref: 0.11889533
+    proposal: 0.001
+  tau_reio:
+    prior:
+      min: 0.01
+      max: 0.12
+    ref: 0.055573388
+    proposal: 0.005
+  sigma8: null
+  rs_drag: null
+  vtx_s:
+    prior:
+      min: 0.0
+      max: 0.25
+    ref: 0.13684974
+    proposal: 0.02
+  theta_s_100:
+    prior:
+      min: 1.03
+      max: 1.06
+    proposal: 0.0003
+    latex: 100\theta_s
+    drop: true
+    ref: 1.0416717
+  100*theta_s:
+    value: 'lambda theta_s_100: theta_s_100'
+    derived: false
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.0025
+    ref: 0.99897967
+    proposal: 0.0005
+    latex: y_\mathrm{cal}
+    renames: calPlanck
+  amp_143:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref: 16.71836
+    latex: A^{\rm power}_{143}
+    proposal: 1
+  amp_217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref: 11.551869
+    latex: A^{\rm power}_{217}
+    proposal: 1
+  amp_143x217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref: 7.7438295
+    latex: A^{\rm power}_{143\times217}
+    proposal: 1
+  n_143:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref: 1.0375463
+    latex: \gamma^{\rm power}_{143}
+    proposal: 0.2
+  n_217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref: 1.5805239
+    latex: \gamma^{\rm power}_{217}
+    proposal: 0.2
+  n_143x217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref: 1.9258918
+    latex: \gamma^{\rm power}_{143\times217}
+    proposal: 0.2
+  calTE:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.01
+    ref: 0.99582804
+    proposal: 0.01
+    latex: c_{TE}
+  calEE:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.01
+    ref: 1.0012061
+    proposal: 0.01
+    latex: c_{EE}
+sampler:
+  mcmc:
+    covmat: planck_runs/mcmc/ratppf_final.covmat
+    drag: true
+    measure_speeds: false
+    Rminus1_stop: 0.02
+    Rminus1_cl_stop: 0.2
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 30.0
+    max_tries: 10000
+    seed: 1002
+packages_path: cobaya_packages
+output: ratbraid_2

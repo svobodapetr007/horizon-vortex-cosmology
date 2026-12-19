@@ -1,0 +1,18 @@
+                      Chain 1 (PPF)    Chain 2 (braided) shift/sigma1
+a*^2              0.15145 +- 0.04194    0.14861 +- 0.03895        -0.07
+c (derived)            (c not used)    0.38902 +- 0.07766 
+logA              3.04434 +- 0.01282    3.03302 +- 0.01253        -0.88
+tau               0.05580 +- 0.00704    0.05188 +- 0.00674        -0.56
+logA - 2 tau      2.93274 +- 0.00457    2.92925 +- 0.00463        -0.76
+n_s               0.96610 +- 0.00332    0.96653 +- 0.00328        +0.13
+omega_cdm         0.11870 +- 0.00066    0.11846 +- 0.00063        -0.37
+H0               67.04612 +- 0.37635   67.16305 +- 0.34143        +0.31
+Omega_m           0.31505 +- 0.00466    0.31348 +- 0.00422        -0.34
+sigma8            0.80465 +- 0.00523    0.80726 +- 0.00493        +0.50
+S8                0.82457 +- 0.00796    0.82518 +- 0.00766        +0.08
+
+sigma8 decomposition (theory at posterior-mean parameters):
+  CLASS PPF   @ Chain 1 mean: sigma8 0.80468  H0 67.044  Omega_m 0.3150
+  CLASS PPF   @ Chain 2 mean: sigma8 0.79925  H0 67.162  Omega_m 0.3135   (parameter shift -0.68 %)
+  hi_class br @ Chain 2 mean: sigma8 0.80744  H0 67.162  Omega_m 0.3135   (braiding at fixed params +1.02 %)
+  total +0.34 %

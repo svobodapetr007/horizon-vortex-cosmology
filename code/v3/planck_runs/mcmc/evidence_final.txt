@@ -1,0 +1,8 @@
+Final evidence, Chain 3 stopped 2026-12-11 05:59 (50 % burn, 4 chains)
+lcdm all: N_unique 10245, W 36899, d 15, lnZ_Gauss -6359.456
+  k=1: within -6359.068  median -6363.016  cross -6357.489
+  k=2: within -6359.351  median -6362.200  cross -6357.950
+  k=3: within -6359.416  median -6361.533  cross -6358.165
+  k=4: within -6359.409  median -6361.125  cross -6358.299
+halves ['-6359.443', '-6359.537'] bias 0.034 corrected -6359.423
+lnB PPF +5.54 braided(offset) +7.34

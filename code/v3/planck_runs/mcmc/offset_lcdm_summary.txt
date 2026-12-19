@@ -1,0 +1,12 @@
+hi_class (LCDM limit) - CLASS, 50 of 50 LCDM posterior-like points (both finite)
+CLASS chi2 range at the points: 12636.5 - 12686.0
+  chi2                                       mean -0.404  sd 0.481  min -1.699  max +0.462  (s.e. 0.068)
+  planck_2018_lowl.TT                        mean -0.055  sd 0.012  min -0.074  max -0.008  (s.e. 0.002)
+  planck_2018_lowl.EE                        mean -0.004  sd 0.007  min -0.026  max +0.011  (s.e. 0.001)
+  planck_NPIPE_highl_CamSpec.TTTEEE          mean -0.249  sd 0.452  min -1.435  max +0.608  (s.e. 0.064)
+  act_dr6_lenslike.ACTDR6LensLike            mean -0.096  sd 0.109  min -0.320  max +0.160  (s.e. 0.015)
+  bao.desi_dr2.desi_bao_all                  mean -0.000  sd 0.000  min -0.000  max +0.000  (s.e. 0.000)
+  sn.desdovekie                              mean +0.000  sd 0.000  min +0.000  max +0.000  (s.e. 0.000)
+  Delta ln L = -Delta chi2/2: mean +0.202, sd 0.240
+  H0 diff mean +0.0000, sigma8 ratio mean 1.00000
+  corr(Delta chi2, CLASS chi2) = -0.19

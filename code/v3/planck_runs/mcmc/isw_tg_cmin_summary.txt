@@ -1,0 +1,26 @@
+== REPRO check: braided c=1.5c_min unWISE (regenerated part 0 + part 1): 100 draws
+  Abn_br/LCDM_z0.6     mean 0.800  68%: 0.754-0.846  95%: 0.680-0.887
+  Abn_br/LCDM_z1.1     mean 0.578  68%: 0.480-0.674  95%: 0.349-0.757
+  Abn_br/LCDM_z1.5     mean 0.446  68%: 0.325-0.567  95%: 0.180-0.668
+  sign: {'+': 99, 'mixed': 1}
+== braided c = c_min (stability edge), unWISE windows, Chain 2 draws: 100 draws
+  Abn_br/LCDM_z0.6     mean 0.990  68%: 0.977-1.004  95%: 0.965-1.012
+  Abn_br/LCDM_z1.1     mean 0.846  68%: 0.805-0.887  95%: 0.722-0.929
+  Abn_br/LCDM_z1.5     mean 0.694  68%: 0.608-0.777  95%: 0.480-0.843
+  Abn_br/PPF_z0.6      mean 0.964  68%: 0.959-0.969  95%: 0.956-0.972
+  Abn_br/PPF_z1.1      mean 0.847  68%: 0.806-0.888  95%: 0.741-0.916
+  Abn_br/PPF_z1.5      mean 0.724  68%: 0.641-0.806  95%: 0.526-0.856
+  sign: {'+': 100}
+== braided c = c_min, std windows, Chain 2 draws: 100 draws
+  Abn_br/LCDM_z0.1     mean 1.028  68%: 0.983-1.073  95%: 0.966-1.094
+  Abn_br/LCDM_z0.3     mean 1.029  68%: 1.013-1.042  95%: 0.999-1.081
+  Abn_br/LCDM_z0.5     mean 1.021  68%: 0.988-1.062  95%: 0.973-1.080
+  Abn_br/LCDM_z0.7     mean 0.957  68%: 0.925-0.999  95%: 0.905-1.018
+  Abn_br/LCDM_z1.0     mean 0.874  68%: 0.843-0.908  95%: 0.769-0.945
+  Abn_br/PPF_z0.1      mean 1.022  68%: 0.979-1.064  95%: 0.965-1.085
+  Abn_br/PPF_z0.3      mean 1.003  68%: 0.994-1.013  95%: 0.986-1.052
+  Abn_br/PPF_z0.5      mean 0.986  68%: 0.960-1.019  95%: 0.952-1.031
+  Abn_br/PPF_z0.7      mean 0.929  68%: 0.896-0.969  95%: 0.889-0.976
+  Abn_br/PPF_z1.0      mean 0.868  68%: 0.837-0.902  95%: 0.779-0.925
+  sign: {'+': 100}
+unWISE diagonal chi2: c_min braided 1.48 (LCDM 0.70, PPF 0.91, 1.5c_min 2.99)

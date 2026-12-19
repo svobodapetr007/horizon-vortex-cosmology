@@ -1,0 +1,21 @@
+beta-scan summary: 25 Chain 2 draws (rng77 idx[0:100:4]); all beta files row-matched by id
+
+unWISE Abn/LCDM (mean ± sd over draws), chi2 vs Krolewski&Ferraro diag errors
+  PPF       [1.029 1.    0.96 ]  chi2 0.89   LCDM chi2 0.70
+  beta=1.0  [0.993 0.848 0.696] ± [0.012 0.048 0.089]  chi2 1.48  signs+ 25/25
+  beta=1.05 [0.972 0.8   0.629] ± [0.014 0.059 0.099]  chi2 1.74  signs+ 25/25
+  beta=1.15 [0.931 0.73  0.565] ± [0.021 0.072 0.106]  chi2 2.05  signs+ 25/25
+  beta=1.25 [0.893 0.68  0.526] ± [0.029 0.081 0.11 ]  chi2 2.30  signs+ 25/25
+  beta=1.5  [0.802 0.58  0.448] ± [0.05 0.1  0.12]  chi2 2.97  signs+ 25/25
+
+ACT+PR4 lensing chi2 (Cobaya, same draws, same cosmo params)
+  ppf   mean 22.61 median 22.11 sd 2.59  mean(Δ vs PPF) +0.00  mean(Δ vs b1.5) +2.72
+  1.0   mean 20.75 median 20.51 sd 1.47  mean(Δ vs PPF) -1.87  mean(Δ vs b1.5) +0.85
+  1.05  mean 19.95 median 19.71 sd 0.80  mean(Δ vs PPF) -2.66  mean(Δ vs b1.5) +0.06
+  1.15  mean 19.88 median 19.66 sd 0.76  mean(Δ vs PPF) -2.73  mean(Δ vs b1.5) -0.01
+  1.25  mean 19.88 median 19.64 sd 0.77  mean(Δ vs PPF) -2.74  mean(Δ vs b1.5) -0.02
+  1.5   mean 19.89 median 19.66 sd 0.77  mean(Δ vs PPF) -2.72  mean(Δ vs b1.5) +0.00
+  (braided-minus-PPF includes hi_class-vs-CLASS offset ≈ -0.17..-0.20)
+
+  b1.0-b1.5 lens Δ: corr with a*^2 +0.10; worst rows: [(2043, np.float64(0.157), np.float64(3.61)), (3150, np.float64(0.095), np.float64(2.25)), (1441, np.float64(0.123), np.float64(2.16))]
+  PPF-b1.5 lens Δ: corr with a*^2 +0.24

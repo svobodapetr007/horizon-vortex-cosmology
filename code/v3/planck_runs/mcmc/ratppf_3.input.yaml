@@ -1,0 +1,217 @@
+theory:
+  classy:
+    extra_args:
+      N_ur: 2.0328
+      N_ncdm: 1
+      m_ncdm: 0.06
+      Omega_Lambda: 0
+      cs2_fld: 1
+      use_ppf: 'yes'
+      fluid_equation_of_state: VTX
+      tol_background_integration: 1.0e-13
+      vtx_form: 1
+    speed: 0.15
+likelihood:
+  planck_2018_lowl.TT:
+    speed: 30
+  planck_2018_lowl.EE:
+    speed: 100
+  planck_NPIPE_highl_CamSpec.TTTEEE:
+    speed: 15
+  act_dr6_lenslike.ACTDR6LensLike:
+    variant: actplanck_baseline
+    lens_only: false
+    speed: 2
+  bao.desi_dr2.desi_bao_all:
+    speed: 50
+  sn.desdovekie:
+    speed: 10
+params:
+  logA:
+    prior:
+      min: 2.5
+      max: 3.5
+    ref:
+      dist: norm
+      loc: 3.0381594
+      scale: 0.002
+    proposal: 0.01
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  n_s:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.96212643
+      scale: 0.0008
+    proposal: 0.004
+  H0:
+    latex: H_0
+  omega_b:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.022227445
+      scale: 2.0e-05
+    proposal: 0.0001
+  omega_cdm:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.11897291
+      scale: 0.0002
+    proposal: 0.001
+  tau_reio:
+    prior:
+      min: 0.01
+      max: 0.12
+    ref:
+      dist: norm
+      loc: 0.055124972
+      scale: 0.001
+    proposal: 0.005
+  sigma8: null
+  rs_drag: null
+  vtx_s:
+    prior:
+      min: 0.0
+      max: 0.25
+    ref:
+      dist: norm
+      loc: 0.12571984
+      scale: 0.004
+    proposal: 0.02
+  theta_s_100:
+    prior:
+      min: 1.03
+      max: 1.06
+    proposal: 0.0003
+    latex: 100\theta_s
+    drop: true
+    ref:
+      dist: norm
+      loc: true
+      scale: 5.9999999999999995e-05
+  100*theta_s:
+    value: 'lambda theta_s_100: theta_s_100'
+    derived: false
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 0.99976893
+      scale: 0.0001
+    proposal: 0.0005
+    latex: y_\mathrm{cal}
+    renames: calPlanck
+  amp_143:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref:
+      dist: norm
+      loc: 20.439127
+      scale: 0.2
+    latex: A^{\rm power}_{143}
+    proposal: 1
+  amp_217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref:
+      dist: norm
+      loc: 14.527734
+      scale: 0.2
+    latex: A^{\rm power}_{217}
+    proposal: 1
+  amp_143x217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 50
+    ref:
+      dist: norm
+      loc: 11.370273
+      scale: 0.2
+    latex: A^{\rm power}_{143\times217}
+    proposal: 1
+  n_143:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref:
+      dist: norm
+      loc: 0.73207236
+      scale: 0.04000000000000001
+    latex: \gamma^{\rm power}_{143}
+    proposal: 0.2
+  n_217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref:
+      dist: norm
+      loc: 0.95124745
+      scale: 0.04000000000000001
+    latex: \gamma^{\rm power}_{217}
+    proposal: 0.2
+  n_143x217:
+    prior:
+      dist: uniform
+      min: 0
+      max: 5
+    ref:
+      dist: norm
+      loc: 0.90231904
+      scale: 0.04000000000000001
+    latex: \gamma^{\rm power}_{143\times217}
+    proposal: 0.2
+  calTE:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.99554533
+      scale: 0.002
+    proposal: 0.01
+    latex: c_{TE}
+  calEE:
+    prior:
+      dist: norm
+      loc: 1
+      scale: 0.01
+    ref:
+      dist: norm
+      loc: 0.99610004
+      scale: 0.002
+    proposal: 0.01
+    latex: c_{EE}
+sampler:
+  mcmc:
+    covmat: planck_runs/mcmc/start_ratppf.covmat
+    drag: true
+    measure_speeds: false
+    Rminus1_stop: 0.02
+    Rminus1_cl_stop: 0.2
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 30.0
+    max_tries: 10000
+    seed: 1003
+packages_path: cobaya_packages
+output: ratppf_3

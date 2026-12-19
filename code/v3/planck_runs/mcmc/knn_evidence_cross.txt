@@ -1,0 +1,30 @@
+lcdm chains [1, 2, 3, 4] burn 0.5: N_unique 2926, W 10446, d 15, lnZ_Gauss -6359.474
+  k=1: lnZ (ln mean Z) -6359.199
+  k=2: lnZ (ln mean Z) -6359.409
+  k=3: lnZ (ln mean Z) -6359.515
+  k=4: lnZ (ln mean Z) -6359.492
+  cross-chain [1, 2] <-> [3, 4]:
+  k=1: lnZ_cross (ln mean Z) -6357.098
+  k=2: lnZ_cross (ln mean Z) -6357.602
+  k=3: lnZ_cross (ln mean Z) -6357.831
+  k=4: lnZ_cross (ln mean Z) -6357.941
+ratppf chains [1, 2, 3, 4] burn 0.5: N_unique 10752, W 38541, d 16, lnZ_Gauss -6353.930
+  k=1: lnZ (ln mean Z) -6353.870
+  k=2: lnZ (ln mean Z) -6354.040
+  k=3: lnZ (ln mean Z) -6354.075
+  k=4: lnZ (ln mean Z) -6354.084
+  cross-chain [1, 2] <-> [3, 4]:
+  k=1: lnZ_cross (ln mean Z) -6351.678
+  k=2: lnZ_cross (ln mean Z) -6352.137
+  k=3: lnZ_cross (ln mean Z) -6352.357
+  k=4: lnZ_cross (ln mean Z) -6352.502
+ratbraid chains [1, 2, 3, 4] burn 0.5: N_unique 11054, W 39273, d 16, lnZ_Gauss -6351.933
+  k=1: lnZ (ln mean Z) -6351.633
+  k=2: lnZ (ln mean Z) -6351.858
+  k=3: lnZ (ln mean Z) -6351.934
+  k=4: lnZ (ln mean Z) -6351.945
+  cross-chain [1, 2] <-> [3, 4]:
+  k=1: lnZ_cross (ln mean Z) -6349.832
+  k=2: lnZ_cross (ln mean Z) -6350.313
+  k=3: lnZ_cross (ln mean Z) -6350.505
+  k=4: lnZ_cross (ln mean Z) -6350.606

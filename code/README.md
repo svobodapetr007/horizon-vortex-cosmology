@@ -1,3 +1,5 @@
+> **v3 (December 2026):** the code, configs and logged results of the v3 paper are in [`v3/`](v3/), documented in [`v3/README.md`](v3/README.md). This file describes v1/v2.
+
 # Code and logged results
 
 Everything behind the numbers in paper v2. Section numbers refer to the v2 paper unless marked "v1".

@@ -1,0 +1,33 @@
+Galaxy-ISW (Limber T x g from code transfer functions) over 100 Chain 2 draws (seed 77, same draws as C_l^Tphi run)
+  a*^2 mean 0.145  68%: 0.109-0.180  95%: 0.084-0.229
+  Araw_br/LCDM_z0.1      mean 0.987  68%: 0.973-1.000  95%: 0.962-1.012  corr(a2) +0.21
+  Araw_br/LCDM_z0.3      mean 0.941  68%: 0.922-0.956  95%: 0.906-0.977  corr(a2) -0.58
+  Araw_br/LCDM_z0.5      mean 0.846  68%: 0.808-0.884  95%: 0.741-0.924  corr(a2) -0.93
+  Araw_br/LCDM_z0.7      mean 0.717  68%: 0.647-0.786  95%: 0.530-0.848  corr(a2) -0.98
+  Araw_br/LCDM_z1.0      mean 0.608  68%: 0.513-0.700  95%: 0.382-0.780  corr(a2) -0.99
+  Abn_br/LCDM_z0.1       mean 0.977  68%: 0.968-0.986  95%: 0.961-0.995  corr(a2) +0.12
+  Abn_br/LCDM_z0.3       mean 0.928  68%: 0.912-0.943  95%: 0.895-0.963  corr(a2) -0.74
+  Abn_br/LCDM_z0.5       mean 0.834  68%: 0.797-0.872  95%: 0.732-0.909  corr(a2) -0.95
+  Abn_br/LCDM_z0.7       mean 0.708  68%: 0.635-0.781  95%: 0.525-0.839  corr(a2) -0.99
+  Abn_br/LCDM_z1.0       mean 0.603  68%: 0.509-0.695  95%: 0.380-0.774  corr(a2) -0.99
+  Araw_br/PPF_z0.1       mean 0.980  68%: 0.977-0.983  95%: 0.975-0.989  corr(a2) +0.59
+  Araw_br/PPF_z0.3       mean 0.911  68%: 0.895-0.925  95%: 0.878-0.940  corr(a2) -0.98
+  Araw_br/PPF_z0.5       mean 0.809  68%: 0.767-0.853  95%: 0.710-0.884  corr(a2) -1.00
+  Araw_br/PPF_z0.7       mean 0.690  68%: 0.615-0.769  95%: 0.515-0.820  corr(a2) -1.00
+  Araw_br/PPF_z1.0       mean 0.601  68%: 0.506-0.701  95%: 0.384-0.766  corr(a2) -1.00
+  Abn_br/PPF_z0.1        mean 0.971  68%: 0.969-0.974  95%: 0.967-0.979  corr(a2) +0.26
+  Abn_br/PPF_z0.3        mean 0.905  68%: 0.889-0.920  95%: 0.871-0.935  corr(a2) -0.98
+  Abn_br/PPF_z0.5        mean 0.805  68%: 0.762-0.850  95%: 0.706-0.881  corr(a2) -1.00
+  Abn_br/PPF_z0.7        mean 0.688  68%: 0.612-0.767  95%: 0.512-0.817  corr(a2) -1.00
+  Abn_br/PPF_z1.0        mean 0.600  68%: 0.504-0.700  95%: 0.382-0.764  corr(a2) -1.00
+  Araw10_br/LCDM_z0.1    mean 0.988  68%: 0.976-1.001  95%: 0.968-1.014  corr(a2) +0.34
+  Araw10_br/LCDM_z0.3    mean 0.934  68%: 0.919-0.949  95%: 0.900-0.969  corr(a2) -0.65
+  Araw10_br/LCDM_z0.5    mean 0.844  68%: 0.806-0.881  95%: 0.738-0.921  corr(a2) -0.93
+  Araw10_br/LCDM_z0.7    mean 0.718  68%: 0.646-0.786  95%: 0.530-0.848  corr(a2) -0.98
+  Araw10_br/LCDM_z1.0    mean 0.591  68%: 0.490-0.686  95%: 0.354-0.770  corr(a2) -0.99
+  Abn_PPF/LCDM_z0.1      mean 1.006  68%: 0.997-1.014  95%: 0.991-1.024  corr(a2) +0.05
+  Abn_PPF/LCDM_z0.3      mean 1.026  68%: 1.015-1.038  95%: 1.002-1.047  corr(a2) +0.36
+  Abn_PPF/LCDM_z0.5      mean 1.036  68%: 1.023-1.050  95%: 1.006-1.060  corr(a2) +0.41
+  Abn_PPF/LCDM_z0.7      mean 1.030  68%: 1.015-1.044  95%: 1.000-1.054  corr(a2) +0.24
+  Abn_PPF/LCDM_z1.0      mean 1.006  68%: 0.991-1.021  95%: 0.980-1.032  corr(a2) -0.20
+  sign of braided C^Tg (all bins, l=2-100): {'+': 100}

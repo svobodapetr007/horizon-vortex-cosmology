@@ -1,0 +1,103 @@
+theory:
+  classy:
+    class: !!python/name:vortex_hiclass_cobaya.HiClassy ''
+    extra_args:
+      N_ur: 2.0328
+      N_ncdm: 1
+      m_ncdm: 0.06
+      Omega_Lambda: 0
+      Omega_fld: 0
+      Omega_smg: -1
+      gravity_model: propto_omega
+      expansion_model: depth
+      braid_c: 0.35
+      braid_m: 0.0
+      skip_stability_tests_smg: 'no'
+      method_qs_smg: fully_dynamic
+      pert_initial_conditions_smg: ext_field_attr
+      depth_form_smg: 1
+likelihood:
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE: null
+  planck_NPIPE_highl_CamSpec.TTTEEE: null
+  act_dr6_lenslike.ACTDR6LensLike:
+    variant: actplanck_baseline
+    lens_only: false
+  bao.desi_dr2.desi_bao_all: null
+  sn.desdovekie: null
+params:
+  logA:
+    prior:
+      min: 2.5
+      max: 3.5
+    ref:
+      dist: norm
+      loc: 3.0432179
+      scale: 0.001
+    proposal: 0.01
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+  n_s:
+    prior:
+      min: 0.9
+      max: 1.05
+    ref:
+      dist: norm
+      loc: 0.96665954
+      scale: 0.0004
+    proposal: 0.004
+  H0:
+    prior:
+      min: 55
+      max: 85
+    ref:
+      dist: norm
+      loc: 68.191573
+      scale: 0.05
+    proposal: 0.5
+  omega_b:
+    prior:
+      min: 0.019
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.022375726
+      scale: 1.0e-05
+    proposal: 0.0001
+  omega_cdm:
+    prior:
+      min: 0.09
+      max: 0.15
+    ref:
+      dist: norm
+      loc: 0.11975931
+      scale: 0.0001
+    proposal: 0.001
+  tau_reio:
+    prior:
+      min: 0.01
+      max: 0.12
+    ref:
+      dist: norm
+      loc: 0.054990526
+      scale: 0.0005
+    proposal: 0.005
+  sigma8: null
+  rs_drag: null
+  vtx_s:
+    prior:
+      min: 0.0
+      max: 0.5
+    ref:
+      dist: norm
+      loc: 0.13
+      scale: 0.001
+    proposal: 0.01
+sampler:
+  minimize:
+    method: bobyqa
+    best_of: 2
+    seed: 3
+packages_path: cobaya_packages
+output: desdovekie_ratbraid
