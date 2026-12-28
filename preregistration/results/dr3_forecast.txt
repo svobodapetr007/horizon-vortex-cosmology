@@ -1,0 +1,74 @@
+Table 7 check: aggregate isotropic 0<z<1.1: 0.235 % (abstract 0.28)
+Table 7 check: aggregate isotropic 1.1<z<1.9: 0.371 % (abstract 0.39)
+Table 7 check: aggregate isotropic 1.9<z<3.5: 0.477 % (abstract 0.46)
+
+== real data today: DES-Dovekie + DESI DR2 + Planck distance priors (r_d tied)
+  LCDM      chi2-rel   41.98  H0 68.49+-0.30  Om 0.3049+-0.0039
+  rational  chi2-rel   32.73  H0 67.52+-0.43  Om 0.3156+-0.0053  p3 +0.135+-0.047  z_c 0.469+-0.008
+  ratk      chi2-rel   32.30  H0 67.73+-0.54  Om 0.3146+-0.0055  p3 +0.159+-0.063  p4 +0.861+-0.173  z_c 0.399+-0.091
+  w0wa      chi2-rel   32.30  H0 67.69+-0.55  Om 0.3149+-0.0056  p3 -0.828+-0.059  p4 -0.633+-0.246  z_c 0.373+-0.083
+
+== error check by data combination (truth: LCDM for Om, w0wa best fit for w0, wa)
+  dr2       BAO only LCDM s(Om) 0.0088 | BAO+CMB s(w0,wa) 0.215,0.608 | +SN 0.059,0.246 | +SN with errors halved 0.038,0.193
+  dr3cons   BAO only LCDM s(Om) 0.0068 | BAO+CMB s(w0,wa) 0.175,0.507 | +SN 0.056,0.223 | +SN with errors halved 0.035,0.175
+  dr3full   BAO only LCDM s(Om) 0.0059 | BAO+CMB s(w0,wa) 0.129,0.394 | +SN 0.054,0.212 | +SN with errors halved 0.034,0.166
+
+== truth = rational at today's best fit [0.6752, 0.3156, 2.2428, 0.1345], z_c = 0.469; numbers after a model name: expected chi2 excess over the truth
+  dr2                   | LCDM  9.18 | rational  0.00 a2 0.135+-0.047 zc 0.469+-0.0082 | ratk  0.00 zc 0.469+-0.1277 | w0wa  0.03 s 0.057,0.235 zc 0.440+-0.1207
+  dr3cons               | LCDM 10.12 | rational  0.00 a2 0.135+-0.045 zc 0.469+-0.0079 | ratk  0.00 zc 0.469+-0.1119 | w0wa  0.03 s 0.054,0.213 zc 0.441+-0.1064
+  dr3full               | LCDM 10.85 | rational  0.00 a2 0.135+-0.044 zc 0.469+-0.0074 | ratk  0.00 zc 0.469+-0.1029 | w0wa  0.04 s 0.053,0.203 zc 0.441+-0.0979
+  dr3cons+eucl1         | LCDM 10.26 | rational  0.00 a2 0.135+-0.045 zc 0.469+-0.0078 | ratk  0.00 zc 0.469+-0.1081 | w0wa  0.03 s 0.054,0.209 zc 0.440+-0.1027
+  dr3cons+euclW         | LCDM 11.14 | rational  0.00 a2 0.135+-0.043 zc 0.469+-0.0073 | ratk  0.00 zc 0.469+-0.0921 | w0wa  0.04 s 0.052,0.187 zc 0.438+-0.0866
+  dr3full+eucl1         | LCDM 10.98 | rational  0.00 a2 0.135+-0.044 zc 0.469+-0.0074 | ratk  0.00 zc 0.469+-0.0999 | w0wa  0.04 s 0.052,0.199 zc 0.440+-0.0948
+  dr3full+euclW         | LCDM 11.84 | rational  0.00 a2 0.135+-0.042 zc 0.469+-0.0070 | ratk  0.00 zc 0.469+-0.0864 | w0wa  0.04 s 0.050,0.181 zc 0.439+-0.0814
+  dr2 SNerr/2           | LCDM 27.13 | rational  0.00 a2 0.135+-0.026 zc 0.469+-0.0058 | ratk  0.00 zc 0.469+-0.1101 | w0wa  0.06 s 0.037,0.185 zc 0.448+-0.1110
+  dr3full SNerr/2       | LCDM 31.86 | rational  0.00 a2 0.135+-0.025 zc 0.469+-0.0049 | ratk  0.00 zc 0.469+-0.0931 | w0wa  0.07 s 0.033,0.159 zc 0.446+-0.0928
+  dr3full+euclW SNerr/2 | LCDM 33.59 | rational  0.00 a2 0.135+-0.025 zc 0.469+-0.0047 | ratk  0.00 zc 0.469+-0.0783 | w0wa  0.09 s 0.031,0.141 zc 0.442+-0.0764
+  dr3full+euclW SNerr/4 | LCDM 98.71 | rational  0.00 a2 0.135+-0.014 zc 0.469+-0.0034 | ratk  0.00 zc 0.469+-0.0657 | w0wa  0.20 s 0.020,0.108 zc 0.454+-0.0700
+
+== truth = w0wa at today's best fit [0.6769, 0.3149, 2.2394, -0.8279, -0.6331], z_c = 0.373; numbers after a model name: expected chi2 excess over the truth
+  dr2                   | LCDM  9.45 | rational  0.48 a2 0.133+-0.047 zc 0.469+-0.0082 | ratk  0.02 zc 0.396+-0.0897 | w0wa  0.00 s 0.059,0.246 zc 0.373+-0.0831
+  dr3cons               | LCDM 10.67 | rational  0.63 a2 0.135+-0.045 zc 0.469+-0.0079 | ratk  0.02 zc 0.396+-0.0800 | w0wa  0.00 s 0.056,0.223 zc 0.373+-0.0743
+  dr3full               | LCDM 11.43 | rational  0.74 a2 0.135+-0.044 zc 0.469+-0.0074 | ratk  0.03 zc 0.396+-0.0741 | w0wa  0.00 s 0.054,0.212 zc 0.373+-0.0688
+  dr3cons+eucl1         | LCDM 10.90 | rational  0.66 a2 0.136+-0.045 zc 0.469+-0.0078 | ratk  0.03 zc 0.396+-0.0779 | w0wa  0.00 s 0.055,0.217 zc 0.373+-0.0723
+  dr3cons+euclW         | LCDM 12.41 | rational  0.84 a2 0.140+-0.043 zc 0.468+-0.0073 | ratk  0.03 zc 0.398+-0.0694 | w0wa  0.00 s 0.052,0.194 zc 0.373+-0.0637
+  dr3full+eucl1         | LCDM 11.67 | rational  0.77 a2 0.135+-0.044 zc 0.469+-0.0074 | ratk  0.03 zc 0.396+-0.0725 | w0wa  0.00 s 0.053,0.207 zc 0.373+-0.0671
+  dr3full+euclW         | LCDM 13.16 | rational  0.96 a2 0.139+-0.042 zc 0.468+-0.0070 | ratk  0.03 zc 0.398+-0.0653 | w0wa  0.00 s 0.051,0.187 zc 0.373+-0.0600
+  dr2 SNerr/2           | LCDM 25.71 | rational  0.81 a2 0.128+-0.026 zc 0.470+-0.0058 | ratk  0.05 zc 0.392+-0.0703 | w0wa  0.00 s 0.038,0.193 zc 0.373+-0.0680
+  dr3full SNerr/2       | LCDM 30.45 | rational  1.06 a2 0.129+-0.025 zc 0.470+-0.0049 | ratk  0.06 zc 0.393+-0.0610 | w0wa  0.00 s 0.034,0.166 zc 0.373+-0.0585
+  dr3full+euclW SNerr/2 | LCDM 32.54 | rational  1.34 a2 0.130+-0.024 zc 0.470+-0.0047 | ratk  0.07 zc 0.396+-0.0530 | w0wa  0.00 s 0.032,0.146 zc 0.373+-0.0499
+  dr3full+euclW SNerr/4 | LCDM 93.13 | rational  2.52 a2 0.128+-0.014 zc 0.471+-0.0034 | ratk  0.18 zc 0.390+-0.0406 | w0wa  0.00 s 0.021,0.111 zc 0.373+-0.0405
+
+== truth = LCDM at today's best fit [0.6849, 0.3049, 2.2487]; numbers after a model name: expected chi2 excess over the truth
+  dr2                   | LCDM  0.00 | rational  0.00 a2 0.000+-0.042 | w0wa  0.00 s 0.053,0.205
+  dr3cons               | LCDM  0.00 | rational  0.00 a2 0.000+-0.040 | w0wa  0.00 s 0.050,0.188
+  dr3full               | LCDM  0.00 | rational  0.00 a2 0.000+-0.038 | w0wa  0.00 s 0.049,0.180
+  dr3cons+eucl1         | LCDM  0.00 | rational  0.00 a2 0.000+-0.039 | w0wa  0.00 s 0.050,0.185
+  dr3cons+euclW         | LCDM  0.00 | rational  0.00 a2 0.000+-0.038 | w0wa  0.00 s 0.048,0.170
+  dr3full+eucl1         | LCDM  0.00 | rational  0.00 a2 0.000+-0.038 | w0wa  0.00 s 0.049,0.178
+  dr3full+euclW         | LCDM  0.00 | rational  0.00 a2 0.000+-0.037 | w0wa  0.00 s 0.047,0.166
+  dr2 SNerr/2           | LCDM  0.00 | rational  0.00 a2 0.000+-0.024 | w0wa  0.00 s 0.035,0.166
+  dr3full SNerr/2       | LCDM  0.00 | rational  0.00 a2 0.000+-0.022 | w0wa  0.00 s 0.031,0.144
+  dr3full+euclW SNerr/2 | LCDM  0.00 | rational  0.00 a2 -0.000+-0.022 | w0wa  0.00 s 0.029,0.130
+  dr3full+euclW SNerr/4 | LCDM  0.00 | rational  0.00 a2 -0.000+-0.013 | w0wa  0.00 s 0.019,0.103
+
+== how far from the lock must the true crossing be?  expected chi2 excess of the locked law over a free crossing, truth = free-crossing law with u_c = k (other parameters at their best fit to today's data for that k)
+  true z_c              0.18   0.25   0.31   0.37   0.47   0.62   0.77   0.92
+  dr2                   2.18   3.46   2.58   1.03   0.00   0.61   1.13   1.36
+  dr3cons               2.77   4.45   3.37   1.35   0.00   0.79   1.45   1.74
+  dr3full               3.22   5.23   3.98   1.60   0.00   0.93   1.71   2.05
+  dr3full+euclW         4.43   7.25   5.51   2.21   0.00   1.28   2.37   2.85
+  dr3full+euclW SNerr/2 5.35   8.93   6.92   2.81   0.00   1.62   2.95   3.52
+
+== binned w (edges [0.0, 0.2, 0.47, 1.0], inf), truth = rational: best fit +- error
+  dr2                   -0.884+-0.074  -0.958+-0.109  -1.055+-0.123  -1.183+-0.204
+  dr3cons               -0.884+-0.071  -0.957+-0.100  -1.055+-0.100  -1.181+-0.176
+  dr3full               -0.885+-0.071  -0.957+-0.099  -1.053+-0.098  -1.183+-0.173
+  dr3cons+eucl1         -0.884+-0.071  -0.957+-0.100  -1.055+-0.097  -1.180+-0.169
+  dr3cons+euclW         -0.884+-0.071  -0.957+-0.099  -1.054+-0.086  -1.175+-0.141
+  dr3full+eucl1         -0.885+-0.071  -0.957+-0.098  -1.053+-0.095  -1.181+-0.167
+  dr3full+euclW         -0.885+-0.071  -0.956+-0.097  -1.053+-0.085  -1.176+-0.140
+  dr2 SNerr/2           -0.884+-0.039  -0.958+-0.065  -1.053+-0.104  -1.185+-0.200
+  dr3full SNerr/2       -0.884+-0.038  -0.958+-0.061  -1.052+-0.084  -1.184+-0.170
+  dr3full+euclW SNerr/2 -0.884+-0.038  -0.957+-0.060  -1.052+-0.074  -1.177+-0.138
+  dr3full+euclW SNerr/4 -0.884+-0.020  -0.958+-0.034  -1.050+-0.060  -1.179+-0.133
