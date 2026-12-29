@@ -1,0 +1,63 @@
+implied corr(S8, Omega_m): 3x2pt -0.41, shear -0.37, 2x2pt -0.41; from the exponent 0.617: -0.59
+
+lcdm: S8 0.8144 +- 0.0072, Omega_m 0.3042 +- 0.0035  
+   3x2pt eff      : S8 0.8144 +- 0.0072, +1.81 sigma from DES in S8; mean chi2 5.00; ln<L> -1.965; ESS 0.60; k-hat -0.37
+   3x2pt plain S8 : S8 0.8144 +- 0.0072, +1.81 sigma from DES in S8; mean chi2 5.00; ln<L> -1.965; ESS 0.60; k-hat -0.37
+   3x2pt shear eff: S8 0.8144 +- 0.0072, +1.81 sigma from DES in S8; mean chi2 5.00; ln<L> -1.965; ESS 0.60; k-hat -0.37
+   3x2pt Weyl eff : S8 0.8144 +- 0.0072, +1.81 sigma from DES in S8; mean chi2 5.00; ln<L> -1.965; ESS 0.60; k-hat -0.37
+   shear eff      : S8 0.8144 +- 0.0072, +1.54 sigma from DES in S8; mean chi2 2.98; ln<L> -1.287; ESS 0.76; k-hat -0.32
+   shear plain S8 : S8 0.8144 +- 0.0072, +1.54 sigma from DES in S8; mean chi2 2.98; ln<L> -1.287; ESS 0.76; k-hat -0.32
+   2x2pt eff      : S8 0.8144 +- 0.0072, +2.96 sigma from DES in S8; mean chi2 10.86; ln<L> -4.787; ESS 0.44; k-hat -0.01
+   2x2pt plain S8 : S8 0.8144 +- 0.0072, +2.96 sigma from DES in S8; mean chi2 10.86; ln<L> -4.787; ESS 0.44; k-hat -0.01
+
+w0wa: S8 0.8279 +- 0.0084, Omega_m 0.3135 +- 0.0053  shear S8_eff/S8 = 0.9857 (fit scatter 0.0001); 2x2pt S8_eff/S8 = 1.0053 (fit scatter 0.0000); by source bin [0.977 0.978 0.984 0.99 ], by lens bin [1.003 1.006 1.007 1.007 1.007]
+   3x2pt eff      : S8 0.8242 +- 0.0085, +2.40 sigma from DES in S8; mean chi2 9.58; ln<L> -3.132; ESS 0.23; k-hat -0.08
+   3x2pt plain S8 : S8 0.8279 +- 0.0084, +2.66 sigma from DES in S8; mean chi2 11.69; ln<L> -3.780; ESS 0.17; k-hat +0.10
+   3x2pt shear eff: S8 0.8161 +- 0.0094, +1.78 sigma from DES in S8; mean chi2 5.94; ln<L> -1.890; ESS 0.41; k-hat -0.35
+   3x2pt Weyl eff : S8 0.8323 +- 0.0087, +2.92 sigma from DES in S8; mean chi2 14.49; ln<L> -4.532; ESS 0.11; k-hat +0.20
+   shear eff      : S8 0.8161 +- 0.0094, +1.56 sigma from DES in S8; mean chi2 3.60; ln<L> -1.422; ESS 0.62; k-hat -0.50
+   shear plain S8 : S8 0.8279 +- 0.0084, +2.16 sigma from DES in S8; mean chi2 6.43; ln<L> -2.601; ESS 0.45; k-hat +0.03
+   2x2pt eff      : S8 0.8323 +- 0.0087, +3.63 sigma from DES in S8; mean chi2 18.51; ln<L> -7.564; ESS 0.13; k-hat +nan
+   2x2pt plain S8 : S8 0.8279 +- 0.0084, +3.47 sigma from DES in S8; mean chi2 16.75; ln<L> -6.961; ESS 0.16; k-hat +0.36
+
+ratppf: S8 0.8246 +- 0.0080, Omega_m 0.3151 +- 0.0047  shear S8_eff/S8 = 0.9834 (fit scatter 0.0001); 2x2pt S8_eff/S8 = 1.0062 (fit scatter 0.0000); by source bin [0.979 0.979 0.983 0.988], by lens bin [1.003 1.006 1.007 1.007 1.008]
+   3x2pt eff      : S8 0.8203 +- 0.0077, +2.20 sigma from DES in S8; mean chi2 7.59; ln<L> -2.643; ESS 0.35; k-hat -0.19; a*^2 0.151 -> 0.139
+   3x2pt plain S8 : S8 0.8246 +- 0.0080, +2.47 sigma from DES in S8; mean chi2 9.81; ln<L> -3.294; ESS 0.25; k-hat -0.14; a*^2 0.151 -> 0.129
+   3x2pt shear eff: S8 0.8109 +- 0.0075, +1.55 sigma from DES in S8; mean chi2 3.89; ln<L> -1.437; ESS 0.61; k-hat -0.38; a*^2 0.151 -> 0.154
+   3x2pt Weyl eff : S8 0.8297 +- 0.0085, +2.76 sigma from DES in S8; mean chi2 12.87; ln<L> -4.083; ESS 0.15; k-hat +0.03; a*^2 0.151 -> 0.116
+   shear eff      : S8 0.8109 +- 0.0075, +1.36 sigma from DES in S8; mean chi2 2.56; ln<L> -1.082; ESS 0.76; k-hat -0.33; a*^2 0.151 -> 0.152
+   shear plain S8 : S8 0.8246 +- 0.0080, +2.02 sigma from DES in S8; mean chi2 5.56; ln<L> -2.278; ESS 0.51; k-hat -0.04; a*^2 0.151 -> 0.136
+   2x2pt eff      : S8 0.8297 +- 0.0085, +3.53 sigma from DES in S8; mean chi2 17.69; ln<L> -7.207; ESS 0.14; k-hat +0.38; a*^2 0.151 -> 0.115
+   2x2pt plain S8 : S8 0.8246 +- 0.0080, +3.35 sigma from DES in S8; mean chi2 15.69; ln<L> -6.536; ESS 0.20; k-hat +0.32; a*^2 0.151 -> 0.125
+
+ratbraid: S8 0.8252 +- 0.0077, Omega_m 0.3135 +- 0.0042  shear S8_eff/S8 = 1.0279 (fit scatter 0.0000); 2x2pt S8_eff/S8 = 1.0381 (fit scatter 0.0001); by source bin [1.028 1.028 1.027 1.028], by lens bin [1.052 1.041 1.036 1.032 1.028]
+   3x2pt eff      : S8 0.8524 +- 0.0112, +3.86 sigma from DES in S8; mean chi2 31.67; ln<L> -7.514; ESS 0.01; k-hat +1.12; a*^2 0.149 -> 0.066
+   3x2pt plain S8 : S8 0.8252 +- 0.0077, +2.54 sigma from DES in S8; mean chi2 10.02; ln<L> -3.453; ESS 0.23; k-hat +0.00; a*^2 0.149 -> 0.127
+   3x2pt shear eff: S8 0.8482 +- 0.0105, +3.72 sigma from DES in S8; mean chi2 27.48; ln<L> -7.001; ESS 0.02; k-hat +0.90; a*^2 0.149 -> 0.076
+   3x2pt Weyl eff : S8 0.8566 +- 0.0120, +3.98 sigma from DES in S8; mean chi2 36.18; ln<L> -7.962; ESS 0.01; k-hat +1.36; a*^2 0.149 -> 0.057
+   shear eff      : S8 0.8482 +- 0.0105, +3.01 sigma from DES in S8; mean chi2 13.58; ln<L> -4.876; ESS 0.13; k-hat +0.37; a*^2 0.149 -> 0.101
+   shear plain S8 : S8 0.8252 +- 0.0077, +2.06 sigma from DES in S8; mean chi2 5.64; ln<L> -2.349; ESS 0.52; k-hat -0.01; a*^2 0.149 -> 0.135
+   2x2pt eff      : S8 0.8566 +- 0.0120, +4.38 sigma from DES in S8; mean chi2 29.91; ln<L> -10.474; ESS 0.01; k-hat +0.91; a*^2 0.149 -> 0.069
+   2x2pt plain S8 : S8 0.8252 +- 0.0077, +3.39 sigma from DES in S8; mean chi2 15.63; ln<L> -6.616; ESS 0.19; k-hat +0.30; a*^2 0.149 -> 0.124
+
+Change of ln B vs LCDM              w0wa      ratppf    ratbraid
+lya                                      -0.90       -0.88       -1.02  
+('3x2pt', 'eff')                         -1.17       -0.68       -5.55  
+('3x2pt', 'eff', '+lya')                 -2.11       -1.68       -6.30  
+('3x2pt', 'plain S8')                    -1.81       -1.33       -1.49  
+('3x2pt', 'plain S8', '+lya')            -2.73       -2.30       -2.58  
+('3x2pt', 'shear eff')                   +0.08       +0.53       -5.04  
+('3x2pt', 'shear eff', '+lya')           -0.89       -0.46       -5.87  
+('3x2pt', 'Weyl eff')                    -2.57       -2.12       -6.00  
+('3x2pt', 'Weyl eff', '+lya')            -3.44       -3.04       -6.66  
+('shear', 'eff')                         -0.14       +0.21       -3.59  
+('shear', 'eff', '+lya')                 -1.08       -0.74       -4.49  
+('shear', 'plain S8')                    -1.31       -0.99       -1.06  
+('shear', 'plain S8', '+lya')            -2.22       -1.91       -2.11  
+('2x2pt', 'eff')                         -2.78       -2.42       -5.69  
+('2x2pt', 'eff', '+lya')                 -3.60       -3.29       -6.35  
+('2x2pt', 'plain S8')                    -2.17       -1.75       -1.83  
+('2x2pt', 'plain S8', '+lya')            -3.05       -2.67       -2.86  
+ln B + Lya full shape  w0wa 0.36 -> -0.54; ratppf 5.54 -> 4.66; ratbraid 7.34 -> 6.32
+ln B + DES Y6 3x2pt    w0wa 0.36 -> -0.81; ratppf 5.54 -> 4.86; ratbraid 7.34 -> 1.79
+ln B + both            w0wa 0.36 -> -1.75; ratppf 5.54 -> 3.86; ratbraid 7.34 -> 1.04

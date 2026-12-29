@@ -1,0 +1,86 @@
+Compressed: SNe + DESI DR2 BAO + Planck 2018 distance priors + 15 CC. dchi2 = chi2(LCDM) - chi2(model), positive favours the model. One DE parameter unless stated.
+
+== DES-Dovekie
+  w0waCDM (2 params, ref.)     dchi2   +7.82  Om 0.3166  p [-0.838, -0.606]  w0 -0.838
+  Kessler M3 a sin(1/a)        dchi2   +7.45  Om 0.3165  p [-0.869]  w0 -0.869
+  Kessler M1 sin(1-a)          dchi2   +7.40  Om 0.3181  p [-0.798]  w0 -0.798
+  RATIONAL (v3)                dchi2   +7.31  Om 0.3169  p [0.128]  w0 -0.868
+  v1 linear law                dchi2   +6.99  Om 0.3147  p [0.455]  w0 +nan
+  CPL, crossing at u=1         dchi2   +6.99  Om 0.3174  p [-0.850]  w0 -0.850
+  BA, crossing at u=1          dchi2   +6.97  Om 0.3172  p [-0.870]  w0 -0.870
+  v2 depth law                 dchi2   +6.82  Om 0.3135  p [0.108]  w0 +nan
+  Kessler M4                   dchi2   +2.33  Om 0.3150  p [-0.959]  w0 -0.959
+  thawing, wa=-1.58(1+w0)      dchi2   +2.24  Om 0.3141  p [-0.944]  w0 -0.944
+  GEDE                         dchi2   +0.62  Om 0.3122  p [-0.135]  w0 +nan
+  wCDM (constant w)            dchi2   +0.58  Om 0.3121  p [-0.982]  w0 -0.982
+  LCDM                         dchi2   +0.00  Om 0.3105  p []  w0 +nan
+  Kessler M2                   dchi2   -3.20  Om 0.3239  p [-0.710]  w0 -0.710
+  PEDE (0 params)              dchi2  -47.68  Om 0.3018  p []  w0 +nan
+
+== Pantheon+
+  Kessler M4                   dchi2   +7.54  Om 0.3167  p [-0.949]  w0 -0.949
+  v2 depth law                 dchi2   +5.95  Om 0.3129  p [0.098]  w0 +nan
+  Kessler M3 a sin(1/a)        dchi2   +5.67  Om 0.3165  p [-0.870]  w0 -0.870
+  RATIONAL (v3)                dchi2   +5.54  Om 0.3161  p [0.112]  w0 -0.884
+  w0waCDM (2 params, ref.)     dchi2   +5.50  Om 0.3151  p [-0.869, -0.489]  w0 -0.869
+  BA, crossing at u=1          dchi2   +5.21  Om 0.3163  p [-0.887]  w0 -0.887
+  v1 linear law                dchi2   +4.99  Om 0.3132  p [0.406]  w0 +nan
+  CPL, crossing at u=1         dchi2   +4.97  Om 0.3162  p [-0.873]  w0 -0.873
+  Kessler M1 sin(1-a)          dchi2   +3.98  Om 0.3177  p [-0.801]  w0 -0.801
+  thawing, wa=-1.58(1+w0)      dchi2   +1.53  Om 0.3135  p [-0.951]  w0 -0.951
+  GEDE                         dchi2   +0.33  Om 0.3114  p [-0.104]  w0 +nan
+  wCDM (constant w)            dchi2   +0.31  Om 0.3113  p [-0.986]  w0 -0.986
+  LCDM                         dchi2   +0.00  Om 0.3099  p []  w0 +nan
+  Kessler M2                   dchi2   -8.93  Om 0.3242  p [-0.710]  w0 -0.710
+  PEDE (0 params)              dchi2  -40.75  Om 0.2981  p []  w0 +nan
+
+== Union3
+  w0waCDM (2 params, ref.)     dchi2  +10.92  Om 0.3293  p [-0.707, -0.949]  w0 -0.707
+  CPL, crossing at u=1         dchi2  +10.92  Om 0.3293  p [-0.707]  w0 -0.707
+  BA, crossing at u=1          dchi2  +10.92  Om 0.3280  p [-0.755]  w0 -0.755
+  RATIONAL (v3)                dchi2  +10.87  Om 0.3270  p [0.238]  w0 -0.758
+  Kessler M1 sin(1-a)          dchi2  +10.39  Om 0.3253  p [-0.764]  w0 -0.764
+  Kessler M3 a sin(1/a)        dchi2  +10.23  Om 0.3234  p [-0.834]  w0 -0.834
+  Kessler M2                   dchi2   +9.18  Om 0.3364  p [-0.652]  w0 -0.652
+  Kessler M4                   dchi2   +7.36  Om 0.3231  p [-0.913]  w0 -0.913
+  v2 depth law                 dchi2   +7.19  Om 0.3167  p [0.144]  w0 +nan
+  v1 linear law                dchi2   +6.62  Om 0.3166  p [0.487]  w0 +nan
+  thawing, wa=-1.58(1+w0)      dchi2   +2.72  Om 0.3188  p [-0.909]  w0 -0.909
+  GEDE                         dchi2   +0.44  Om 0.3127  p [-0.148]  w0 +nan
+  wCDM (constant w)            dchi2   +0.39  Om 0.3124  p [-0.981]  w0 -0.981
+  LCDM                         dchi2   +0.00  Om 0.3099  p []  w0 +nan
+  PEDE (0 params)              dchi2  -29.88  Om 0.2930  p []  w0 +nan
+
+== No SNe
+  Kessler M2                   dchi2   +5.92  Om 0.3425  p [-0.626]  w0 -0.626
+  w0waCDM (2 params, ref.)     dchi2   +5.73  Om 0.3464  p [-0.532, -1.419]  w0 -0.532
+  Kessler M4                   dchi2   +5.50  Om 0.3239  p [-0.909]  w0 -0.909
+  BA, crossing at u=1          dchi2   +5.34  Om 0.3306  p [-0.726]  w0 -0.726
+  CPL, crossing at u=1         dchi2   +5.28  Om 0.3338  p [-0.651]  w0 -0.651
+  RATIONAL (v3)                dchi2   +5.17  Om 0.3281  p [0.250]  w0 -0.747
+  Kessler M3 a sin(1/a)        dchi2   +4.95  Om 0.3228  p [-0.837]  w0 -0.837
+  Kessler M1 sin(1-a)          dchi2   +4.61  Om 0.3250  p [-0.766]  w0 -0.766
+  v2 depth law                 dchi2   +3.83  Om 0.3117  p [0.086]  w0 +nan
+  v1 linear law                dchi2   +3.10  Om 0.3126  p [0.406]  w0 +nan
+  GEDE                         dchi2   +0.68  Om 0.3022  p [0.230]  w0 +nan
+  wCDM (constant w)            dchi2   +0.64  Om 0.3024  p [-1.032]  w0 -1.032
+  LCDM                         dchi2   +0.00  Om 0.3073  p []  w0 +nan
+  thawing, wa=-1.58(1+w0)      dchi2   -0.00  Om 0.3073  p [-1.000]  w0 -1.000
+  PEDE (0 params)              dchi2   -8.80  Om 0.2854  p []  w0 +nan
+
+Summary dchi2 (Dovekie / Pantheon+ / Union3 / no SNe):
+  w0waCDM (2 params, ref.)      +7.82 /  +5.50 / +10.92 /  +5.73
+  Kessler M3 a sin(1/a)         +7.45 /  +5.67 / +10.23 /  +4.95
+  Kessler M1 sin(1-a)           +7.40 /  +3.98 / +10.39 /  +4.61
+  RATIONAL (v3)                 +7.31 /  +5.54 / +10.87 /  +5.17
+  v1 linear law                 +6.99 /  +4.99 /  +6.62 /  +3.10
+  CPL, crossing at u=1          +6.99 /  +4.97 / +10.92 /  +5.28
+  BA, crossing at u=1           +6.97 /  +5.21 / +10.92 /  +5.34
+  v2 depth law                  +6.82 /  +5.95 /  +7.19 /  +3.83
+  Kessler M4                    +2.33 /  +7.54 /  +7.36 /  +5.50
+  thawing, wa=-1.58(1+w0)       +2.24 /  +1.53 /  +2.72 /  -0.00
+  GEDE                          +0.62 /  +0.33 /  +0.44 /  +0.68
+  wCDM (constant w)             +0.58 /  +0.31 /  +0.39 /  +0.64
+  LCDM                          +0.00 /  +0.00 /  +0.00 /  +0.00
+  Kessler M2                    -3.20 /  -8.93 /  +9.18 /  +5.92
+  PEDE (0 params)              -47.68 / -40.75 / -29.88 /  -8.80

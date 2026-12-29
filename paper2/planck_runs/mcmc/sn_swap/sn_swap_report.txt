@@ -1,0 +1,25 @@
+== lcdm: 10245 of 10245 samples; Dovekie recomputed - stored: mean -0.0000, max |0.0001|
+  sn.pantheonplus  ln<r> +114.610 +- 0.001  ESS    5870/5926  Om 0.3038+-0.0035
+  sn.union3        ln<r> +803.284 +- 0.002  ESS    5844/5926  Om 0.3037+-0.0035
+  sn.desy5         ln<r>   -7.077 +- 0.003  ESS    5660/5926  Om 0.3050+-0.0035
+  (Dovekie)        Om 0.3042+-0.0035
+== w0wa: 20919 of 20919 samples; Dovekie recomputed - stored: mean -0.0000, max |0.0001|
+  sn.pantheonplus  ln<r> +112.964 +- 0.006  ESS    8502/12011  Om 0.3115+-0.0056  z_c 0.374+-0.117  w0 -0.840+-0.055  wa -0.607+-0.209
+  sn.union3        ln<r> +805.537 +- 0.165  ESS      37/12011  Om 0.3267+-0.0073  z_c 0.452+-0.067  w0 -0.687+-0.064  wa -1.016+-0.217
+  sn.desy5         ln<r>   -3.514 +- 0.016  ESS    2705/12011  Om 0.3193+-0.0059  z_c 0.421+-0.082  w0 -0.752+-0.058  wa -0.857+-0.224
+  (Dovekie)        Om 0.3135+-0.0053
+== ratppf: 10752 of 10752 samples; Dovekie recomputed - stored: mean +0.0000, max |0.0001|
+  sn.pantheonplus  ln<r> +113.258 +- 0.005  ESS    5406/6146  Om 0.3139+-0.0048  a*^2 0.1369+-0.0428  z_c 0.471+-0.007
+  sn.union3        ln<r> +804.897 +- 0.023  ESS    1591/6146  Om 0.3195+-0.0046  a*^2 0.1981+-0.0381  z_c 0.463+-0.007
+  sn.desy5         ln<r>   -3.354 +- 0.013  ESS    3054/6146  Om 0.3184+-0.0044  a*^2 0.1871+-0.0373  z_c 0.464+-0.007
+  (Dovekie)        Om 0.3151+-0.0047
+== ratbraid: 11054 of 11054 samples; Dovekie recomputed - stored: mean -0.0000, max |0.0001|
+  sn.pantheonplus  ln<r> +113.269 +- 0.004  ESS    5789/6352  Om 0.3126+-0.0043  a*^2 0.1358+-0.0393  z_c 0.474+-0.007
+  sn.union3        ln<r> +804.564 +- 0.019  ESS    2191/6352  Om 0.3167+-0.0041  a*^2 0.1878+-0.0387  z_c 0.467+-0.006
+  sn.desy5         ln<r>   -3.565 +- 0.012  ESS    3567/6352  Om 0.3161+-0.0039  a*^2 0.1796+-0.0362  z_c 0.468+-0.006
+  (Dovekie)        Om 0.3135+-0.0042
+
+ln B vs LCDM after swapping Dovekie -> X  (baseline + ln<r>_model - ln<r>_LCDM)
+  sn.pantheonplus  w0wa: -1.28   ratppf: +4.19   ratbraid: +5.99
+  sn.union3        w0wa: +2.62   ratppf: +7.15   ratbraid: +8.62
+  sn.desy5         w0wa: +3.93   ratppf: +9.27   ratbraid: +10.85

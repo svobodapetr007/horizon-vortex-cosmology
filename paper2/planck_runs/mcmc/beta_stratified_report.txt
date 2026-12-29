@@ -1,0 +1,34 @@
+a*^2 0.149 +- 0.039; chain shares of the strata (below -1.5 sd, -1.5 to -1, above): [0.07  0.093 0.837]; draws: [21, 20, 83]
+extra draws, mean dchi2 (CMB) vs beta = 1.5: 1.5: +0.00 (min +0.00), 2: -0.44 (min -1.08), 3: -0.54 (min -2.59), 4: +0.62 (min -3.36), 5: +3.18 (min -4.11), 6.5: +10.18 (min -4.41)
+
+CMB only
+ beta   ln Z stratified    ln Z 100 draws    ESS   largest weight   shift of a*^2 (sd)
+ 1.00    -0.32 +- 0.07       -0.32           63.2     0.04            -0.36
+ 1.25    -0.08 +- 0.01       -0.08           97.9     0.01            -0.08
+ 1.50    +0.00 +- 0.00       +0.00          109.8     0.01            -0.11
+ 2.00    +0.13 +- 0.03       +0.13          101.3     0.02            -0.24
+ 3.00    -0.06 +- 0.09       -0.05           60.5     0.04            -0.54
+ 4.00    -0.89 +- 0.14       -0.87           35.7     0.08            -0.99
+ 5.00    -2.07 +- 0.23       -2.18           13.7     0.21            -1.69
+ 6.50    -3.18 +- 0.84       -4.57            1.8     0.73            -2.54
+   flat in 1/beta, [0.15, 1]   ln B 7.18 +- 0.03  (100 draws 7.18);  median beta 1.67, 95% upper 3.48 +- 0.08
+   log-uniform, [1, 6.67]      ln B 7.02 +- 0.04  (100 draws 7.02);  median beta 2.03, 95% upper 4.07 +- 0.14
+   flat in beta, [1, 6.5]      ln B 6.76 +- 0.06  (100 draws 6.75);  median beta 2.49, 95% upper 4.69 +- 0.24
+   flat in beta, [1, 5]        ln B 7.04 +- 0.06  (100 draws 7.05);  median beta 2.44, 95% upper 4.26 +- 0.06
+   flat in beta, [1, 4]        ln B 7.24 +- 0.05  (100 draws 7.25);  median beta 2.33, 95% upper 3.71 +- 0.02
+
+CMB + ISW
+ beta   ln Z stratified    ln Z 100 draws    ESS   largest weight   shift of a*^2 (sd)
+ 1.00    -0.63 +- 0.08       -0.63           57.8     0.05            -0.50
+ 1.25    -0.68 +- 0.02       -0.68           90.9     0.02            -0.34
+ 1.50    -0.67 +- 0.02       -0.67          113.0     0.01            -0.42
+ 2.00    -0.82 +- 0.04       -0.82           98.9     0.02            -0.66
+ 3.00    -1.90 +- 0.10       -1.95           46.2     0.06            -1.37
+ 4.00    -3.14 +- 0.30       -3.61            7.9     0.30            -2.21
+ 5.00    -3.86 +- 0.70       -5.31            2.5     0.61            -2.57
+ 6.50    -4.96 +- 1.36       -8.12            1.4     0.84            -2.64
+   flat in 1/beta, [0.15, 1]   ln B 6.34 +- 0.03  (100 draws 6.33);  median beta 1.43, 95% upper 2.72 +- 0.08
+   log-uniform, [1, 6.67]      ln B 6.01 +- 0.04  (100 draws 5.99);  median beta 1.63, 95% upper 3.24 +- 0.23
+   flat in beta, [1, 6.5]      ln B 5.55 +- 0.06  (100 draws 5.49);  median beta 1.91, 95% upper 4.08 +- 0.48
+   flat in beta, [1, 5]        ln B 5.85 +- 0.05  (100 draws 5.81);  median beta 1.89, 95% upper 3.71 +- 0.24
+   flat in beta, [1, 4]        ln B 6.10 +- 0.04  (100 draws 6.08);  median beta 1.86, 95% upper 3.33 +- 0.08

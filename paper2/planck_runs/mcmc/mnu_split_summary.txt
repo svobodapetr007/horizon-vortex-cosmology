@@ -1,0 +1,6 @@
+NO lcdm    n=40  dchi2 mean +0.433 +- 0.069  scatter 0.43  range -0.36..+1.64   ln(Z_split/Z_deg) = -0.195 +- 0.031   corr(mnu,dchi2) -0.47
+NO ratppf  n=40  dchi2 mean +0.091 +- 0.072  scatter 0.45  range -0.71..+0.97   ln(Z_split/Z_deg) = -0.020 +- 0.036   corr(mnu,dchi2) -0.11
+NO shift of ln B (law vs LCDM) = +0.175 +- 0.048
+IO lcdm    n=14  dchi2 mean +0.381 +- 0.123  scatter 0.46  range -0.59..+1.07   ln(Z_split/Z_deg) = -0.165 +- 0.062   corr(mnu,dchi2) -0.57
+IO ratppf  n=14  dchi2 mean +0.081 +- 0.123  scatter 0.46  range -0.66..+0.79   ln(Z_split/Z_deg) = -0.016 +- 0.061   corr(mnu,dchi2) -0.53
+IO shift of ln B (law vs LCDM) = +0.150 +- 0.088

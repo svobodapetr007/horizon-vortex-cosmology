@@ -1,0 +1,5 @@
+lcdm      shear S8 0.8144 +- 0.0072: KiDS-Legacy -0.03 sigma (d ln B +0.00); HSC Y3 C_l +1.17 sigma (d ln B +0.00); HSC Y3 2PCF +1.42 sigma (d ln B +0.00); DES Y6 shear +1.54 sigma (d ln B +0.00); 
+w0wa      shear S8 0.8161 +- 0.0094: KiDS-Legacy +0.06 sigma (d ln B -0.05); HSC Y3 C_l +1.20 sigma (d ln B -0.06); HSC Y3 2PCF +1.45 sigma (d ln B -0.06); DES Y6 shear +1.56 sigma (d ln B -0.07); 
+ratppf    shear S8 0.8109 +- 0.0075: KiDS-Legacy -0.18 sigma (d ln B -0.01); HSC Y3 C_l +1.06 sigma (d ln B +0.12); HSC Y3 2PCF +1.31 sigma (d ln B +0.15); DES Y6 shear +1.36 sigma (d ln B +0.25); 
+ratbraid  shear S8 0.8482 +- 0.0105: KiDS-Legacy +1.74 sigma (d ln B -1.62); HSC Y3 C_l +2.15 sigma (d ln B -1.64); HSC Y3 2PCF +2.42 sigma (d ln B -1.94); DES Y6 shear +3.01 sigma (d ln B -3.34); 
+braided, smoothed evidence: KiDS-Legacy -1.62, HSC Y3 C_l -1.65, HSC Y3 2PCF -1.95, DES Y6 shear -3.37

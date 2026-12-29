@@ -1,0 +1,21 @@
+assumed correlation +0.00: d ln B  w0wa -0.97, ratppf -0.48, ratbraid -5.56
+assumed correlation -0.41: d ln B  w0wa -1.17, ratppf -0.68, ratbraid -5.55
+assumed correlation -0.59: d ln B  w0wa -1.36, ratppf -0.84, ratbraid -5.81
+S8 alone, no Omega_m information: d ln B  w0wa -1.27, ratppf -0.78, ratbraid -5.63
+w0wa with DES Y6 added: w0 -0.807 +- 0.057 -> -0.824 +- 0.054; wa -0.725 +- 0.226 -> -0.601 +- 0.206; S8 0.828 +- 0.008 -> 0.816 +- 0.007; Omega_m 0.313 +- 0.005 -> 0.311 +- 0.005
+   DES paper (own full analysis, CMB + SN + BAO -> + 3x2pt): w0 -0.80 -> -0.82, wa -0.72 -> -0.63, S8 0.833 -> 0.823, Omega_m 0.313 -> 0.311
+DES, ratppf: d ln B smoothed in a*^2 with anchor at 0: -0.67 (direct -0.68); <a*^2> 0.139; smallest a*^2 in chain 0.0134; ln L at a*^2 = 0: -2.31 (LCDM -1.97)
+DES, ratbraid: d ln B smoothed in a*^2 with anchor at 0: -5.56 (direct -5.55); <a*^2> 0.059; smallest a*^2 in chain 0.0138; ln L at a*^2 = 0: -0.38 (LCDM -1.97)
+DES + Lya, ratppf: d ln B smoothed in a*^2 with anchor at 0: -1.67 (direct -1.68); <a*^2> 0.127; smallest a*^2 in chain 0.0134; ln L at a*^2 = 0: -3.31 (LCDM -2.82)
+DES + Lya, ratbraid: d ln B smoothed in a*^2 with anchor at 0: -6.26 (direct -6.30); <a*^2> 0.052; smallest a*^2 in chain 0.0138; ln L at a*^2 = 0: -1.72 (LCDM -2.82)
+ratbraid_b1 mean: S8_eff 0.8482, +3.84 sigma; d ln B smoothed -5.43, direct -5.38
+ratbraid_b1 shear: S8_eff 0.8401, +3.47 sigma; d ln B smoothed -4.24, direct -4.17
+ratbraid mean: S8_eff 0.8524, +3.86 sigma; d ln B smoothed -5.56, direct -5.55
+ratbraid shear: S8_eff 0.8482, +3.72 sigma; d ln B smoothed -5.09, direct -5.04
+ratbraid_b3 mean: S8_eff 0.8945, +4.57 sigma; d ln B smoothed -7.82, direct -8.24
+ratbraid_b3 shear: S8_eff 0.9029, +4.55 sigma; d ln B smoothed -8.08, direct -8.48
+braided lensing boost scaled by 1.00 (screening on small scales): S8_eff 0.852, d ln B -5.56
+braided lensing boost scaled by 0.75 (screening on small scales): S8_eff 0.845, d ln B -4.51
+braided lensing boost scaled by 0.50 (screening on small scales): S8_eff 0.837, d ln B -3.30
+braided lensing boost scaled by 0.25 (screening on small scales): S8_eff 0.829, d ln B -2.02
+braided lensing boost scaled by 0.00 (screening on small scales): S8_eff 0.821, d ln B -0.80

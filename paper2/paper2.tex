@@ -1,0 +1,512 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{noto}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+\definecolor{accentblue}{RGB}{20, 60, 130}
+\hypersetup{colorlinks=true, linkcolor=accentblue, citecolor=accentblue, urlcolor=accentblue,
+  pdftitle={A Bounded One-Parameter Phantom-Crossing Law Against the 2026 Data}, pdfauthor={Petr Svoboda}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{3em}
+\newcommand{\LCDM}{\Lambda\text{CDM}}
+\newcommand{\wowa}{w_0w_a\text{CDM}}
+\newcommand{\Lya}{\text{Ly}\alpha}
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+\newcommand{\lnB}{\ln B}
+
+\title{{\Large\textbf{A Bounded One-Parameter Phantom-Crossing Law\\ Against the 2026 Data}\par}\vspace{0.5em}
+\large Lyman-$\alpha$ Full Shape, DES Year 6 Lensing, Neutrino Mass and Ground-Based CMB}
+\author{\textbf{Petr Svoboda}}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+\noindent
+A dark-energy law with one free parameter, $w(z) = -1 + 2a_*^2\,[1-\Omega_m(1+z)^3]/[1+\Omega_m(1+z)^3]$ with $a_*^2 \in [0,1/4]$, was recently shown to have a Bayesian evidence of $\lnB = 5.5$ over $\LCDM$ and $5.2$ over $\wowa$ for Planck PR4, ACT DR6 lensing, DESI DR2 and DES-Dovekie supernovae. We test it against data that were not used there. The DESI DR2 Lyman-$\alpha$ full-shape measurement lowers $\lnB$ over $\LCDM$ to $4.7$. Adding DES Year 6 $3\times2$pt, compressed to $S_8$ and $\Omega_m$, lowers it to $3.9$ ($2.5$ to $5.1$, depending on whether the prediction is made for lens galaxies or for shear). With Pantheon+ supernovae it is $2.7$ ($1.5$ to $3.8$), our lowest value. The evidence over $\LCDM$ is therefore moderate, not strong. The lead over $\wowa$ stays between $5.2$ and $5.9$ for the DES-Dovekie, Pantheon+ and DES-Y5 samples, mostly because the law has one parameter instead of two. With a free neutrino mass the law allows $\Sigma m_\nu < 0.098$\,eV (95\%), against $0.075$\,eV in $\LCDM$. A compressed test with CMB data from Planck, ACT and SPT-3G shifts $\lnB$ by about $+0.4$, with a range of $-0.3$ to $+1.3$ between two published compressions. A kinetic-braiding extension, favoured by the earlier data, predicts an effective $S_8$ of $0.852$, which is $3.9\sigma$ from DES Year 6; it is disfavoured unless nonlinear screening, which we do not calculate, suppresses its lensing signal. Other one-parameter crossing laws fit the expansion history about as well. What is specific to this law is that its crossing redshift and its amplitude ceiling are fixed in advance.
+\end{abstract}
+
+\tableofcontents
+\bigskip\hrule\bigskip
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+DESI DR2 baryon acoustic oscillations (BAO) \cite{DESI2025}, combined with the cosmic microwave background (CMB) and Type~Ia supernovae, prefer a dark-energy equation of state that crosses $w=-1$. The usual two-parameter description, $w(a) = w_0 + w_a(1-a)$ \cite{Chevallier2001,Linder2003}, improves the fit. Its Bayesian evidence over $\LCDM$ is nevertheless inconclusive \cite{Ong2025,Ong2026}, because the two parameters are drawn from a wide prior.
+
+In an earlier paper \cite{Svoboda2026} (hereafter v3.0) we tested a law with one parameter, a crossing redshift fixed by the matter density, and an amplitude that cannot exceed a ceiling set in advance. On Planck PR4, ACT DR6 lensing, DESI DR2 and DES-Dovekie, it reached $\lnB = 5.54$ over $\LCDM$ and $5.18$ over $\wowa$. A covariant extension with kinetic gravity braiding reached $7.34$.
+
+Evidence values of this size are easy to lose when new data arrive. Several relevant data sets were published in 2026 or left out of v3.0, and each of them could have broken the law:
+\begin{itemize}
+\item the DESI DR2 $\Lya$ full-shape analysis \cite{DESILya2026}, which measures the expansion geometry at $z=2.33$, where the law is close to its lower bound;
+\item the DES Year 6 $3\times2$pt analysis \cite{DESY6}, the first direct test of the law with late-time lensing and growth;
+\item primary CMB data from ACT and SPT-3G combined with Planck (CMB-SPA) \cite{SPT3G2025}, through the CMBComp compression \cite{CMBComp2026};
+\item a free neutrino mass, other supernova samples, and galaxy--ISW amplitudes with measured redshift distributions.
+\end{itemize}
+
+\paragraph{Results in brief.}
+\begin{enumerate}
+\item The lead of the law over $\wowa$ is stable, at $\Delta\lnB$ between $5.2$ and $5.9$ for the DES-Dovekie, Pantheon+ and DES-Y5 supernovae, with and without the $\Lya$ and DES Year 6 data. Union3 is excluded because reweighting fails for $\wowa$ (\S\ref{sec:sn}).
+\item Its lead over $\LCDM$ falls from $5.5$ to $3.9$ when the $\Lya$ and DES Year 6 data are added, and to $2.7$ with Pantheon+ supernovae. On the scale of ref.~\cite{Trotta2008}, strong evidence has become moderate evidence.
+\item The braided extension predicts an $S_8$ that is $3.9\sigma$ above the DES Year 6 value. It is disfavoured unless its lensing signal is screened on small scales.
+\item The law relaxes the upper limit on the neutrino mass by about $30\%$, but the posterior still peaks at zero.
+\end{enumerate}
+
+% ======================================================================
+\section{Model and Data}
+\label{sec:model}
+
+\subsection{The law}
+With $u \equiv \Omega_m(1+z)^3$, the equation of state and the dark-energy density are
+\begin{equation}
+\label{eq:law}
+w(z) = -1 + 2a_*^2\,\frac{1-u}{1+u}, \qquad
+\frac{\rho_{\rm DE}(z)}{\rho_{\rm DE,0}} = \left[\frac{u\,(1+\Omega_m)^2}{\Omega_m\,(1+u)^2}\right]^{2a_*^2}.
+\end{equation}
+The law crosses $w=-1$ at $z_c = \Omega_m^{-1/3}-1$, which is $0.470 \pm 0.007$ for the v3.0 posterior, and stays between $-1-2a_*^2$ and $-1+2a_*^2$ at all times. The prior is $a_*^2 \sim \mathcal U[0, 1/4]$.
+
+\paragraph{Origin of the prior and the crossing.} The ceiling $a_*^2 \le 1/4$ and the crossing condition $u=1$ were motivated in v3.0 by the horizon structure of an equal-spin five-dimensional black hole. That picture is a motivation and not a derivation, and none of the tests below depends on it. We treat Eq.~\eqref{eq:law} as a phenomenological law. Its crossing, its ceiling and its shape were fixed in v3.0, before we compared it with any of the new data. This is not a blind test, however: most of the new measurements were already public when v3.0 was written.
+
+\paragraph{Perturbations.} Our main model, ``the law'' in what follows, uses the parametrized post-Friedmann (PPF) prescription \cite{Hu2007,Fang2008}, as does $\wowa$. The braided extension \cite{Deffayet2010} has the same expansion history but modifies growth and lensing. It is described in \S\ref{sec:braided}.
+
+\subsection{Baseline chains}
+The starting point is the set of converged v3.0 chains for $\LCDM$, $\wowa$, the law, and the braided extension. They use Planck 2018 low-$\ell$ TT and EE \cite{Planck2020Likelihood}, Planck PR4 CamSpec high-$\ell$ TTTEEE \cite{Rosenberg2022}, ACT DR6 + Planck PR4 lensing \cite{Madhavacheril2024,Qu2024,Carron2022}, DESI DR2 BAO \cite{DESI2025} and DES-Dovekie supernovae \cite{DESDovekie2025}, with one massive neutrino state of $0.06$\,eV. The $\wowa$ prior is DESI's box, $w_0 \in [-3,1]$ and $w_a \in [-3,2]$. The evidence error of v3.0 is about $0.3$ in $\lnB$ and applies to all results here.
+
+\subsection{New data}
+\begin{itemize}
+\item \textbf{DESI DR2 $\Lya$ full shape} \cite{DESILya2026}: $D_M/r_d = 39.32 \pm 0.33$ and $D_H/r_d = 8.600 \pm 0.066$ at $z=2.33$, with correlation $0.225$. It uses the same forests as the DR2 $\Lya$ BAO point, so it replaces that point.
+\item \textbf{DES Year 6 $3\times2$pt} \cite{DESY6}: $S_8 = 0.789 \pm 0.012$ and $\Omega_m = 0.333^{+0.023}_{-0.028}$ in $\LCDM$.
+\item \textbf{Other cosmic-shear surveys}: KiDS-Legacy, $S_8 = 0.815^{+0.016}_{-0.021}$ \cite{KiDSLegacy2025}; HSC Year 3, $S_8 = 0.776^{+0.032}_{-0.033}$ from power spectra \cite{HSCCl2023} and $0.769^{+0.031}_{-0.034}$ from correlation functions \cite{HSCxi2023}.
+\item \textbf{CMB-SPA}: the compressed likelihoods of CMBComp \cite{CMBComp2026}.
+\item \textbf{Supernovae}: Pantheon+ \cite{PantheonPlus2022}, DES-Y5 \cite{DESY5SN2024} and Union3 \cite{Union32023}, each in place of DES-Dovekie.
+\item \textbf{Galaxy--ISW}: the unWISE amplitudes of ref.~\cite{Krolewski2022}, with the measured redshift distributions distributed with ref.~\cite{Farren2023}.
+\end{itemize}
+
+\subsection{Methods}
+\label{sec:methods}
+\paragraph{Reweighting.} For a new or replaced data set, each chain sample is reweighted by $\exp(-\Delta\chi^2/2)$, and the evidence changes by $\ln\langle\exp(-\Delta\chi^2/2)\rangle$ over the posterior. When several data sets change, their $\Delta\chi^2$ are added sample by sample before averaging, so the combined results are exact and not sums of separate shifts. We monitor the Kish effective sample size (ESS) and the Pareto tail index $\hat k$ of the weights \cite{Vehtari2015}.
+
+\paragraph{Independent check.} The law reduces to $\LCDM$ at $a_*^2 = 0$. Its evidence over $\LCDM$ can therefore also be estimated from the posterior density at $a_*^2 = 0$, using only the law's own chain (the Savage--Dickey ratio). The chains contain few samples that close to zero, so the density must be extrapolated, and we use this only as a check. It returns $5.51 \pm 0.14$ for the v3.0 baseline, against $5.54$ from the direct estimate.
+
+\paragraph{Neutrino mass.} Two further full-likelihood analyses, for $\LCDM$ and for the law, vary $\Sigma m_\nu$ with a flat prior on $[0, 0.6]$\,eV and three equal masses.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l c c c c}
+\toprule
+Data & Law & $\wowa$ & Law $-$ $\wowa$ & Braided, $\beta=1.5$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{DES-Dovekie supernovae}} \\
+v3.0 baseline & $5.54$ & $0.36$ & $5.2$ & $7.34$ \\
++ $\Lya$ full shape & $4.66$ & $-0.54$ & $5.2$ & $6.32$ \\
++ DES Y6$^{a}$ & $4.86$ ($3.4$ to $6.1$) & $-0.81$ & $5.7$ & $1.8^{b}$ \\
++ both$^{a}$ & $3.86$ ($2.5$ to $5.1$) & $-1.75$ & $5.6$ & $1.0^{b}$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{Pantheon+ supernovae}} \\
+baseline & $4.19$ & $-1.29$ & $5.5$ & $5.99$ \\
++ $\Lya$ full shape & $3.42$ & $-2.03$ & $5.4$ & $5.09$ \\
++ DES Y6$^{a}$ & $3.56$ ($2.3$ to $4.6$) & $-2.31$ & $5.9$ & $1.2^{b}$ \\
++ both$^{a}$ & $\mathbf{2.69}$ ($1.5$ to $3.8$) & $-3.09$ & $5.8$ & $0.5^{b}$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{DES-Y5 supernovae}} \\
+baseline & $9.27$ & $3.92$ & $5.3$ & $10.85$ \\
++ $\Lya$ full shape & $8.21$ & $2.86$ & $5.3$ & $9.63$ \\
++ DES Y6$^{a}$ & $8.25$ ($6.2$ to $9.9$) & $2.76$ & $5.5$ & $3.2^{b}$ \\
++ both$^{a}$ & $7.01$ ($5.1$ to $8.7$) & $1.63$ & $5.4$ & $2.3^{b}$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{Other changes to the DES-Dovekie baseline}} \\
+CMB-SPA for Planck$^{c}$ & $+0.4$ ($-0.3$ to $+1.3$) & $+0.5$ ($-0.6$ to $+2.1$) & $5.2$ ($4.5$ to $5.5$) & not tested \\
+Free neutrino mass$^{d}$ & $5.0 \pm 0.3$ & not run & -- & not run \\
+\bottomrule
+\end{tabular}
+\caption{Bayesian evidence $\lnB$ against $\LCDM$. The v3.0 evidence error of about $0.3$ applies throughout; reweighting adds at most $0.06$ for the law and $\wowa$.
+$^{a}$DES Y6 is compressed to $S_8$ and $\Omega_m$. The central value averages the theoretical ratios for shear and lens galaxies (Eq.~\ref{eq:s8}); the range runs from the lens-galaxy ratio alone to the shear ratio alone, against the same DES data.
+$^{b}$Approximate: these values rest on an ESS of about $2\%$ or less.
+$^{c}$The entries for the law and $\wowa$ are \emph{shifts} of $\lnB$, not values. Compressed CMB data, DESI DR2 BAO and DES-Dovekie, without DES Y6. The shift for the law is the same, to within $0.05$, with the $\Lya$ BAO point and with the $\Lya$ full shape, so it can be applied to either of the first two rows. We quote a shift because compressed CMB data miss $0.6$ to $0.7$ of the full-chain $\lnB$. The range spans the two published compressions (\S\ref{sec:spa}).
+$^{d}$Prior $\Sigma m_\nu \in [0, 0.6]$\,eV. With lower limits set by the oscillation data, the value is about $5.9$ for normal and $6.4$ for inverted ordering. The $\Lya$ full shape lowers the tabulated value by $0.85$.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_evidence.pdf}
+\caption{Evidence of the law and of $\wowa$ against $\LCDM$ for three supernova samples. Lines on the DES Y6 rows show the range between the lens-galaxy and shear predictions. The evidence error of about $0.3$ common to all points is not drawn, so points without lines are not free of error. Shading marks the evidence categories of ref.~\cite{Trotta2008}. The lead over $\LCDM$ depends strongly on the data; the distance between the two models does not.}
+\label{fig:evidence}
+\end{figure}
+
+% ======================================================================
+\section{Expansion History}
+\label{sec:expansion}
+
+\subsection{Lyman-\texorpdfstring{$\alpha$}{alpha} full shape}
+\label{sec:lya}
+The $\Lya$ full-shape analysis adds the Alcock--Paczy\'nski information in the broadband correlation function, which gives $D_M/D_H = 4.578 \pm 0.052$ at $z=2.33$. The law predicts $4.486 \pm 0.012$, $\wowa$ predicts $4.485 \pm 0.013$, and $\LCDM$ predicts $4.518 \pm 0.009$ (Fig.~\ref{fig:lya}). All three lie below the measurement: the law by $1.7\sigma$ and $\LCDM$ by $1.1\sigma$.
+
+This costs the law $0.88$ in $\lnB$ and $\wowa$ $0.90$. The two dynamical models are affected equally, because they predict nearly the same geometry at this redshift. The amplitude decreases from $a_*^2 = 0.151 \pm 0.042$ to $0.142 \pm 0.043$.
+
+Three checks support the result. Our distances reproduce the BAO $\chi^2$ stored in the chains to better than $0.01$. In $\LCDM$ the DESI data with the new point give $\Omega_m = 0.3019 \pm 0.0077$, against the published $0.3012 \pm 0.0079$. Reweighting $\wowa$ gives $w_0 = -0.822$ and $w_a = -0.67$, against the published $-0.821$ and $-0.65$ for a similar combination. If we keep the old BAO point and add only the broadband measurement, the cost to the law is $0.86$ instead of $0.88$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.74\textwidth]{fig_lya.pdf}
+\caption{The ratio $D_M/D_H$ at $z=2.33$: DESI measurements (black) and the predictions of the baseline chains. The shaded band is the broadband Alcock--Paczy\'nski measurement.}
+\label{fig:lya}
+\end{figure}
+
+\subsection{Do the data sets agree with each other?}
+\label{sec:susp}
+We measure the agreement between BAO, supernovae and CMB with the Suspiciousness statistic \cite{Handley2019}, following ref.~\cite{Ong2026}. This is a geometric test: the CMB enters through the Planck 2018 distance priors \cite{Chen2019}, without lensing or high-$\ell$ information, and the evidences come from nested sampling \cite{Speagle2020}. For BAO against DES-Dovekie in $\LCDM$ we find $1.93 \pm 0.07\sigma$, in agreement with the $1.96 \pm 0.04\sigma$ of ref.~\cite{Ong2026}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c}
+\toprule
+Tension & $\LCDM$ & $\wowa$ & Law \\
+\midrule
+BAO vs supernovae & $1.9\sigma$ & $1.7\sigma$ & $1.1\sigma$ \\
+CMB vs supernovae & $0.8\sigma$ & $1.6\sigma$ & $0.7\sigma$ \\
+CMB vs BAO & $1.3\sigma$ & $0.4\sigma$ & $0.0\sigma$ \\
+CMB vs BAO + supernovae & $1.2\sigma$ & $0.2\sigma$ & $0.3\sigma$ \\
+All three & $1.7\sigma$ & $1.1\sigma$ & $0.4\sigma$ \\
+\bottomrule
+\end{tabular}
+\caption{Tension between data sets within each model, from the Suspiciousness statistic (geometry only).}
+\label{tab:susp}
+\end{table}
+
+The data sets agree best within the law. The difference from $\wowa$ appears only where supernovae are compared directly with BAO or the CMB; for the CMB against BAO, $\wowa$ does about as well. None of the $\LCDM$ tensions is significant, so this is better agreement and not the solution of a crisis.
+
+\subsection{A weak point: BAO alone prefer a larger amplitude}
+\label{sec:ceiling}
+If the ceiling is lifted to $a_*^2 \le 1$, BAO alone give $a_*^2 = 0.48$ ($0.25$ to $0.70$ at $68\%$), while supernovae alone give $0.14$ ($0.07$ to $0.22$) and all three data sets give $0.137$ ($0.091$ to $0.183$) (Fig.~\ref{fig:astar}). The ceiling of $1/4$ lies at the lower edge of the BAO interval. BAO and CMB together give $0.27$ ($0.16$ to $0.40$), so it is the supernovae that bring the amplitude well below the ceiling. The combined fit stays well below the ceiling, but if future BAO data sharpen around their present best value, the law with its ceiling will be in conflict with them.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.64\textwidth]{fig_astar_data.pdf}
+\caption{Amplitude $a_*^2$ from each type of data with the ceiling lifted to $1$ (geometry only). The CMB alone does not constrain it.}
+\label{fig:astar}
+\end{figure}
+
+\subsection{Choice of supernova sample}
+\label{sec:sn}
+The lead over $\LCDM$ depends strongly on the supernovae. With DES-Y5 instead of DES-Dovekie it is $9.27$, falling to $7.01$ ($5.1$ to $8.7$) with both new data sets. With Pantheon+ it is $4.19$, falling to $2.69$ ($1.5$ to $3.8$). The Pantheon+ value is our lowest. It keeps an ESS of about $1\,370$ for both the law ($22\%$ of the original) and $\wowa$ ($11\%$) and of $3\,690$ for $\LCDM$ ($62\%$), with $\hat k < 0.4$ for all three, and the independent check of \S\ref{sec:methods} gives $2.9 \pm 0.3$.
+
+DES-Y5 is an earlier calibration of the supernovae in DES-Dovekie, and we show it only for comparison. The lead over $\wowa$ is much more stable: $5.2$ to $5.9$ for all three samples and all data combinations.
+
+Union3 is left out of Table~\ref{tab:main} because reweighting fails for $\wowa$: only $37$ of about $12\,000$ effective samples survive, so its evidence and the law's lead over it cannot be trusted. Reweighting works for the law and for $\LCDM$. There $\lnB$ is $7.15$, or $4.6$ with both new data sets, between the Pantheon+ and DES-Y5 values.
+
+% ======================================================================
+\section{Neutrino Mass}
+\label{sec:mnu}
+
+With $\Sigma m_\nu$ free, the law gives $\Sigma m_\nu < 0.098$\,eV ($95\%$) and $\LCDM$ gives $< 0.075$\,eV (Fig.~\ref{fig:mnu}). The limit is $1.30 \pm 0.05$ times weaker. Both posteriors peak at zero, so the law eases the pressure on the minimum of $0.059$\,eV allowed by the oscillation data in normal ordering, but does not remove it: $22\%$ of the law's posterior lies above that minimum, against $11\%$ in $\LCDM$. The $\Lya$ full shape changes the limits only slightly, to $0.103$ and $0.079$\,eV, and lowers $\lnB$ with a free mass by $0.85$.
+
+The evidence of the law with a free mass is $\lnB = 5.0 \pm 0.3$, lower than the $5.5$ found with a fixed mass. About $0.4$ of this difference comes from describing the neutrinos by three equal masses instead of a single massive state, which improves $\LCDM$ more than the law. Restricting the prior to the range allowed by each ordering, with the measured mass splittings, gives about $5.9 \pm 0.3$ for normal and $6.4 \pm 0.4$ for inverted ordering. Most of that increase comes from the restricted prior ($0.7$ and $1.3$), which $\LCDM$ tolerates less well, and little from the splittings (less than $0.2$ in each case).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.60\textwidth]{fig_mnu.pdf}
+\caption{Posterior of the neutrino mass sum from full-likelihood chains. Dotted lines mark the smallest sums allowed in normal (NO) and inverted (IO) ordering.}
+\label{fig:mnu}
+\end{figure}
+
+% ======================================================================
+\section{Weak Lensing}
+\label{sec:lensing}
+
+\subsection{What a \texorpdfstring{$\Lambda$CDM}{LCDM} lensing analysis would infer}
+Published values of $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ assume $\LCDM$. In another model, lensing also depends on the distances, the growth history and the relation between matter and light deflection. We therefore calculate the $S_8$ that a $\LCDM$ analysis would infer. For $24$ posterior samples of each model we compute a reference $\LCDM$ model with the same physical densities, $H_0$ and primordial spectrum, using linear theory, and set
+\begin{equation}
+\label{eq:s8}
+S_8^{\rm inferred} = r\,S_8^{\rm ref}, \qquad
+r_{\rm shear} = \Bigl\langle \sqrt{C_\ell^{\kappa\kappa}/C_\ell^{\kappa\kappa,\rm ref}} \Bigr\rangle, \qquad
+r_{\rm lens} = \Bigl\langle W/W^{\rm ref} \Bigr\rangle .
+\end{equation}
+\begin{itemize}
+\item \emph{Shear}: $C_\ell^{\kappa\kappa}$ is the convergence spectrum. The average runs over $50 \le \ell \le 1000$, uniformly in $\ln\ell$, and over four source bins at the DES Y6 mean redshifts, with approximate weights $0.1$, $0.2$, $0.35$ and $0.35$.
+\item \emph{Lens galaxies}: $W$ is the linear Weyl potential, which galaxy--galaxy lensing and clustering measure together. The average runs over $0.05 \le k \le 0.3\,\text{Mpc}^{-1}$ and the five lens bins used by DES Y6.
+\end{itemize}
+A smooth fit in $\Omega_m$ and the dark-energy parameters extends $r$ to the full chains. For $3\times2$pt we use the mean of $r_{\rm shear}$ and $r_{\rm lens}$, and we take the results for each ratio alone as the uncertainty of the method. In all three cases the prediction is compared with the \emph{same} data, the published $3\times2$pt values of $S_8$ and $\Omega_m$; only the theoretical ratio changes. We take the correlation of the two published values as $-0.41$, inferred from the published error on $\sigma_8$; any value between $0$ and $-0.59$ changes $\lnB$ of the law by $0.2$ or less.
+
+This is a compressed test. It has no nuisance parameters or scale cuts of its own, and it cannot replace the DES likelihood. It does reproduce the result of DES's own analysis of $\wowa$ \cite{DESY6w0wa}: adding DES Y6 moves our $(w_0, w_a)$ to $(-0.82, -0.60)$, against their $(-0.82, -0.63)$.
+
+\subsection{DES Year 6}
+\label{sec:des}
+For $3\times2$pt the inferred values are $S_8 = 0.814$ for $\LCDM$, $0.820$ for the law and $0.824$ for $\wowa$ (Fig.~\ref{fig:s8}). They lie $1.8\sigma$, $2.2\sigma$ and $2.4\sigma$ above the DES Y6 value. DES Y6 thus disagrees mildly with all three models, and slightly more with the dynamical ones. The change in $\lnB$ is $-0.7$ for the law and $-1.2$ for $\wowa$.
+
+The sign of this change depends on the ratio used. With $r_{\rm shear}$ alone the law gains $0.5$; with $r_{\rm lens}$ alone it loses $2.1$. The data are the same in both cases. The difference arises because the law's inferred $S_8$ is $0.811$ for shear, slightly below $\LCDM$, but $0.830$ for lens galaxies.
+
+As a cross-check we compared each ratio with the matching DES Y6 subset instead. Against cosmic shear alone ($S_8 = 0.783^{+0.019}_{-0.015}$) the law gains $0.2$. Against galaxy--galaxy lensing and clustering ($0.743 \pm 0.023$) it loses $2.4$, but there $\LCDM$ itself is $3.0\sigma$ too high. These subsets overlap with the $3\times2$pt data and are not used in Table~\ref{tab:main}.
+
+\subsection{KiDS-Legacy and HSC}
+\label{sec:kids}
+These surveys measure cosmic shear only. For shear alone, the law's inferred value is $S_8 = 0.811 \pm 0.008$, lower than its $3\times2$pt value of $0.820$, because its distances reduce the shear signal at a given matter amplitude. This is slightly \emph{below} KiDS-Legacy ($0.815$), by $0.2\sigma$. $\LCDM$ ($0.814$) and $\wowa$ ($0.816$) agree with KiDS-Legacy equally well. HSC Year 3 is lower than all three models, by $1.1$ to $1.5\sigma$.
+
+The surveys differ from one another by about as much as the models do. We therefore show all three and add only DES Y6 to the evidence. The law passes these tests, but they do not favour it.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_s8.pdf}
+\caption{The $S_8$ that a $\LCDM$ analysis would infer from each model, compared with the surveys. Left: $3\times2$pt. Right: cosmic shear only. The braided extension is discussed in \S\ref{sec:braided}.}
+\label{fig:s8}
+\end{figure}
+
+% ======================================================================
+\section{The Braided Extension}
+\label{sec:braided}
+
+The braided extension realizes the law in a covariant theory with kinetic gravity braiding \cite{Deffayet2010,BelliniSawicki2014}, computed with \texttt{hi\_class} \cite{Zumalacarregui2017}. The braiding function is $\alpha_B = \beta\,c_{\min}(a_*^2)\,\Omega_{\rm DE}$, where $c_{\min}$ is the smallest stable amplitude, so that $\beta \ge 1$. In v3.0 the value $\beta = 1.5$ was fixed in advance and gave $\lnB = 7.34$. Braiding strengthens light deflection by $6\%$ today, which improves the fit to CMB lensing.
+
+\paragraph{The strength is not measured.} We re-evaluated the CMB likelihood for up to $124$ posterior samples at each of eight values of $\beta$. The evidence varies by less than $0.5$ between $\beta = 1$ and $3$ and falls beyond that. With $\beta$ free, $\lnB$ is $7.2$ for a prior flat in $1/\beta$, $7.0$ for a prior flat in $\ln\beta$ and $6.8$ for a flat prior.
+
+\paragraph{Galaxy--ISW.} Braiding suppresses the correlation between galaxies and the ISW effect. For unWISE we find amplitudes relative to $\LCDM$ of $0.76$ (Blue) and $0.50$ (Green), against measured values of $0.73 \pm 0.34$ and $1.00 \pm 0.39$ \cite{Krolewski2022}. This costs $0.7$ in $\lnB$ at $\beta = 1.5$. (We leave out the Red sample because no measured redshift distribution is released for it; ref.~\cite{Farren2023} does not use it either. Adding it with an approximate Gaussian distribution would cost a further $0.4$.) With $\beta$ free and ISW included, $\lnB$ is $6.34$, $6.01$ and $5.55$ for the three priors. The law without braiding has $5.43$, so the lead of the braided extension is only $0.1$ to $0.9$ even before DES Y6 is considered.
+
+\paragraph{DES Year 6.} The stronger light deflection raises the inferred $S_8$ to $0.852 \pm 0.011$, which is $3.9\sigma$ above DES Y6. The evidence falls by $5.6$, to $1.8$, and to $1.0$ with the $\Lya$ full shape. No allowed value of $\beta$ avoids this: the cost is $5.4$ at $\beta = 1$ and $7.8$ at $\beta = 3$ (Fig.~\ref{fig:braided}). For shear only, the inferred value is $0.848$, which is $1.7\sigma$ above KiDS-Legacy and $2.2$ to $2.4\sigma$ above HSC Year 3.
+
+These penalties rest on few effective samples (about $1\%$), because DES Y6 pulls the braided posterior far from its original position. A second estimate, which models the likelihood as a smooth function of $a_*^2$ and is anchored at $a_*^2 = 0$, gives the same cost of $5.6$.
+
+\paragraph{Screening.} Theories with kinetic braiding generally contain a nonlinear screening mechanism that restores general relativity in dense regions. Our calculation is linear and ignores it. If screening removed half of the additional lensing signal on the scales measured by DES, the cost would be $3.3$ instead of $5.6$; if it removed all of it, $0.8$. Our conclusion is therefore conditional: \emph{the braided extension is disfavoured by DES Year 6 unless nonlinear screening suppresses its lensing signal, which we do not calculate.}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.66\textwidth]{fig_braided.pdf}
+\caption{Change of the braided extension's $\lnB$ with braiding strength. Grey: CMB data, relative to $\beta = 1.5$. Orange: cost of adding DES Y6, for the full lensing signal and for two levels of screening. For $\beta \ne 1.5$ the DES Y6 cost uses the posterior of the $\beta = 1.5$ chain and $8$ samples instead of $24$ for the lensing prediction.}
+\label{fig:braided}
+\end{figure}
+
+% ======================================================================
+\section{CMB Data Beyond Planck}
+\label{sec:spa}
+
+CMBComp \cite{CMBComp2026} compresses Planck, ACT DR6 and SPT-3G D1 (CMB-SPA) into the shift parameter $R$, the acoustic scale $\ell_A$ and the baryon density. We combine it with DESI DR2 BAO and DES-Dovekie and calculate the evidences by importance sampling.
+
+\paragraph{One likelihood for all models.} CMBComp provides different mean values for $\LCDM$ ($R = 1.7537$) and $\wowa$ ($R = 1.7481$), $1.8\sigma$ apart. This is appropriate for parameter estimation within one model. For model comparison it is not, because a Bayes factor requires the same data for both models. We therefore apply each version to all three models. For the comparison with Planck we extracted the same quantities from our own chains, with the BAO and supernova information removed; there the result does not depend on the model used ($R = 1.7498$ to $1.7507$).
+
+\paragraph{Result.} Relative to the Planck compression obtained from the same model, the version derived from $\wowa$ changes the law's $\lnB$ by $-0.3$ and the version derived from $\LCDM$ by $+1.3$ (with the $\Lya$ full shape, $-0.4$ and $+1.3$). To decide between them we use the results that ref.~\cite{CMBComp2026} gives for the \emph{full} CMB-SPA likelihood with DESI DR2 ($\Omega_m$ and $H_0$ in $\LCDM$, $w_0$ and $w_a$ in $\wowa$). All four are reproduced by a mean that lies $40$ to $54\%$ of the way from the $\wowa$ to the $\LCDM$ version. With this calibration the shift is $+0.4$, both with the $\Lya$ BAO point and with the $\Lya$ full shape, and the lead over $\wowa$ is $5.2$ ($4.5$ to $5.5$).
+
+CMB-SPA thus leaves our conclusions unchanged. It does not strengthen them either, because the sign of the shift depends on the compression. The CMB-SPA and DESI DR2 data also differ by $2.8\sigma$ within $\LCDM$ \cite{SPT3G2025}, which calls for caution in combining them.
+
+\paragraph{Neutrino mass.} The two compressions made for a free neutrino mass give $95\%$ limits of $0.055$ and $0.064$\,eV in $\LCDM$ and $0.071$ and $0.078$\,eV for the law. The law's limit is about $25\%$ weaker, similar to the $30\%$ found with Planck.
+
+% ======================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Is this law special?}
+\label{sec:rivals}
+Not in its fit. Table~\ref{tab:rivals} compares it with other laws that cross $w=-1$ with one parameter, including two proposed by Kessler et al.\ \cite{Kessler2025}. On DES-Dovekie they all lie within $0.5$ of each other in $\chi^2$. No single form is best for all supernova samples.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c l l}
+\toprule
+ & \multicolumn{4}{c}{$\Delta\chi^2$ gain over $\LCDM$} & & \\
+\cmidrule(lr){2-5}
+Law & Dovekie & Pantheon+ & Union3 & no SNe & Crossing redshift & Prior ceiling \\
+\midrule
+\textbf{This law} & $7.31$ & $5.54$ & $10.87$ & $5.17$ & fixed by $\Omega_m$ & $1/4$, in advance \\
+Kessler model 3 & $7.45$ & $5.67$ & $10.23$ & $4.95$ & moves with $w_0$ & none \\
+Kessler model 1 & $7.40$ & $3.98$ & $10.39$ & $4.61$ & moves with $w_0$ & none \\
+$w_0w_a$, crossing at $u=1$ & $6.99$ & $4.97$ & $10.92$ & $5.28$ & imposed, from this law & none \\
+Barboza--Alcaniz, $u=1$ & $6.97$ & $5.21$ & $10.92$ & $5.34$ & imposed, from this law & none \\
+\midrule
+\multicolumn{7}{l}{\emph{Two parameters, for reference}} \\
+This law, free crossing & $7.79$ & $5.79$ & $10.94$ & $5.70$ & fitted & $1/4$ lifted \\
+$\wowa$ & $7.82$ & $5.50$ & $10.92$ & $5.73$ & fitted & wide box \\
+\bottomrule
+\end{tabular}
+\caption{One-parameter crossing laws compared at their best fit (supernovae, DESI DR2 BAO, Planck 2018 distance priors and cosmic chronometers; the 2026 data are not included). Positive values are improvements over $\LCDM$. The best-fit crossing of Kessler models 1 and 3 is $z_c = 0.34$ and $0.43$ for DES-Dovekie and $0.46$ and $0.56$ for Union3. In this compressed comparison the amplitude of the law was allowed to exceed $1/4$. Its best fits are $0.13$, $0.11$, $0.24$ and $0.25$ in the order of the columns, so without supernovae (BAO, CMB and chronometers) it sits at the ceiling. The CMB pulls it down from the $0.48$ preferred by BAO alone (\S\ref{sec:ceiling}).}
+\label{tab:rivals}
+\end{table}
+
+We do not give Bayes factors for the rival laws. Without a limit set in advance, their evidence depends on an arbitrary prior range, and any range chosen now would be chosen with knowledge of the data. The same argument limits our own claim: most of the lead over $\wowa$ is the statistical reward for having one parameter with a narrow prior instead of two with a wide one, and any law of this class with a comparable prior would receive it.
+
+Two things are specific to this law. Its crossing redshift follows from $\Omega_m$ and is not fitted; fixing it costs no more than about $0.5$ in $\chi^2$ in these comparisons. Its amplitude has a ceiling that was set before the present data. Both can fail.
+
+\subsection{How strong is the evidence?}
+Against $\LCDM$, the full set of new data gives $\lnB = 3.9$ with DES-Dovekie and $2.7$ with Pantheon+. In v3.0 we estimated a heuristic penalty of about $1.4$ for having tried four forms before choosing this one. Subtracting it would leave about $2.5$, at the border between weak and moderate evidence, and $1.3$, which is weak. The preference over $\LCDM$ is suggestive, but it does not establish the law.
+
+\subsection{What the law does not do}
+\begin{itemize}
+\item It does not solve the Hubble tension: it lowers $H_0$ from $68.1$ to $67.0$\,km\,s$^{-1}$\,Mpc$^{-1}$.
+\item It does not solve the $S_8$ tension: it raises $S_8$ from $0.814$ to $0.825$. This is the parameter $\sigma_8\sqrt{\Omega_m/0.3}$ of the baseline chains; the values $0.820$ ($3\times2$pt) and $0.811$ (shear) of \S\ref{sec:lensing} are what a $\LCDM$ lensing analysis would infer from the same model.
+\item It does not bring the preferred neutrino mass to the range allowed by oscillation data.
+\item It has no derivation from a fundamental theory. The crossing condition $\Omega_m(1+z_c)^3 = 1$ remains an unexplained coincidence.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+\item DES Y6 enters through two numbers and an inferred correlation, and not through its likelihood. The covariance between DES Y6 and CMB lensing is neglected.
+\item $\LCDM$ itself lies $1.8\sigma$ from DES Y6. When data sets disagree, their combined evidence is less reliable than the formal error suggests.
+\item The supernova and $\Lya$ results use reweighted chains and not new ones.
+\item The CMB-SPA result depends on a calibration between two compressions.
+\item No evidence was calculated for $\wowa$ or the braided extension with a free neutrino mass.
+\end{itemize}
+
+% ======================================================================
+\section{Predictions}
+\label{sec:predictions}
+
+The predictions of the law for DESI DR3 were published before the data, with the rules by which they will be judged \cite{Prereg2026}. The rules are frozen, and nothing in this paper changes them. In summary, the law will be counted as failed if any of the following holds:
+\begin{enumerate}
+\item the new BAO data are inconsistent with the frozen predictions at $p < 0.005$;
+\item they favour $\LCDM$ over the law, both frozen, by more than $6$ in the predictive ratio;
+\item the lead of the law over $\LCDM$ in $\chi^2$ falls below $4$;
+\item a free crossing redshift improves $\chi^2$ by more than $6.25$;
+\item the amplitude, fitted without limits, lies above $1/4$ and a ceiling at $1/4$ costs more than $9$ in $\chi^2$ ($3\sigma$).
+\end{enumerate}
+
+Two limits of this test should be stated. In simulated DR3 data the rules reject a false model rarely: in $1$ to $7\%$ of cases if $\LCDM$ is true and in $1$ to $3\%$ if $\wowa$ is true. DR3 BAO alone will therefore neither confirm nor refute the law; most of the discriminating power must come from better supernova data. And the fifth rule is a safety limit, not a sensitive test: it uses all data together, for which the amplitude is far below the ceiling, so it does not probe the BAO preference of \S\ref{sec:ceiling}.
+
+The new data suggest two further tests: a more precise $\Lya$ measurement of $D_M/D_H$, for which the law predicts a value $0.03$ below $\LCDM$, and the full DES Y6 likelihood applied to the law.
+
+% ======================================================================
+\section{Reproducibility}
+\label{sec:repro}
+
+The v3.0 chains, likelihood settings and modified codes are public \cite{Svoboda2026}, as are the DR3 predictions and rules \cite{Prereg2026}. The scripts for this paper are in the folder \texttt{paper2/} of the same repository:
+\begin{itemize}\sloppy
+\item \texttt{vortex\_lya\_fs.py}: $\Lya$ full shape;
+\item \texttt{vortex\_des\_y6\_run.py}, \hspace{0pt}\texttt{vortex\_des\_y6\_score.py}, \hspace{0pt}\texttt{vortex\_des\_y6\_checks.py}, \hspace{0pt}\texttt{vortex\_kids\_check.py}: weak lensing;
+\item \texttt{vortex\_stack\_sn\_lya\_des.py}: combined evidences of Table~\ref{tab:main};
+\item \texttt{vortex\_cmbspa\_preview.py}, \hspace{0pt}\texttt{vortex\_cmbspa\_calib.py}: CMB-SPA;
+\item \texttt{vortex\_beta\_final.py}, \hspace{0pt}\texttt{vortex\_beta\_stratified.py}, \hspace{0pt}\texttt{vortex\_isw\_unwise\_measured.py}: braided extension;
+\item \texttt{vortex\_suspiciousness.py}, \hspace{0pt}\texttt{vortex\_one\_param\_benchmark.py}, \hspace{0pt}\texttt{vortex\_crossing\_rivals.py}, \hspace{0pt}\texttt{vortex\_sn\_swap.py}, \hspace{0pt}\texttt{vortex\_mnu\_evidence.py}: \S\ref{sec:expansion}, \S\ref{sec:mnu} and \S\ref{sec:discussion};
+\item \texttt{make\_figures.py}, \texttt{check\_numbers.py}: figures, and a check of the numbers in the text against the analysis reports.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{DESI2025}
+DESI Collaboration (M.~Abdul-Karim et al.), ``DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints,'' \emph{Phys.\ Rev.\ D} \textbf{112} (2025) 083515, \texttt{arXiv:2503.14738 [astro-ph.CO]}.
+
+\bibitem{Chevallier2001}
+M.~Chevallier and D.~Polarski, ``Accelerating Universes with Scaling Dark Matter,'' \emph{Int.\ J.\ Mod.\ Phys.\ D} \textbf{10} (2001) 213, \texttt{arXiv:gr-qc/0009008}.
+
+\bibitem{Linder2003}
+E.~V.~Linder, ``Exploring the Expansion History of the Universe,'' \emph{Phys.\ Rev.\ Lett.} \textbf{90} (2003) 091301, \texttt{arXiv:astro-ph/0208512}.
+
+\bibitem{Ong2025}
+D.~D.~Y.~Ong, D.~Yallup, and W.~Handley, ``A Bayesian Perspective on Evidence for Evolving Dark Energy,'' \texttt{arXiv:2511.10631 [astro-ph.CO]} (2025).
+
+\bibitem{Ong2026}
+D.~D.~Y.~Ong, D.~Yallup, and W.~Handley, ``The Bayesian view of DESI DR2 with unimpeded: Evidence and tension in a combined analysis with CMB and supernovae across cosmological models,'' \texttt{arXiv:2603.05472 [astro-ph.CO]} (2026).
+
+\bibitem{Svoboda2026}
+P.~Svoboda, ``A One-Parameter Bounded Phantom-Crossing Dark-Energy Law Confronted with Planck PR4, ACT DR6 Lensing, DESI DR2 and DES-Dovekie,'' version 3.0 (2026), \url{https://github.com/svobodapetr007/horizon-vortex-cosmology}, \href{https://doi.org/10.5281/zenodo.25750702}{doi:10.5281/zenodo.25750702} (all versions: \href{https://doi.org/10.5281/zenodo.24246983}{doi:10.5281/zenodo.24246983}).
+
+\bibitem{DESILya2026}
+DESI Collaboration (A.~G.~Adame et al.), ``DESI DR2 Results IV: Alcock-Paczy\'nski Measurements from the Lyman Alpha Forest and Cosmological Constraints,'' \texttt{arXiv:2607.27410v3 [astro-ph.CO]} (2026).
+
+\bibitem{DESY6}
+DES Collaboration (T.~M.~C.~Abbott et al.), ``Dark Energy Survey Year 6 Results: Cosmological Constraints from Galaxy Clustering and Weak Lensing,'' accepted in \emph{Phys.\ Rev.\ D}, \texttt{arXiv:2601.14559v3 [astro-ph.CO]} (2026).
+
+\bibitem{SPT3G2025}
+E.~Camphuis et al.\ (SPT-3G Collaboration), ``SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field,'' published in \emph{Phys.\ Rev.\ D} (2026), \texttt{arXiv:2506.20707v2 [astro-ph.CO]}.
+
+\bibitem{CMBComp2026}
+A.~Srivastav, P.~Bansal, and D.~Huterer, ``CMBComp: A Simple and Accurate Compressed CMB Likelihood for Dark Energy, Curvature, and Massive Neutrinos,'' \texttt{arXiv:2606.18455v2 [astro-ph.CO]} (2026).
+
+\bibitem{Trotta2008}
+R.~Trotta, ``Bayes in the sky: Bayesian inference and model selection in cosmology,'' \emph{Contemp.\ Phys.} \textbf{49} (2008) 71, \texttt{arXiv:0803.4089 [astro-ph]}.
+
+\bibitem{Hu2007}
+W.~Hu and I.~Sawicki, ``A Parameterized Post-Friedmann Framework for Modified Gravity,'' \emph{Phys.\ Rev.\ D} \textbf{76} (2007) 104043, \texttt{arXiv:0708.1190 [astro-ph]}.
+
+\bibitem{Fang2008}
+W.~Fang, W.~Hu, and A.~Lewis, ``Crossing the Phantom Divide with Parameterized Post-Friedmann Dark Energy,'' \emph{Phys.\ Rev.\ D} \textbf{78} (2008) 087303, \texttt{arXiv:0808.3125 [astro-ph]}.
+
+\bibitem{Deffayet2010}
+C.~Deffayet, O.~Pujolas, I.~Sawicki, and A.~Vikman, ``Imperfect Dark Energy from Kinetic Gravity Braiding,'' \emph{JCAP} \textbf{10} (2010) 026, \texttt{arXiv:1008.0048 [hep-th]}.
+
+\bibitem{Planck2020Likelihood}
+Planck Collaboration (N.~Aghanim et al.), ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \emph{Astron.\ Astrophys.} \textbf{641} (2020) A5, \texttt{arXiv:1907.12875 [astro-ph.CO]}.
+
+\bibitem{Rosenberg2022}
+E.~Rosenberg, S.~Gratton, and G.~Efstathiou, ``CMB power spectra and cosmological parameters from Planck PR4 with CamSpec,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{517} (2022) 4620, \texttt{arXiv:2205.10869 [astro-ph.CO]}.
+
+\bibitem{Madhavacheril2024}
+M.~S.~Madhavacheril et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: DR6 Gravitational Lensing Map and Cosmological Parameters,'' \emph{Astrophys.\ J.} \textbf{962} (2024) 113, \texttt{arXiv:2304.05203 [astro-ph.CO]}.
+
+\bibitem{Qu2024}
+F.~J.~Qu et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: A Measurement of the DR6 CMB Lensing Power Spectrum and Its Implications for Structure Growth,'' \emph{Astrophys.\ J.} \textbf{962} (2024) 112, \texttt{arXiv:2304.05202 [astro-ph.CO]}.
+
+\bibitem{Carron2022}
+J.~Carron, M.~Mirmelstein, and A.~Lewis, ``CMB lensing from Planck PR4 maps,'' \emph{JCAP} \textbf{09} (2022) 039, \texttt{arXiv:2206.07773 [astro-ph.CO]}.
+
+\bibitem{DESDovekie2025}
+B.~Popovic et al.\ (DES Collaboration), ``The Dark Energy Survey Supernova Program: A Reanalysis of Cosmology Results and Evidence for Evolving Dark Energy with an Updated Type Ia Supernova Calibration,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{548} (2026) stag632, \texttt{arXiv:2511.07517 [astro-ph.CO]}.
+
+\bibitem{KiDSLegacy2025}
+A.~H.~Wright et al., ``KiDS-Legacy: Cosmological constraints from cosmic shear with the complete Kilo-Degree Survey,'' \emph{Astron.\ Astrophys.} \textbf{703} (2025) A158, \texttt{arXiv:2503.19441 [astro-ph.CO]}.
+
+\bibitem{HSCCl2023}
+R.~Dalal et al., ``Hyper Suprime-Cam Year 3 Results: Cosmology from Cosmic Shear Power Spectra,'' \emph{Phys.\ Rev.\ D} \textbf{108} (2023) 123519, \texttt{arXiv:2304.00701 [astro-ph.CO]}.
+
+\bibitem{HSCxi2023}
+X.~Li et al., ``Hyper Suprime-Cam Year 3 Results: Cosmology from Cosmic Shear Two-point Correlation Functions,'' \emph{Phys.\ Rev.\ D} \textbf{108} (2023) 123518, \texttt{arXiv:2304.00702 [astro-ph.CO]}.
+
+\bibitem{PantheonPlus2022}
+D.~Brout et al., ``The Pantheon+ Analysis: Cosmological Constraints,'' \emph{Astrophys.\ J.} \textbf{938} (2022) 110, \texttt{arXiv:2202.04077 [astro-ph.CO]}.
+
+\bibitem{DESY5SN2024}
+DES Collaboration (T.~M.~C.~Abbott et al.), ``The Dark Energy Survey: Cosmology Results With $\sim$1500 New High-redshift Type Ia Supernovae Using The Full 5-year Dataset,'' \emph{Astrophys.\ J.\ Lett.} \textbf{973} (2024) L14, \texttt{arXiv:2401.02929 [astro-ph.CO]}.
+
+\bibitem{Union32023}
+D.~Rubin et al., ``Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework,'' \emph{Astrophys.\ J.} \textbf{986} (2025) 231, \texttt{arXiv:2311.12098 [astro-ph.CO]}.
+
+\bibitem{Krolewski2022}
+A.~Krolewski and S.~Ferraro, ``The Integrated Sachs Wolfe effect: unWISE and Planck constraints on Dynamical Dark Energy,'' \emph{JCAP} \textbf{04} (2022) 033, \texttt{arXiv:2110.13959 [astro-ph.CO]}.
+
+\bibitem{Farren2023}
+G.~S.~Farren et al., ``The Atacama Cosmology Telescope: Cosmology from cross-correlations of unWISE galaxies and ACT DR6 CMB lensing,'' \emph{Astrophys.\ J.} \textbf{966} (2024) 157, \texttt{arXiv:2309.05659 [astro-ph.CO]}.
+
+\bibitem{Vehtari2015}
+A.~Vehtari, D.~Simpson, A.~Gelman et al., ``Pareto Smoothed Importance Sampling,'' \emph{J.\ Mach.\ Learn.\ Res.} \textbf{25} (2024) no.~72, 1, \texttt{arXiv:1507.02646}.
+
+\bibitem{Handley2019}
+W.~Handley and P.~Lemos, ``Quantifying tensions in cosmological parameters: Interpreting the DES evidence ratio,'' \emph{Phys.\ Rev.\ D} \textbf{100} (2019) 043504, \texttt{arXiv:1902.04029 [astro-ph.CO]}.
+
+\bibitem{Chen2019}
+L.~Chen, Q.-G.~Huang, and K.~Wang, ``Distance Priors from Planck Final Release,'' \emph{JCAP} \textbf{02} (2019) 028, \texttt{arXiv:1808.05724 [astro-ph.CO]}.
+
+\bibitem{Speagle2020}
+J.~S.~Speagle, ``dynesty: A Dynamic Nested Sampling Package for Estimating Bayesian Posteriors and Evidences,'' \emph{Mon.\ Not.\ Roy.\ Astron.\ Soc.} \textbf{493} (2020) 3132, \texttt{arXiv:1904.02180 [astro-ph.IM]}.
+
+\bibitem{DESY6w0wa}
+DES Collaboration (T.~M.~C.~Abbott et al.), ``Constraints on Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey,'' \texttt{arXiv:2605.27221v2 [astro-ph.CO]} (2026).
+
+\bibitem{BelliniSawicki2014}
+E.~Bellini and I.~Sawicki, ``Maximal freedom at minimum cost: linear large-scale structure in general modifications of gravity,'' \emph{JCAP} \textbf{07} (2014) 050, \texttt{arXiv:1404.3713 [astro-ph.CO]}.
+
+\bibitem{Zumalacarregui2017}
+M.~Zumalac\'arregui, E.~Bellini, I.~Sawicki, J.~Lesgourgues, and P.~G.~Ferreira, ``\mbox{hi\textunderscore class}: Horndeski in the Cosmic Linear Anisotropy Solving System,'' \emph{JCAP} \textbf{08} (2017) 019, \texttt{arXiv:1605.06102 [astro-ph.CO]}.
+
+\bibitem{Kessler2025}
+D.~A.~Kessler, L.~A.~Escamilla, S.~Pan, and E.~Di~Valentino, ``One-parameter dynamical dark energy: Hints for oscillations,'' \texttt{arXiv:2504.00776v2 [astro-ph.CO]} (2025).
+
+\bibitem{Prereg2026}
+P.~Svoboda, ``Pre-registered predictions and decision rules for DESI DR3,'' December 28, 2026, folder \texttt{preregistration/} of \url{https://github.com/svobodapetr007/horizon-vortex-cosmology}, commit \texttt{4a9b4cb}.
+
+\end{thebibliography}
+\end{document}

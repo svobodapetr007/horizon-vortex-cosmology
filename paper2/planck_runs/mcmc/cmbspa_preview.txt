@@ -1,0 +1,39 @@
+lcdm: check vs stored chi2, largest difference BAO 0.000, SN (offset removed) 0.007
+Planck, from LCDM chain: R 1.7498 +- 0.0034, l_A 301.767 +- 0.072, omega_b 0.02219 +- 0.00013
+w0wa: check vs stored chi2, largest difference BAO 0.007, SN (offset removed) 0.051
+Planck, from w0wa chain: R 1.7507 +- 0.0035, l_A 301.779 +- 0.072, omega_b 0.02217 +- 0.00014
+ratppf: check vs stored chi2, largest difference BAO 0.000, SN (offset removed) 0.031
+Planck, from law chain: R 1.7499 +- 0.0036, l_A 301.776 +- 0.071, omega_b 0.02218 +- 0.00014
+   r_d fit: largest relative error 2.3e-05
+   r_d fit: largest relative error 2.1e-05
+   r_d fit: largest relative error 3.1e-05
+   r_d fit: largest relative error 4.3e-05
+   r_d fit: largest relative error 7.6e-05
+
+FIXED 0.06 eV, DR2 BAO + DES-Dovekie
+  CMB                          ln B law   ln B w0wa   law - w0wa | a*^2             w0, wa                          chi2min LCDM/law/w0wa   ESS
+  Planck, from LCDM chain       +4.82      -0.50       +5.31    | 0.145 +- 0.044   -0.812 +- 0.056, -0.70 +- 0.22   45.2/33.8/33.4  24961/23200/19567
+  Planck, from w0wa chain       +4.95      -0.26       +5.21    | 0.147 +- 0.044   -0.809 +- 0.057, -0.72 +- 0.23   46.0/34.3/33.7  24961/23149/19528
+  Planck, from law chain        +4.74      -0.58       +5.32    | 0.145 +- 0.044   -0.812 +- 0.057, -0.70 +- 0.23   45.0/33.8/33.4  24961/23190/19225
+  SPA, CMB-3 (from LCDM)        +6.16      +1.61       +4.54    | 0.161 +- 0.043   -0.791 +- 0.057, -0.84 +- 0.23   51.9/37.8/35.9  24961/22894/20267
+  SPA, CMB-3w (from w0wa)       +4.63      -0.87       +5.49    | 0.142 +- 0.044   -0.817 +- 0.056, -0.65 +- 0.22   44.3/33.3/33.1  24961/23269/19906
+
+FIXED 0.06 eV, DR2 BAO with Lya full shape + DES-Dovekie
+  CMB                          ln B law   ln B w0wa   law - w0wa | a*^2             w0, wa                          chi2min LCDM/law/w0wa   ESS
+  Planck, from LCDM chain       +4.00      -1.36       +5.36    | 0.134 +- 0.044   -0.826 +- 0.056, -0.64 +- 0.22   46.6/36.9/36.5  24961/23293/19340
+  Planck, from w0wa chain       +4.14      -1.12       +5.27    | 0.136 +- 0.044   -0.823 +- 0.056, -0.67 +- 0.23   47.4/37.3/36.8  24961/23269/19280
+  Planck, from law chain        +3.93      -1.42       +5.36    | 0.134 +- 0.044   -0.827 +- 0.056, -0.64 +- 0.23   46.5/36.9/36.5  24961/23273/18970
+  SPA, CMB-3 (from LCDM)        +5.31      +0.64       +4.67    | 0.151 +- 0.044   -0.804 +- 0.057, -0.78 +- 0.23   52.9/40.5/38.8  24961/23148/20067
+  SPA, CMB-3w (from w0wa)       +3.77      -1.75       +5.52    | 0.130 +- 0.044   -0.833 +- 0.055, -0.59 +- 0.21   45.9/36.6/36.4  24961/23316/19729
+
+FREE NEUTRINO MASS, prior 0-0.6 eV, DR2 BAO + DES-Dovekie
+  CMB                          ln B law   ln B w0wa   law - w0wa | a*^2             w0, wa                          chi2min LCDM/law/w0wa   ESS   mnu 95% LCDM/law/w0wa
+  SPA, CMB-4nu (from LCDM)      +5.28      +0.26       +5.02    | 0.151 +- 0.044   -0.801 +- 0.058, -0.77 +- 0.24   46.7/35.0/34.5  18127/17734/15139  0.064/0.078/0.095
+  SPA, CMB-4nuw (from w0wa)     +4.44      -1.04       +5.48    | 0.140 +- 0.044   -0.819 +- 0.057, -0.65 +- 0.23   42.3/32.6/32.6  17058/16836/12959  0.055/0.071/0.084
+
+FREE NEUTRINO MASS, prior 0-0.6 eV, DR2 BAO with Lya full shape + DES-Dovekie
+  CMB                          ln B law   ln B w0wa   law - w0wa | a*^2             w0, wa                          chi2min LCDM/law/w0wa   ESS   mnu 95% LCDM/law/w0wa
+  SPA, CMB-4nu (from LCDM)      +4.46      -0.62       +5.07    | 0.141 +- 0.044   -0.815 +- 0.058, -0.71 +- 0.24   48.2/38.1/37.6  18366/18146/14940  0.066/0.081/0.099
+  SPA, CMB-4nuw (from w0wa)     +3.60      -1.88       +5.48    | 0.129 +- 0.044   -0.833 +- 0.057, -0.59 +- 0.23   44.1/36.1/36.0  17376/17221/12689  0.058/0.075/0.088
+
+full v3.0 chains for comparison: law +5.54, w0wa +0.36 (DR2 BAO); +4.66, -0.54 (Lya full shape).   38 s

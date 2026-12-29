@@ -1,0 +1,24 @@
+100 draws of the braided chain, beta = 1.5, a*^2 mean 0.145
+check, Gaussian windows without magnification (Dec 7: 0.800 / 0.578 / 0.446): 0.800 / 0.578 / 0.446
+  Blue_xcorr        magnification / clustering term in LCDM +0.008 | A braided/LCDM 0.762 (0.707-0.818)   without magnification 0.761   l=2-100 0.773 | A PPF/LCDM 1.022 (1.010-1.034)
+  Blue_xmatch       magnification / clustering term in LCDM +0.008 | A braided/LCDM 0.785 (0.737-0.835)   without magnification 0.784   l=2-100 0.796 | A PPF/LCDM 1.024 (1.013-1.036)
+  Blue_xcorr_mean   magnification / clustering term in LCDM +0.008 | A braided/LCDM 0.760 (0.705-0.817)   without magnification 0.759   l=2-100 0.771 | A PPF/LCDM 1.022 (1.010-1.033)
+  Green_xcorr       magnification / clustering term in LCDM +0.090 | A braided/LCDM 0.496 (0.385-0.604)   without magnification 0.466   l=2-100 0.595 | A PPF/LCDM 0.960 (0.945-0.976)
+  Green_xmatch      magnification / clustering term in LCDM +0.062 | A braided/LCDM 0.622 (0.535-0.706)   without magnification 0.610   l=2-100 0.698 | A PPF/LCDM 0.990 (0.978-1.002)
+  Green_xcorr_mean  magnification / clustering term in LCDM +0.090 | A braided/LCDM 0.496 (0.385-0.604)   without magnification 0.466   l=2-100 0.595 | A PPF/LCDM 0.960 (0.945-0.976)
+  Blue_gauss        magnification / clustering term in LCDM +0.007 | A braided/LCDM 0.792 (0.745-0.841)   without magnification 0.791   l=2-100 0.801 | A PPF/LCDM 1.026 (1.015-1.037)
+  Green_gauss       magnification / clustering term in LCDM +0.072 | A braided/LCDM 0.555 (0.451-0.658)   without magnification 0.536   l=2-100 0.608 | A PPF/LCDM 0.986 (0.972-0.999)
+  Red_gauss         magnification / clustering term in LCDM +0.203 | A braided/LCDM 0.456 (0.338-0.572)   without magnification 0.392   l=2-100 0.543 | A PPF/LCDM 0.950 (0.933-0.966)
+
+chi2 against arXiv:2110.13959 Table 2 (Blue 0.73+-0.34, Green 1.00+-0.39, Red 1.14+-0.52), common correlation rho
+  PRIMARY Blue + Green, measured b dN/dz         rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.23, dlnB -0.11, a*^2 0.144   braided: dchi2(mean A) +1.36, dlnB -0.67, a*^2 0.133
+    same, no magnification                       rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.24, dlnB -0.12, a*^2 0.144   braided: dchi2(mean A) +1.60, dlnB -0.78, a*^2 0.132
+    same, l = 2-100 for both                     rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.18, dlnB -0.09, a*^2 0.144   braided: dchi2(mean A) +0.67, dlnB -0.35, a*^2 0.138
+    same, other correlation                      rho 0.0  LCDM 0.63   PPF: dchi2(mean A) +0.12, dlnB -0.06, a*^2 0.144   braided: dchi2(mean A) +1.05, dlnB -0.52, a*^2 0.133
+    same, other correlation                      rho 0.6  LCDM 0.99   PPF: dchi2(mean A) +0.35, dlnB -0.18, a*^2 0.143   braided: dchi2(mean A) +1.87, dlnB -0.91, a*^2 0.132
+    measured + mean correction                   rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.22, dlnB -0.11, a*^2 0.144   braided: dchi2(mean A) +1.36, dlnB -0.67, a*^2 0.133
+    cross-match dN/dz, no bias evolution         rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.16, dlnB -0.08, a*^2 0.144   braided: dchi2(mean A) +0.55, dlnB -0.29, a*^2 0.138
+    Gaussian Blue + Green                        rho 0.4  LCDM 0.75   PPF: dchi2(mean A) +0.18, dlnB -0.09, a*^2 0.144   braided: dchi2(mean A) +1.04, dlnB -0.52, a*^2 0.135
+  SENSITIVITY Blue + Green + Gaussian Red        rho 0.4  LCDM 1.07   PPF: dchi2(mean A) +0.34, dlnB -0.17, a*^2 0.143   braided: dchi2(mean A) +2.27, dlnB -1.09, a*^2 0.130
+    same                                         rho 0.0  LCDM 0.70   PPF: dchi2(mean A) +0.18, dlnB -0.09, a*^2 0.144   braided: dchi2(mean A) +2.70, dlnB -1.24, a*^2 0.125
+    all Gaussian, no magnification, diagonal (old) rho 0.0  LCDM 0.70   PPF: dchi2(mean A) +0.18, dlnB -0.09, a*^2 0.144   braided: dchi2(mean A) +2.29, dlnB -1.07, a*^2 0.127

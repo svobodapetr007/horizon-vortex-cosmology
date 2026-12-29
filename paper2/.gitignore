@@ -1,0 +1,3 @@
+planck_runs/mcmc/*_final_samples.txt
+planck_runs/mcmc/sn_swap/*_sn.txt
+__pycache__/

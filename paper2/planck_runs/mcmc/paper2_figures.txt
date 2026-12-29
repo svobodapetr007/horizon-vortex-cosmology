@@ -1,0 +1,22 @@
+lcdm DM/DH 4.5181 +- 0.00947
+w0wa DM/DH 4.4845 +- 0.01302
+ratppf DM/DH 4.4857 +- 0.01232
+BAO point DM/DH 4.517 +- 0.097
+$3\times2$pt lcdm 0.8144 +- 0.0072
+$3\times2$pt w0wa 0.8242 +- 0.0085
+$3\times2$pt ratppf 0.8203 +- 0.0077
+$3\times2$pt ratbraid 0.8524 +- 0.0112
+cosmic shear only lcdm 0.8144 +- 0.0072
+cosmic shear only w0wa 0.8161 +- 0.0094
+cosmic shear only ratppf 0.8109 +- 0.0075
+cosmic shear only ratbraid 0.8482 +- 0.0105
+mnu lcdm 0.0753
+mnu ratppf 0.0978
+braided penalties, rows full/half/none:
+1 [-5.43 -5.56 -7.82]
+0.5 [-3.07 -3.3  -5.74]
+0 [-0.8 -0.8 -0.8]
+a2 BAO [0.249 0.477 0.698]
+a2 supernovae [0.068 0.144 0.22 ]
+a2 CMB [0.14  0.45  0.817]
+a2 all three [0.091 0.137 0.183]

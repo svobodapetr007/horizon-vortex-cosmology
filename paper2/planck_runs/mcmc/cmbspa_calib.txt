@@ -1,0 +1,11 @@
+DESI DR2 BAO + CMB only:  f    LCDM Omega_m, H0       w0, wa, Omega_m (w0wa)
+   f = 0.00   0.3015 68.34    -0.471 +- 0.212, -1.561 +- 0.598, 0.3477 (ESS 17802)   ln B law/w0wa: DR2 +4.62/-0.87, + Lya +3.76/-1.76
+   f = 0.25   0.3025 68.27    -0.438 +- 0.211, -1.681 +- 0.598, 0.3509 (ESS 17522)   ln B law/w0wa: DR2 +4.98/-0.36, + Lya +4.12/-1.28
+   f = 0.50   0.3035 68.20    -0.408 +- 0.208, -1.792 +- 0.590, 0.3538 (ESS 17325)   ln B law/w0wa: DR2 +5.35/+0.22, + Lya +4.50/-0.71
+   f = 0.75   0.3045 68.13    -0.380 +- 0.204, -1.899 +- 0.579, 0.3565 (ESS 17206)   ln B law/w0wa: DR2 +5.74/+0.88, + Lya +4.89/-0.08
+   f = 1.00   0.3055 68.06    -0.354 +- 0.198, -1.998 +- 0.565, 0.3589 (ESS 17073)   ln B law/w0wa: DR2 +6.15/+1.61, + Lya +5.31/+0.64
+published compressed: f = 1 LCDM 0.3054, 68.05; f = 0 w0wa -0.456, -1.605, 0.3491.   published full: 0.3033, 68.19; -0.416, -1.743, 0.3526
+f matching full LCDM Omega_m : +0.45  -> ln B law/w0wa: DR2 +5.28/+0.10, + Lya +4.42/-0.83
+f matching full LCDM H0      : +0.54  -> ln B law/w0wa: DR2 +5.42/+0.33, + Lya +4.56/-0.61
+f matching full w0           : +0.45  -> ln B law/w0wa: DR2 +5.28/+0.10, + Lya +4.42/-0.83
+f matching full wa           : +0.40  -> ln B law/w0wa: DR2 +5.20/-0.02, + Lya +4.34/-0.95
